@@ -145,7 +145,8 @@ export async function rankingSummary(env: Env, now = Date.now()) {
     minUsers: RANKING_MIN_USERS,
     mode: eventMode ? "event" : "normal",
     show: { total: show.total, month: show.month },
-    total: !eventMode && show.total ? top(total) : null,
+    // 累計はイベント期間中も出す（ランキング画面では下にたたんで出す。docs/DECISIONS.md BU）
+    total: show.total ? top(total) : null,
     month: !eventMode && show.month ? top(month) : null,
     event: eventMode && event ? { name: event.name, startsOn: event.startsOn, endsOn: event.endsOn, rows: top(ev), badgeName: event.badgeName, tiers: event.tiers } : null,
   };
