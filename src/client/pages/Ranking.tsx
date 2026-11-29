@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { BADGES, EVENT_TIER_LABEL, FEATURED_BONUS, fmtPoints } from "../../shared/ranking";
 import { EventBadge } from "../components/EventBadge";
@@ -12,6 +13,16 @@ const md = (d: string) => {
   const t = new Date(d + "T00:00:00Z");
   return `${t.getUTCMonth() + 1}/${t.getUTCDate()}（${WEEK[t.getUTCDay()]}）`;
 };
+
+/** ▼でたためる枠（イベント期間中の累計ランキング・通常のバッジ。docs/DECISIONS.md BU） */
+function Fold({ title, open, rules, children }: { title: string; open: boolean; rules?: boolean; children: ReactNode }) {
+  return (
+    <details className={`box fold ${rules ? "rules" : ""}`} open={open}>
+      <summary className="bt">{title}</summary>
+      {children}
+    </details>
+  );
+}
 
 /** ランキング（イベント期間中はイベントだけ。それ以外は公開にしたもの）と、参加の注意事項・バッジの種類（docs/DECISIONS.md AM） */
 export function Ranking() {
@@ -38,11 +49,29 @@ export function Ranking() {
               {data.event.rows ? <Podium rows={data.event.rows} /> : <NotYet />}
             </div>
           )}
-          {data.mode === "normal" && data.show.total && (
-            <div className="box">
-              <p className="bt">累計ランキング</p>
-              {data.total ? <Podium rows={data.total} /> : <NotYet />}
+          {/* イベントのバッジ（合わせ賞）の説明はイベントランキングのすぐ下（docs/DECISIONS.md BU） */}
+          {evTiers.length > 0 && (
+            <div className="box rules">
+              <p className="bt">イベントバッジ</p>
+              <ul className="badges">
+                {evTiers.map((t) => (
+                  <li key={t.kind}>
+                    <EventBadge label={EVENT_TIER_LABEL[t.kind]} kind={t.kind} /> イベント {fmtPoints(t.min)}pt〜
+                  </li>
+                ))}
+              </ul>
             </div>
+          )}
+          {data.mode === "normal" && !data.show.total && !data.show.month && <div className="empty">ランキングは現在お休み中です</div>}
+          {data.mode === "event" && (
+            <div className="links">
+              <button onClick={() => nav("/submit")}>＋ 投稿する</button>
+            </div>
+          )}
+          {data.show.total && (
+            <Fold open={data.mode !== "event"} title="累計ランキング">
+              {data.total ? <Podium rows={data.total} /> : <NotYet />}
+            </Fold>
           )}
           {data.mode === "normal" && data.show.month && (
             <div className="box">
@@ -50,11 +79,21 @@ export function Ranking() {
               {data.month ? <Podium rows={data.month} /> : <NotYet />}
             </div>
           )}
-          {data.mode === "normal" && !data.show.total && !data.show.month && <div className="empty">ランキングは現在お休み中です</div>}
-          <div className="links">
-            <button onClick={() => nav("/submit")}>＋ 投稿する</button>
-          </div>
-          <div className="box rules" style={{ marginTop: 18 }}>
+          {data.mode === "normal" && (
+            <div className="links">
+              <button onClick={() => nav("/submit")}>＋ 投稿する</button>
+            </div>
+          )}
+          <Fold open={data.mode !== "event"} title="バッジの種類" rules>
+            <ul className="badges">
+              {BADGES.map((b) => (
+                <li key={b.name}>
+                  <span className="badge">{b.name}</span> 累計 {b.min} 合わせポイント〜
+                </li>
+              ))}
+            </ul>
+          </Fold>
+          <div className="box rules">
             <p className="bt">ランキング参加にあたっての注意事項</p>
             <ul>
               <li>X の ID はご自身のもののみ入力してください</li>
@@ -64,27 +103,6 @@ export function Ranking() {
               {data.mode === "event" && <li>イベント期間中は、今週のキャラが関わる合わせ（その週に投稿したもの）が承認されると、イベントのポイントが {FEATURED_BONUS}pt 増えます</li>}
               <li>投稿する動画は、ご自身で撮影したもの、または撮影者（友人・知人）の許可を得たもののみにしてください</li>
             </ul>
-          </div>
-          <div className="box rules">
-            <p className="bt">バッジの種類</p>
-            {/* イベント期間中は、イベントの合わせ賞（★ ナイス／★★ グッド／★★★ ベスト）の説明にする（docs/DECISIONS.md BM） */}
-            {evTiers.length > 0 ? (
-              <ul className="badges">
-                {evTiers.map((t) => (
-                  <li key={t.kind}>
-                    <EventBadge label={EVENT_TIER_LABEL[t.kind]} kind={t.kind} /> イベント {fmtPoints(t.min)}pt〜
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <ul className="badges">
-                {BADGES.map((b) => (
-                  <li key={b.name}>
-                    <span className="badge">{b.name}</span> 累計 {b.min} 合わせポイント〜
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
         </>
       )}
