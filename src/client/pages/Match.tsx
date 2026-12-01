@@ -17,8 +17,9 @@ export const MATCH_MAX = 3;
 /** 試合モードのスイッチと選んだ相手（画面を行き来しても覚えておく） */
 export const matchMode = { on: false, picked: [] as string[] };
 
-/** 合わせ可否の印（タブに出す） */
+/** 合わせ可否の印（タブに出す）。自分のキャラの HS が攻撃型でない（カードが「−」）ときは出さない */
 function judgeMark(A: Hero, T: Hero) {
+  if (A.ngAttacks.includes("hs")) return null;
   const j = hsJudge(A, T);
   if (!j) return { cls: "ok", text: "● 可" };
   return j.all ? { cls: "ng", text: "× 不可" } : { cls: "pt", text: "▲ 一部不可" };
@@ -67,7 +68,7 @@ export function Match() {
             >
               <Avatar hero={t} />
               <span className="mn">{t.name}</span>
-              <span className={`mj ${m.cls}`}>{m.text}</span>
+              {m && <span className={`mj ${m.cls}`}>{m.text}</span>}
             </button>
           );
         })}
