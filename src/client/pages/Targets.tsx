@@ -63,29 +63,29 @@ export function TargetsBody({ attacker, registered, base, match }: { attacker: H
         <div className={`matchbar ${on ? "on" : ""}`}>
           <label className="mtoggle">
             <span className="mt">⚔ 試合モード</span>
-            <span className="ms">相手を{MATCH_MAX}キャラまで選んで、まとめて見る</span>
             <input type="checkbox" checked={on} onChange={(e) => toggle(e.target.checked)} />
             <span className="sw" />
           </label>
           {on && (
-            <div className="mpicked">
-              {[0, 1, 2].map((i) =>
-                pickedHeroes[i] ? (
-                  <button key={i} className="mchip" onClick={() => pick(pickedHeroes[i])}>
-                    <Avatar hero={pickedHeroes[i]} />
-                    <span>{pickedHeroes[i].name}</span>
-                    <b>×</b>
-                  </button>
-                ) : (
-                  <span key={i} className="mchip empty">
-                    {i + 1}
-                  </span>
-                ),
-              )}
-              <button className="primary mopen" disabled={!pickedHeroes.length} onClick={openMatch}>
-                試合モードで見る
+            <>
+              <div className="mpicked">
+                {[0, 1, 2].map((i) =>
+                  pickedHeroes[i] ? (
+                    <button key={i} className="mchip" title={pickedHeroes[i].name} onClick={() => pick(pickedHeroes[i])}>
+                      <Avatar hero={pickedHeroes[i]} />
+                      <b>×</b>
+                    </button>
+                  ) : (
+                    <span key={i} className="mchip empty">
+                      {i + 1}
+                    </span>
+                  ),
+                )}
+              </div>
+              <button className="mopen" disabled={!pickedHeroes.length} onClick={openMatch}>
+                見る ›
               </button>
-            </div>
+            </>
           )}
         </div>
       )}

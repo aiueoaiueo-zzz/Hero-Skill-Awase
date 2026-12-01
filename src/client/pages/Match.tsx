@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import type { AttackType } from "../../shared/constants";
 import { hsJudge } from "../../shared/hs";
@@ -35,17 +35,36 @@ export function Match() {
     .filter((h): h is Hero => !!h)
     .slice(0, MATCH_MAX);
   const [cur, setCur] = useState(0);
+  // タブはスクロールしてもヘッダーのすぐ下に固定する（ヘッダーの高さを測る）
+  const [top, setTop] = useState(0);
+  useLayoutEffect(() => {
+    const h = document.querySelector("header");
+    if (!h) return;
+    const f = () => setTop(h.getBoundingClientRect().height);
+    f();
+    const ro = new ResizeObserver(f);
+    ro.observe(h);
+    return () => ro.disconnect();
+  }, []);
   useBootFx(true);
   if (!A || !targets.length) return <Navigate to={A ? `/h/${a}` : "/"} replace />;
   const T = targets[Math.min(cur, targets.length - 1)];
   return (
     <>
       <Header title={`${A.name} で攻撃`} sub={`試合モード：相手${targets.length}キャラ`} back={`/h/${a}`} prog={PROG.step3} />
-      <div className="mtabs">
+      <div className="mtabs" style={{ top }}>
         {targets.map((t, i) => {
           const m = judgeMark(A, t);
           return (
-            <button key={t.id} className={`mtab ${i === cur ? "on" : ""}`} onClick={() => setCur(i)}>
+            <button
+              key={t.id}
+              className={`mtab ${i === cur ? "on" : ""}`}
+              onClick={() => {
+                setCur(i);
+                // 切り替えたら、その相手の先頭から見せる
+                window.scrollTo({ top: 0 });
+              }}
+            >
               <Avatar hero={t} />
               <span className="mn">{t.name}</span>
               <span className={`mj ${m.cls}`}>{m.text}</span>
