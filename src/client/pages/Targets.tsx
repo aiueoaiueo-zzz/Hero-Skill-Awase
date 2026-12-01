@@ -60,18 +60,24 @@ export function TargetsBody({ attacker, registered, base, match }: { attacker: H
   return (
     <>
       {match && (
-        <div className={`matchbar ${on ? "on" : ""}`}>
-          <label className="mtoggle">
-            <span className="mt">⚔ 試合モード</span>
-            <input type="checkbox" checked={on} onChange={(e) => toggle(e.target.checked)} />
-            <span className="sw" />
-          </label>
+        // 画面の下に固定。枠のどこを押しても ON/OFF が切り替わる（キャラのアイコン・×・「見る」を除く。docs/DECISIONS.md BV）
+        <div className={`matchbar ${on ? "on" : ""}`} role="switch" aria-checked={on} tabIndex={0} onClick={() => toggle(!on)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && toggle(!on)}>
+          <span className="mt">⚔ 試合モード</span>
+          <span className="mstate">{on ? "ON" : "OFF"}</span>
           {on && (
             <>
               <div className="mpicked">
                 {[0, 1, 2].map((i) =>
                   pickedHeroes[i] ? (
-                    <button key={i} className="mchip" title={pickedHeroes[i].name} onClick={() => pick(pickedHeroes[i])}>
+                    <button
+                      key={i}
+                      className="mchip"
+                      title={pickedHeroes[i].name}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        pick(pickedHeroes[i]);
+                      }}
+                    >
                       <Avatar hero={pickedHeroes[i]} />
                       <b>×</b>
                     </button>
@@ -82,7 +88,14 @@ export function TargetsBody({ attacker, registered, base, match }: { attacker: H
                   ),
                 )}
               </div>
-              <button className="mopen" disabled={!pickedHeroes.length} onClick={openMatch}>
+              <button
+                className="mopen"
+                disabled={!pickedHeroes.length}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openMatch();
+                }}
+              >
                 見る ›
               </button>
             </>
@@ -104,6 +117,7 @@ export function TargetsBody({ attacker, registered, base, match }: { attacker: H
         </>
       )}
       {!list.length && <div className="empty">該当するキャラがいません</div>}
+      {match && <div className="targets-pad" />}
     </>
   );
 }
