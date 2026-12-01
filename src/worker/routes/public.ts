@@ -142,14 +142,16 @@ publicRoutes.get("/users/:xid", async (c) => {
     // 公開中の投稿・修正提案で入力された応援コード（大文字・小文字と前後の空白は無視して比べる）
     db
       .prepare(
-        `SELECT DISTINCT upper(trim(s.support_code)) AS code FROM submissions s
+        // 応援コードは大文字・小文字を区別するので、入力されたとおりに返す（同じ人の新しい入力を優先。docs/DECISIONS.md BW）
+        `SELECT trim(s.support_code) AS code, max(s.created_at) AS at FROM submissions s
           WHERE lower(ltrim(s.nickname, '@＠')) = lower(?) AND trim(COALESCE(s.support_code, '')) <> ''
             AND (EXISTS (SELECT 1 FROM timings t WHERE t.submission_id = s.id AND t.status = 'approved' AND t.hidden = 0)
               OR EXISTS (SELECT 1 FROM timings f JOIN timings t ON t.id = s.replaces_timing_id
-                          WHERE f.submission_id = s.id AND f.status = 'merged' AND t.status = 'approved' AND t.hidden = 0))`,
+                          WHERE f.submission_id = s.id AND f.status = 'merged' AND t.status = 'approved' AND t.hidden = 0))
+          GROUP BY trim(s.support_code) ORDER BY at DESC`,
       )
       .bind(xid)
-      .all<{ code: string }>(),
+      .all<{ code: string; at: string }>(),
     userEventBadges(c.env, xid),
   ]);
   const byId = new Map(heroes.map((h) => [h.id, h]));
@@ -196,7 +198,8 @@ publicRoutes.get("/users/:xid", async (c) => {
     showMonth: r.show.month,
     excluded,
     // 複数の応援コードが見つかったときは出さない（どれが本人のものか分からないため）
-    supportCode: codes.results.length === 1 ? codes.results[0].code : null,
+    // 1 種類だけのとき（大文字・小文字だけが違うものは同じコードとみなし、いちばん新しい入力のまま出す）
+    supportCode: codes.results.length && new Set(codes.results.map((x) => x.code.toUpperCase())).size === 1 ? codes.results[0].code : null,
     timings,
   });
 });
