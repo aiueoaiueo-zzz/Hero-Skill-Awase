@@ -8,7 +8,8 @@ import { Avatar } from "./Avatar";
 
 /** キャラの一覧。preload：タップした瞬間に次の画面のデータを読み始める（画面の切り替えを速くする） */
 /** ng：合わせ不可能な相手（カードに「HS合わせ不可」を付ける）。partial：一部の場面だけ合わせ不可（「HS一部不可」）。kind：カードに ★ と秒数を出す（attack：HS合わせ適性・HS ダメージ発生／target：HS警戒度・無敵時間） */
-export function HeroGrid({ heroes, to, preload, ng, partial, kind }: { heroes: Hero[]; to: (h: Hero) => string; preload?: (h: Hero) => string; ng?: Set<string>; partial?: Set<string>; kind?: PickKind }) {
+/** pick：試合モード（押すと画面を移らず、選ぶ・外すだけ。picked は選んだ順の番号を出す。docs/DECISIONS.md BV） */
+export function HeroGrid({ heroes, to, preload, ng, partial, kind, pick, picked }: { heroes: Hero[]; to: (h: Hero) => string; preload?: (h: Hero) => string; ng?: Set<string>; partial?: Set<string>; kind?: PickKind; pick?: (h: Hero) => void; picked?: string[] }) {
   const nav = useNavigate();
   // 今週のキャラ（docs/DECISIONS.md AL）
   const { featured } = useData();
@@ -18,11 +19,12 @@ export function HeroGrid({ heroes, to, preload, ng, partial, kind }: { heroes: H
       {heroes.map((h) => (
         <button
           key={h.id}
-          className={`card ${ng?.has(h.id) ? "ng" : ""} ${feat.has(h.id) ? "feat" : ""}`}
+          className={`card ${ng?.has(h.id) ? "ng" : ""} ${feat.has(h.id) ? "feat" : ""} ${picked?.includes(h.id) ? "picked" : ""}`}
           onPointerDown={() => preload && prefetch(preload(h)).catch(() => {})}
           onClick={() => {
             if (preload) prefetch(preload(h)).catch(() => {});
-            nav(to(h));
+            if (pick) pick(h);
+            else nav(to(h));
           }}
         >
           <Avatar hero={h} />
@@ -35,6 +37,7 @@ export function HeroGrid({ heroes, to, preload, ng, partial, kind }: { heroes: H
           </div>
           {kind && <Badge stars={starsOf(h, kind)} text={secLabel(h, kind)} />}
           {feat.has(h.id) && <span className="featmark">今週</span>}
+          {picked?.includes(h.id) && <span className="pickno">{picked.indexOf(h.id) + 1}</span>}
           {/* 重要タグ（右上・丸め。docs/DECISIONS.md AT・AU） */}
           {kind && keyOf(h, kind) && <span className="keymark">重要</span>}
         </button>

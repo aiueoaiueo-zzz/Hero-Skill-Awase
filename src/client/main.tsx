@@ -9,6 +9,7 @@ import { Contact } from "./pages/Contact";
 import { Ranking } from "./pages/Ranking";
 import { User } from "./pages/User";
 import { Detail } from "./pages/Detail";
+import { Match } from "./pages/Match";
 import { Done } from "./pages/Done";
 import { Home } from "./pages/Home";
 import { AdminContacts } from "./pages/admin/AdminContacts";
@@ -52,6 +53,7 @@ function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/h/:a" element={<Keyed><Targets /></Keyed>} />
+        <Route path="/h/:a/vs/:list" element={<Keyed><Match /></Keyed>} />
         <Route path="/h/:a/:t" element={<Keyed><Detail /></Keyed>} />
         <Route path="/about" element={<About />} />
         <Route path="/terms" element={<Terms />} />
