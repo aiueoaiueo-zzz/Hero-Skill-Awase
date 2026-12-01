@@ -904,7 +904,7 @@ details.fold:not([open])>summary{margin-bottom:0}
 /* 投稿するボタンの下に、次の枠とのすき間（docs/DECISIONS.md BU） */
 .links+details.fold{margin-top:18px}
 /* 試合モード（docs/DECISIONS.md BV） */
-.matchbar{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #000;margin:0 0 10px;padding:6px 8px;min-height:46px}
+.matchbar{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #000;margin:0 0 10px;padding:0 8px;height:50px}
 .matchbar.on{box-shadow:3px 3px 0 var(--accent)}
 .mtoggle{display:flex;align-items:center;gap:8px;cursor:pointer;flex:none}
 .mtoggle .mt{font-weight:900;font-size:14px;white-space:nowrap}
@@ -918,7 +918,7 @@ details.fold:not([open])>summary{margin-bottom:0}
 .mchip .av{width:100%;height:100%;border-radius:0}
 .mchip b{position:absolute;right:-6px;top:-7px;width:15px;height:15px;border-radius:50%;background:#000;color:#fff;font-size:10px;line-height:15px;text-align:center}
 .mchip.empty{display:grid;place-items:center;border-style:dashed;border-color:#bbb;background:#fafafa;color:#bbb;font-family:"Chakra Petch",sans-serif;font-size:12px;cursor:default}
-.mopen{flex:none;padding:7px 10px;font-weight:900;font-size:13px;white-space:nowrap}
+.mopen{flex:none;padding:0 10px;height:32px;font-weight:900;font-size:13px;white-space:nowrap}
 .mopen:disabled{opacity:.4}
 .card.picked{outline:3px solid var(--accent);outline-offset:1px}
 .card .pickno{position:absolute;top:-7px;left:-7px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid #000;font-family:"Chakra Petch",sans-serif;font-size:13px;display:grid;place-items:center;z-index:10}
