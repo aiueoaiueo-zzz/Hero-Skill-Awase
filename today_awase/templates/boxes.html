@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+html,body{background:transparent}
+#vs,#tm,#st{position:absolute;left:20px}
+#vs{top:20px;width:247px}#tm{top:700px;width:293px}#st{top:1300px;width:293px}
+#vs .vs{padding:16px 12px!important}
+#vs .row{flex-direction:column;gap:4px}
+#vs .h{width:auto}
+#vs .h img{width:130px;height:130px;margin:0 auto 6px}
+#vs .h small{margin:0 auto 6px;font-size:17px}
+#vs .h b{font-size:32px;display:block;line-height:1.2}
+#vs .ar{transform:rotate(90deg);margin:4px 0 0;font-size:40px;line-height:1}
+#vs .cap{font-size:18px;margin-top:12px;line-height:1.35;letter-spacing:-.03em;white-space:nowrap}
+#tm .tm{padding:22px 16px 22px 16px;padding:20px 12px}
+#tm .chips{gap:6px;margin-bottom:10px}#tm .chip{font-size:19px}
+#tm .lb{font-size:18px}
+#tm .tx{font-size:34px;line-height:1.3;padding-left:10px}
+#tm .nt{font-size:20px}
+#st .st{grid-template-columns:1fr;gap:14px;padding:18px 12px}
+#st .st b{font-size:50px}#st .st span{font-size:18px}
+</style></head><body><div id="vs"></div><div id="tm"></div><div id="st"></div>
+<script src="data.js"></script><script>
+const B=boxes(1);vs.innerHTML=B.vs;tm.innerHTML=B.tm;st.innerHTML=B.st;fitTx(26);
+const c=document.querySelector('#vs .cap');let f=18;while(c.scrollWidth>c.clientWidth&&f>12){f-=.5;c.style.fontSize=f+'px';}
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
+</script></body></html>
