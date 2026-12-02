@@ -70,6 +70,20 @@ export function TimingCard({ t, num, actions, id, flash, className, videoFold }:
       className={`entry ${flash ? "flash" : ""} ${videoFold ? "tfold" : ""} ${shut ? "shut" : ""} ${className ?? ""}`}
       id={id}
       onClick={videoFold ? (e) => { if (!(e.target as HTMLElement).closest(".tbody")) setOpen((o) => !o); } : undefined}
+      // 読み上げ（VoiceOver・TalkBack）とキーボードでも開閉できるように、ボタンとして扱う
+      role={videoFold ? "button" : undefined}
+      tabIndex={videoFold ? 0 : undefined}
+      aria-expanded={videoFold ? open : undefined}
+      onKeyDown={
+        videoFold
+          ? (e) => {
+              if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+                e.preventDefault();
+                setOpen((o) => !o);
+              }
+            }
+          : undefined
+      }
     >
       <span className="pnum">{num}</span>
       <span className="chip">目印：{CUE_LABEL[t.cueType] || "その他"}</span>
