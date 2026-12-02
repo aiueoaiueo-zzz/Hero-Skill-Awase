@@ -932,6 +932,12 @@ details.fold:not([open])>summary{margin-bottom:0}
 .mpanel{border:3px solid #000;border-top:none;background:var(--bg);padding:10px 8px;margin-bottom:12px}
 /* 試合モード：ヘッダーの下が透けないように（タブがヘッダーにくっついて固定されて見える） */
 body:has(.mtabs) header{background:#fbfbfb}
+/* 試合モード：キャラ→キャラの枠を低く（アイコンの大きさはそのまま、名前を小さく） */
+.mpanel .vs{padding:6px 10px;margin-bottom:8px}
+.mpanel .vs .side small{margin-bottom:2px}
+.mpanel .vs .side .av{margin-bottom:5px}
+.mpanel .vs .side b{font-size:11px;line-height:1.25;display:block}
+.mpanel .vs .x{font-size:11px;line-height:1.3}
 .entry.tfold{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .entry.tfold .tbody{cursor:auto}
 .mopen{background:var(--accent);color:#fff;border:2px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer}

@@ -33,9 +33,12 @@ export function TargetsBody({ attacker, registered, base, match }: { attacker: H
   // 試合モード：相手を 3 キャラまで選んで、まとめて見る（docs/DECISIONS.md BV）
   const [on, setOn] = useState(matchMode.on);
   const [picked, setPicked] = useState<string[]>(matchMode.picked);
+  // ON／OFF を切り替えたら、選んだ相手はリセットする
   const toggle = (v: boolean) => {
     matchMode.on = v;
+    matchMode.picked = [];
     setOn(v);
+    setPicked([]);
   };
   const pick = (h: Hero) =>
     setPicked((p) => {

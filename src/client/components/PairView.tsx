@@ -109,6 +109,9 @@ export function PairView<X extends PairTiming>({
               <b>HS での合わせは不可能です</b>
               {`${T.name}の HS の無敵時間（${fmtInvincible(ng.short)}）${ng.cardTime ? `＋無発動カードの発生（${fmtSec(ng.cardTime)}）` : ""}が、${A.name}の HS のダメージ発生（${A.hsAttackLabel ? `${A.hsAttackLabel} ` : ""}${fmtSec(ng.attackTime)}）より短いため、HS では合わせられません。`}
             </>
+          ) : videoFold ? (
+            // 試合モード：一部不可は一文だけ
+            <>{`${ng.short.map((v) => v.label).join("・")}は合わせられません。`}</>
           ) : (
             <>
               <b>一部の場面では HS で合わせられません</b>
