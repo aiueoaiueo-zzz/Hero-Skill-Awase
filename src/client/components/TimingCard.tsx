@@ -73,7 +73,8 @@ export function TimingCard({ t, num, actions, id, flash, className, videoFold }:
     >
       <span className="pnum">{num}</span>
       <span className="chip">目印：{CUE_LABEL[t.cueType] || "その他"}</span>
-      {shut && <div className="taphint">タップで表示</div>}
+      {/* 開いているときも場所はとっておく（開閉でタイミングの枠が動かないように） */}
+      {videoFold && <div className="taphint" style={{ visibility: shut ? "visible" : "hidden" }}>タップで表示</div>}
       <div className="tim" style={{ marginTop: 6 }}>
         {formatCue(t.cueType, t.timingText)}
       </div>
