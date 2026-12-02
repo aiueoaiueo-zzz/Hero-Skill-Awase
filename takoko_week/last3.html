@@ -1,0 +1,31 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+html,body{width:1200px;height:1600px;overflow:hidden}
+.card{position:relative;width:1200px;height:1600px;overflow:hidden;background:url(bg.jpg) center/1200px 2133px}
+.rays{position:absolute;left:840px;top:640px;width:3400px;height:3400px;margin:-1700px 0 0 -1700px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 5deg,transparent 5deg 14deg)}
+.glow{position:absolute;left:840px;top:640px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:radial-gradient(rgba(255,240,180,.55),rgba(255,240,180,0) 65%)}
+.art{position:absolute;z-index:2}
+.art img{width:100%;display:block;filter:drop-shadow(9px 0 0 #fff) drop-shadow(-9px 0 0 #fff) drop-shadow(0 9px 0 #fff) drop-shadow(0 -9px 0 #fff) drop-shadow(22px 22px 0 rgba(0,0,0,.3))}
+.tag{position:absolute;left:44px;top:44px;background:#000;color:#ffe14a;font-family:"Chakra Petch";font-weight:700;font-size:34px;letter-spacing:.14em;padding:4px 18px 2px;z-index:5}
+.title{position:absolute;left:36px;top:118px;z-index:5;font-family:"Dela Gothic One";font-weight:400;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:13px 13px 0 #000;line-height:1.04}
+.title span{display:block;white-space:nowrap}
+.t1{font-size:112px}.t2{font-size:196px;color:#ff9ec4}.t3,.t4{font-size:170px;color:#ffe14a}
+.last{position:absolute;left:44px;top:1010px;z-index:6;transform:rotate(-4deg);background:#ff2d3c;color:#fff;border:6px solid #000;box-shadow:9px 9px 0 #000;padding:10px 24px 12px;font-weight:900;font-size:40px;line-height:1.25}
+.last b{font-family:"Dela Gothic One";font-weight:400;font-size:62px;display:block}
+.cta{position:absolute;left:44px;top:1240px;z-index:6;background:#fff;border:6px solid #000;box-shadow:9px 9px 0 #000;padding:12px 24px;font-size:34px;font-weight:900;line-height:1.4}
+.cta em{font-style:normal;color:#ff6a00}
+.foot{position:absolute;left:0;right:0;bottom:0;height:84px;background:#000;color:#fff;display:flex;align-items:center;gap:18px;padding:0 44px;z-index:7}
+.foot img{width:58px;height:58px}.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:36px;color:#ff6a00}
+.foot .url{font-family:"Chakra Petch";font-size:28px}.foot .c{margin-left:auto;font-size:24px;font-weight:900}
+</style></head><body><div class="card">
+<div class="rays"></div><div class="glow"></div>
+<div class="art" id="art"><img src="takoko_cutout.png"></div>
+<div class="tag">WEEKLY PICK UP</div>
+<div class="title"><span class="t1">今週のキャラ</span><span class="t2">タココ</span><span class="t3">ラスト</span><span class="t4">スパート!</span></div>
+<div class="last">本日 12/3（木）<b>最終日！</b></div>
+<div class="cta">知ってるタココの合わせ、<br><em>今日のうちに</em>かけこみ投稿！<br><small style="font-size:24px">イベントポイントもプラス</small></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span><span class="c">#ヒロアプ で検索！</span></div>
+</div><script>
+const K=1.65,FX=592,FY=374,CX=840,CY=640;const a=document.getElementById('art');
+a.style.width=(1174*K)+'px';a.style.left=(CX-FX*K)+'px';a.style.top=(CY-FY*K)+'px';
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
+</script></body></html>
