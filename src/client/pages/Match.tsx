@@ -14,8 +14,24 @@ import { openShare } from "../lib/share";
 
 /** 試合モードで選べる相手の数 */
 export const MATCH_MAX = 3;
-/** 試合モードのスイッチと選んだ相手（画面を行き来しても覚えておく） */
-export const matchMode = { on: false, picked: [] as string[] };
+/** 試合モードのスイッチと選んだ相手（画面を行き来しても覚えておく。再読み込みやスマホがタブを読み込み直したときも消えないよう sessionStorage にも置く） */
+const MM_KEY = "matchMode";
+export const matchMode: { on: boolean; picked: string[] } = (() => {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(MM_KEY) ?? "null");
+    if (v && typeof v.on === "boolean" && Array.isArray(v.picked)) return { on: v.on, picked: v.picked.filter((x: unknown) => typeof x === "string").slice(0, MATCH_MAX) };
+  } catch {
+    // 保存できない環境では、画面を行き来する間だけ覚えておく
+  }
+  return { on: false, picked: [] };
+})();
+export function saveMatchMode() {
+  try {
+    sessionStorage.setItem(MM_KEY, JSON.stringify(matchMode));
+  } catch {
+    // 保存できなくても動作は続ける
+  }
+}
 
 /** 合わせ可否の印（タブに出す）。自分のキャラの HS が攻撃型でない（カードが「−」）ときは出さない */
 function judgeMark(A: Hero, T: Hero) {
@@ -48,6 +64,15 @@ export function Match() {
     return () => ro.disconnect();
   }, []);
   useBootFx(true);
+  // 試合モードの画面を開いている＝試合モードは ON。URL の相手を選んだ状態にしておく
+  // （直接開いた・読み込み直したときでも、← で戻ると ON のまま 3 キャラが選ばれている）
+  const ids = targets.map((t) => t.id).join(",");
+  useLayoutEffect(() => {
+    if (!A || !ids) return;
+    matchMode.on = true;
+    matchMode.picked = ids.split(",");
+    saveMatchMode();
+  }, [A, ids]);
   if (!A || !targets.length) return <Navigate to={A ? `/h/${a}` : "/"} replace />;
   const T = targets[Math.min(cur, targets.length - 1)];
   return (

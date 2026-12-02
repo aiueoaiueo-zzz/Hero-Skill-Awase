@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { Avatar } from "../components/Avatar";
-import { matchMode, MATCH_MAX } from "./Match";
+import { matchMode, MATCH_MAX, saveMatchMode } from "./Match";
 import { heroMatches } from "../../shared/text";
 import { Header } from "../components/Header";
 import { HeroFilter, useHeroFilter } from "../components/HeroFilter";
@@ -37,6 +37,7 @@ export function TargetsBody({ attacker, registered, base, match }: { attacker: H
   const toggle = (v: boolean) => {
     matchMode.on = v;
     matchMode.picked = [];
+    saveMatchMode();
     setOn(v);
     setPicked([]);
   };
@@ -44,6 +45,7 @@ export function TargetsBody({ attacker, registered, base, match }: { attacker: H
     setPicked((p) => {
       const n = p.includes(h.id) ? p.filter((x) => x !== h.id) : p.length >= MATCH_MAX ? p : [...p, h.id];
       matchMode.picked = n;
+      saveMatchMode();
       return n;
     });
   const pickedHeroes = picked.map((id) => heroes.find((h) => h.id === id)).filter((h): h is Hero => !!h);
