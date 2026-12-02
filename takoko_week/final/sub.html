@@ -1,0 +1,7 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+html,body{background:transparent;margin:0}
+.x{position:absolute;left:60px;top:60px;font-family:"Dela Gothic One";font-weight:400;white-space:nowrap;line-height:1.04}
+#a{font-size:196px;visibility:hidden}
+#b{top:400px;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:7px 7px 0 #000;letter-spacing:.02em}
+</style></head><body><span class="x" id="a">タココ</span><span class="x" id="b">オクトバリ・ニャル・</span>
+<script>document.fonts.ready.then(()=>{const a=document.getElementById('a').getBoundingClientRect().width,b=document.getElementById('b');let f=60;b.style.fontSize=f+'px';f=f*a/b.getBoundingClientRect().width;b.style.fontSize=f+'px';document.body.dataset.w=a;document.body.dataset.f=f;document.body.dataset.ready=1;});</script></body></html>
