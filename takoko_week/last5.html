@@ -33,7 +33,7 @@ a.style.width=(1174*K)+'px';a.style.left=(CX-FX*K)+'px';a.style.top=(CY-FY*K)+'p
 document.fonts.ready.then(()=>{ht();}).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
 
 function ht(){const t=document.querySelector('.t1'),tt=t.querySelector('.tt'),cv=t.querySelector('.htc');
- const M=90,G=7,RMAX=2.6,S=3;const tr=t.getBoundingClientRect(),rr=tt.getBoundingClientRect();
+ const M=90,G=5,RMAX=1.9,S=3;const tr=t.getBoundingClientRect(),rr=tt.getBoundingClientRect();
  const W=Math.ceil(rr.width+M*2),H=Math.ceil(rr.height+M*2);cv.width=W*S;cv.height=H*S;cv.style.width=W+'px';cv.style.height=H+'px';
  cv.style.left=(rr.left-tr.left-M)+'px';cv.style.top=(rr.top-tr.top-M)+'px';
  const a=document.createElement('canvas');a.width=W;a.height=H;const g=a.getContext('2d');const cs=getComputedStyle(tt);
