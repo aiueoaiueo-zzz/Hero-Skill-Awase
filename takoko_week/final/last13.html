@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+html,body{width:1200px;height:1600px;overflow:hidden}
+.card{position:relative;width:1200px;height:1600px;overflow:hidden;background:url(bg.jpg) center/1200px 2133px}
+.rays{position:absolute;left:840px;top:640px;width:3400px;height:3400px;margin:-1700px 0 0 -1700px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 5deg,transparent 5deg 14deg)}
+.glow{position:absolute;left:840px;top:640px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:radial-gradient(rgba(255,240,180,.55),rgba(255,240,180,0) 65%)}
+.art{position:absolute;z-index:2}
+.art img{width:100%;display:block;filter:drop-shadow(9px 0 0 #fff) drop-shadow(-9px 0 0 #fff) drop-shadow(0 9px 0 #fff) drop-shadow(0 -9px 0 #fff) drop-shadow(22px 22px 0 rgba(0,0,0,.3))}
+.tag{position:absolute;left:44px;top:44px;background:#000;color:#ff6a00;font-family:"Chakra Petch";font-weight:700;font-size:34px;letter-spacing:.14em;padding:4px 18px 2px;z-index:5}
+.title{position:absolute;left:36px;top:118px;z-index:5;font-family:"Dela Gothic One";font-weight:400;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:13px 13px 0 #000;line-height:1.04}
+.title span{display:block;white-space:nowrap}
+.t1{font-size:112px}.t2{font-size:196px;color:#ff9ec4}.t3,.t4{font-size:170px;color:#fff}
+.last{position:absolute;left:44px;top:1010px;z-index:6;transform:rotate(-4deg);background:#ff2d3c;color:#fff;border:6px solid #000;box-shadow:9px 9px 0 #000;padding:10px 24px 12px;font-weight:900;font-size:40px;line-height:1.25}
+.last b{font-family:"Dela Gothic One";font-weight:400;font-size:62px;display:block}
+.cta{position:absolute;left:44px;top:1240px;z-index:6;background:#fff;border:6px solid #000;box-shadow:9px 9px 0 #000;padding:12px 24px;font-size:34px;font-weight:900;line-height:1.4}
+.cta em{font-style:normal;color:#ff6a00}
+.foot{position:absolute;left:0;right:0;bottom:0;height:84px;background:#000;color:#fff;display:flex;align-items:center;gap:18px;padding:0 44px;z-index:7}
+.foot img{width:58px;height:58px}.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:36px;color:#ff6a00}
+.foot .url{font-family:"Chakra Petch";font-size:28px}.foot .c{margin-left:auto;font-size:24px;font-weight:900}
+.oct{position:absolute;z-index:4;font-family:"Noto Color Emoji";line-height:1;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.25))}
+.t1{position:relative;isolation:isolate}.t1 .tt{position:relative}.t1 .htc{position:absolute;z-index:-1;pointer-events:none}
+.foot .c{font-size:17px!important;font-weight:700!important;color:#bbb;text-align:right;line-height:1.4}
+.title .t1{-webkit-text-stroke:7px #000;text-shadow:7px 7px 0 #000}
+.foot .c{font-size:24px!important;color:#fff!important;font-weight:900!important}
+.last{font-size:54px!important;font-family:"Dela Gothic One"!important;font-weight:400!important;line-height:1.15!important}
+.last b{margin-left:64px;font-size:76px!important}
+.last{font-size:64px!important;padding:10px 48px 14px!important}
+</style></head><body><div class="card">
+<div class="rays"></div><div class="glow"></div>
+<div class="art" id="art"><img src="takoko_cutout.png"></div>
+<div class="oct" style="left:470px;top:40px;font-size:64px;transform:rotate(-12deg)">🐙</div><div class="oct" style="left:1060px;top:130px;font-size:80px;transform:rotate(10deg)">🐙</div><div class="oct" style="left:40px;top:560px;font-size:70px;transform:rotate(-8deg)">🐙</div><div class="oct" style="left:440px;top:1000px;font-size:58px;transform:rotate(12deg)">🐙</div><div class="oct" style="left:30px;top:1180px;font-size:52px;transform:rotate(-10deg)">🐙</div><div class="tag">WEEKLY PICK UP</div>
+<div class="title"><span class="t1"><canvas class="htc"></canvas><span class="tt">今週のキャラ</span></span><span class="t2">タココ</span><span class="t3">ラスト</span><span class="t4">スパート!</span></div>
+<div class="last">本日<b>最終日！</b></div>
+<div class="cta">知ってるタココの合わせ、<br><em>今日のうちに</em>かけこみ投稿！<br><small style="font-size:24px">イベントポイントもプラス</small></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span><span class="c">リリースイベント開催中！</span></div>
+</div><script>
+const K=1.65,FX=592,FY=374,CX=780,CY=560;const a=document.getElementById('art');
+a.style.width=(1174*K)+'px';a.style.left=(CX-FX*K)+'px';a.style.top=(CY-FY*K)+'px';
+document.fonts.ready.then(()=>{ht();}).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
+
+function ht(){const t=document.querySelector('.t1'),tt=t.querySelector('.tt'),cv=t.querySelector('.htc');
+ const M=90,G=5,RMAX=1.9,S=3;const tr=t.getBoundingClientRect(),rr=tt.getBoundingClientRect();
+ const W=Math.ceil(rr.width+M*2),H=Math.ceil(rr.height+M*2);cv.width=W*S;cv.height=H*S;cv.style.width=W+'px';cv.style.height=H+'px';
+ cv.style.left=(rr.left-tr.left-M)+'px';cv.style.top=(rr.top-tr.top-M)+'px';
+ const a=document.createElement('canvas');a.width=W;a.height=H;const g=a.getContext('2d');const cs=getComputedStyle(tt);
+ g.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;g.textBaseline='middle';const txt=tt.textContent;
+ const draw=(blur,al,dx,dy)=>{g.filter=`blur(${blur}px)`;g.globalAlpha=al;g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=22;g.lineJoin='round';g.strokeText(txt,M+dx,H/2+dy);g.fillText(txt,M+dx,H/2+dy);};
+ draw(30,1,16,16);draw(14,.9,16,16);draw(4,.8,12,12);
+ const d=g.getImageData(0,0,W,H).data;let mx=0;for(let k=3;k<d.length;k+=4)mx=Math.max(mx,d[k]);
+ const c=cv.getContext('2d');c.scale(S,S);
+ for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G){const v=d[(Math.floor(y)*W+Math.floor(x))*4+3]/mx;const r=RMAX*Math.pow(v,1.1);if(r>0.35){c.fillStyle=`rgba(255,255,255,${(0.35+0.65*v).toFixed(2)})`;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}}}
+</script></body></html>
