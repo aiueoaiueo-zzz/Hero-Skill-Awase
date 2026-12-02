@@ -1,0 +1,148 @@
+<title>タコ絵文字の配置</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, playful subject
+   IDEA a light table where cut-out stickers are slid, sized and turned on a 3:4 poster
+   PICTURE the poster board itself with the real parts, filling the height
+   COLOUR graphite ground, white ink, ヒロアプ orange accent, cyan selection
+   TYPE Zen Kaku Gothic New 900 heads, 500 text
+   LAYOUT laptop: board left at full height, panel right; phone: board on top, panel below, copy bar fixed */
+:root{color-scheme:dark;--bg:#17181b;--panel:#222429;--line:#3a3d44;--ink:#f3f3f3;--mute:#a7abb3;--acc:#ff6a00;--sel:#2ad4ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:auto minmax(0,380px);gap:24px;justify-content:center;padding:16px max(3vw,16px,env(safe-area-inset-right,0px)) 96px max(3vw,16px,env(safe-area-inset-left,0px));min-height:100%}
+.wrap{position:relative;height:calc(100svh - 120px);aspect-ratio:3/4;max-width:100%;overflow:hidden;border-radius:6px}
+.stage{position:absolute;left:0;top:0;width:1200px;height:1600px;transform-origin:0 0;background:#ff6a00 url(parts/bg.jpg) 0 0/1200px 1600px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.part{position:absolute;left:0;top:0;cursor:grab;touch-action:none;transform-origin:50% 50%}
+.part img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.part.sel{outline:5px solid var(--sel);outline-offset:3px}
+.part.off{display:none}
+.hd{display:none;position:absolute;width:56px;height:56px;border-radius:50%;border:6px solid #fff;touch-action:none}
+.part.sel .hd{display:block}
+.hd.sz{right:-28px;bottom:-28px;background:var(--sel);cursor:nwse-resize}
+.hd.rt{left:50%;top:-96px;margin-left:-28px;background:#ffd84a;cursor:grab}
+.hd.rt::after{content:"";position:absolute;left:50%;top:50px;width:5px;height:40px;margin-left:-2.5px;background:#fff}
+.guide{position:absolute;background:var(--sel);z-index:9999;pointer-events:none;display:none}
+.gv{top:0;bottom:0;width:4px;margin-left:-2px}.gh{left:0;right:0;height:4px;margin-top:-2px}
+.panel{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+h1{font-size:26px;line-height:1.15;font-weight:900;margin:0}
+.lead{color:var(--mute);margin:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.box h2{font-size:15px;font-weight:900;margin:0 0 10px}
+.list{display:grid;gap:4px;max-height:300px;overflow:auto}
+.row{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:5px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.row.sel{border-color:var(--sel);background:#1b3440}
+.row input{width:20px;height:20px;accent-color:var(--acc)}
+.row small{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctrl{display:grid;gap:10px}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.ctrl input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:700;color:var(--ink);background:#30333a;border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:42px;cursor:pointer}
+button:hover{background:#3a3e46}button:active{transform:translateY(1px)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#111;min-width:220px}
+.hint{color:var(--mute);font-size:13px;margin:0}
+textarea{width:100%;height:80px;font:12px/1.4 ui-monospace,Menlo,monospace;background:#111215;color:#dfe;border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical}
+.fbar{position:fixed;left:0;right:0;bottom:0;z-index:2000;display:flex;gap:12px;align-items:center;justify-content:center;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(23,24,27,.96);border-top:1px solid var(--line)}
+.msg{color:#7fe3a3;font-weight:700;font-size:13px;margin:0}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.wrap{height:auto;width:min(100%,calc((100svh - 220px)*3/4));margin:0 auto}}
+</style>
+
+<div class="app">
+  <div class="wrap" id="wrap"><div class="stage" id="stage"><div class="guide gv" id="gv"></div><div class="guide gh" id="gh"></div></div></div>
+  <div class="panel">
+    <h1>タコ🐙の配置</h1>
+    <p class="lead">パーツをドラッグで移動。青い丸で大きさ、黄色い丸で回転。並べ終わったら下のボタンでコードをコピーして、チャットに貼ってください。</p>
+    <div class="box ctrl">
+      <label for="size"><span id="selname">パーツを選択</span><span id="sizev">–</span></label>
+      <input type="range" id="size" min="10" max="300" value="100" disabled aria-label="大きさ">
+      <label for="rot"><span>回転</span><span id="rotv">–</span></label>
+      <input type="range" id="rot" min="-180" max="180" value="0" disabled aria-label="回転">
+      <div class="btns"><button id="r0">回転を0°に</button><button id="front">前面へ</button><button id="back">背面へ</button><button id="cx">左右中央</button><button id="undo">1つ戻す</button><button id="reset">最初の配置</button></div>
+      <p class="hint">矢印キーで1px、Shift＋矢印で10px。中央・端・ほかのパーツの端に吸い付きます（Altを押しながらだと吸い付きません）。</p>
+    </div>
+    <div class="box"><h2>パーツ（チェックを外すと非表示）</h2><div class="list" id="list"></div></div>
+    <div class="box"><h2>配置コード</h2><textarea id="code" readonly></textarea></div>
+  </div>
+</div>
+<div class="fbar"><button class="pri" id="copy">配置コードをコピー</button><p class="msg" id="msg"></p></div>
+
+<script>
+{
+const INIT=[{"k": "oct1", "src": "oct.png", "x": 470, "y": 40, "w": 73.3, "h": 67.3, "r": 0}, {"k": "oct2", "src": "oct.png", "x": 1060, "y": 130, "w": 91.7, "h": 84.2, "r": 10}, {"k": "oct3", "src": "oct.png", "x": 590, "y": 300, "w": 80.2, "h": 73.6, "r": -8}, {"k": "oct4", "src": "oct.png", "x": 440, "y": 1000, "w": 66.5, "h": 61.1, "r": 12}, {"k": "oct5", "src": "oct.png", "x": 30, "y": 1180, "w": 59.6, "h": 54.7, "r": -10}];
+const NAMES={art:'タココ（イラスト）',tag:'WEEKLY PICK UP',t1:'今週のキャラ',t2:'タココ（文字）',t3:'ラスト',t4:'スパート!',last:'本日 最終日！',cta:'かけこみ投稿の枠',foot:'ヒロアプ（下の帯）',oct1:'🐙 1',oct2:'🐙 2',oct3:'🐙 3',oct4:'🐙 4',oct5:'🐙 5'};
+const KEY='oct-puzzle-v1';
+const stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
+const fresh=()=>INIT.map((d,i)=>({...d,z:i+1,on:true}));
+let P;try{P=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(P)||P.length!==INIT.length)P=fresh();
+const by=k=>P.find(d=>d.k===k);
+let sel=null,hist=[];
+const els={};
+for(const d of P){const e=document.createElement('div');e.className='part';e.dataset.k=d.k;e.innerHTML=`<img src="parts/${d.src}" alt=""><span class="hd sz"></span><span class="hd rt"></span>`;stage.appendChild(e);els[d.k]=e;}
+const list=document.getElementById('list');
+list.innerHTML=[...P].reverse().map(d=>`<div class="row" data-k="${d.k}"><input type="checkbox" id="on-${d.k}" aria-label="${NAMES[d.k]}を表示"><span>${NAMES[d.k]||d.k}</span><small id="sz-${d.k}"></small></div>`).join('');
+const sc=()=>wrap.clientWidth/1200;
+const fit=()=>{stage.style.transform=`scale(${sc()})`;};
+const ro=new ResizeObserver(fit);ro.observe(wrap);fit();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const push=()=>{hist.push(JSON.stringify(P));if(hist.length>100)hist.shift();};
+const base=k=>INIT.find(d=>d.k===k);
+function render(){
+  for(const d of P){const e=els[d.k];e.style.width=d.w+'px';e.style.height=d.h+'px';e.style.transform=`translate(${d.x}px,${d.y}px) rotate(${d.r}deg)`;e.style.zIndex=d.z;
+    e.classList.toggle('off',!d.on);e.classList.toggle('sel',sel===d.k);
+    document.getElementById('on-'+d.k).checked=d.on;document.getElementById('sz-'+d.k).textContent=Math.round(d.w/base(d.k).w*100)+'%';
+    list.querySelector(`[data-k="${d.k}"]`).classList.toggle('sel',sel===d.k);}
+  const s=document.getElementById('size'),r=document.getElementById('rot');s.disabled=r.disabled=!sel;
+  document.getElementById('selname').textContent=sel?(NAMES[sel]||sel)+' の大きさ':'パーツを選択';
+  if(sel){const d=by(sel),p=Math.round(d.w/base(sel).w*100);s.value=p;r.value=Math.round(d.r);document.getElementById('sizev').textContent=p+'%';document.getElementById('rotv').textContent=Math.round(d.r)+'°';}
+  else{document.getElementById('sizev').textContent=document.getElementById('rotv').textContent='–';}
+  const out=P.map(d=>d.on?{k:d.k,x:+d.x.toFixed(1),y:+d.y.toFixed(1),w:+d.w.toFixed(1),r:+d.r.toFixed(1),z:d.z}:{k:d.k,off:1});
+  document.getElementById('code').value='OCT_LAYOUT '+JSON.stringify(out);save();}
+const gv=document.getElementById('gv'),gh=document.getElementById('gh');
+function snap(d){const T=12;let sx=null,sy=null;const cx=d.x+d.w/2,cy=d.y+d.h/2;
+  if(Math.abs(cx-600)<T){d.x=600-d.w/2;sx=600;}
+  else for(const [a,b] of [[d.x,0],[d.x+d.w,1200]])if(Math.abs(a-b)<T){d.x+=b-a;sx=b;break;}
+  for(const o of P){if(o===d||!o.on||o.k==='art'||o.r||d.r)continue;
+    if(sx===null)for(const [a,b] of [[d.x,o.x],[d.x+d.w,o.x+o.w],[cx,o.x+o.w/2]])if(Math.abs(a-b)<T){d.x+=b-a;sx=b;break;}
+    if(sy===null)for(const [a,b] of [[d.y,o.y],[d.y+d.h,o.y+o.h],[d.y,o.y+o.h],[d.y+d.h,o.y]])if(Math.abs(a-b)<T){d.y+=b-a;sy=b;break;}}
+  gv.style.display=sx===null?'none':'block';gv.style.left=sx+'px';gh.style.display=sy===null?'none':'block';gh.style.top=sy+'px';}
+let drag=null;
+const toStage=ev=>{const r=stage.getBoundingClientRect(),c=sc();return {x:(ev.clientX-r.left)/c,y:(ev.clientY-r.top)/c};};
+stage.addEventListener('pointerdown',ev=>{const pe=ev.target.closest('.part');if(!pe){sel=null;render();return;}
+  const k=pe.dataset.k,d=by(k);sel=k;push();const pt=toStage(ev);
+  const mode=ev.target.classList.contains('sz')?'size':ev.target.classList.contains('rt')?'rot':'move';
+  drag={k,mode,px:pt.x,py:pt.y,x:d.x,y:d.y,w:d.w,h:d.h,r:d.r,alt:ev.altKey};
+  stage.setPointerCapture(ev.pointerId);ev.preventDefault();render();});
+stage.addEventListener('pointermove',ev=>{if(!drag)return;const d=by(drag.k),pt=toStage(ev);
+  if(drag.mode==='move'){d.x=drag.x+pt.x-drag.px;d.y=drag.y+pt.y-drag.py;if(!ev.altKey)snap(d);}
+  else if(drag.mode==='size'){const cx=drag.x+drag.w/2,cy=drag.y+drag.h/2,d0=Math.hypot(drag.px-cx,drag.py-cy),d1=Math.hypot(pt.x-cx,pt.y-cy);
+    const f=Math.max(.05,d1/Math.max(1,d0));d.w=drag.w*f;d.h=drag.h*f;d.x=cx-d.w/2;d.y=cy-d.h/2;}
+  else{const cx=d.x+d.w/2,cy=d.y+d.h/2;let a=Math.atan2(pt.y-cy,pt.x-cx)*180/Math.PI+90;if(a>180)a-=360;if(!ev.shiftKey){for(const s of [-180,-90,0,90,180])if(Math.abs(a-s)<4)a=s;}d.r=a;}
+  render();});
+const end=()=>{drag=null;gv.style.display=gh.style.display='none';};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+list.addEventListener('click',ev=>{const r=ev.target.closest('.row');if(!r)return;const k=r.dataset.k;
+  if(ev.target.matches('input')){push();by(k).on=ev.target.checked;if(!by(k).on&&sel===k)sel=null;render();return;}
+  if(by(k).on){sel=k;render();}});
+document.getElementById('size').addEventListener('input',e=>{if(!sel)return;const d=by(sel),b=base(sel),cx=d.x+d.w/2,cy=d.y+d.h/2;d.w=b.w*e.target.value/100;d.h=b.h*e.target.value/100;d.x=cx-d.w/2;d.y=cy-d.h/2;render();});
+document.getElementById('rot').addEventListener('input',e=>{if(!sel)return;by(sel).r=+e.target.value;render();});
+for(const id of ['size','rot'])document.getElementById(id).addEventListener('pointerdown',()=>{if(sel)push();});
+const zs=()=>P.map(d=>d.z);
+document.getElementById('r0').onclick=()=>{if(!sel)return;push();by(sel).r=0;render();};
+document.getElementById('front').onclick=()=>{if(!sel)return;push();by(sel).z=Math.max(...zs())+1;render();};
+document.getElementById('back').onclick=()=>{if(!sel)return;push();by(sel).z=Math.min(...zs())-1;render();};
+document.getElementById('cx').onclick=()=>{if(!sel)return;push();const d=by(sel);d.x=600-d.w/2;render();};
+document.getElementById('undo').onclick=()=>{const h=hist.pop();if(h){P=JSON.parse(h);render();}};
+document.getElementById('reset').onclick=()=>{push();P=fresh();sel=null;render();};
+document.addEventListener('keydown',e=>{if(!sel||e.target.matches('input,textarea'))return;const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m)return;
+  e.preventDefault();push();const n=e.shiftKey?10:1,d=by(sel);d.x+=m[0]*n;d.y+=m[1]*n;render();});
+document.getElementById('copy').onclick=async()=>{const t=document.getElementById('code'),msg=document.getElementById('msg');let ok=false;
+  try{await navigator.clipboard.writeText(t.value);ok=true;}catch(e){}
+  if(!ok){try{t.focus();t.select();t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy');}catch(e){}}
+  msg.textContent=ok?'コピーしました！チャットに貼ってください':'コピーできませんでした。配置コードの枠を長押ししてコピーしてください';if(!ok)t.scrollIntoView({block:'center'});};
+render();
+}
+</script>

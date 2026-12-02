@@ -1,0 +1,13 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+html,body{background:transparent;margin:0}
+.n{position:absolute;left:60px;font-family:"Dela Gothic One";font-weight:400;white-space:nowrap;line-height:1.04}
+.n span{position:absolute;left:0;top:0}
+.n .sh{color:#000}.n .sk{color:#000}
+.n .gr{background:linear-gradient(180deg,#ff8fbf 15%,#ffc4dc 50%,#9fd6ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#t{top:60px;font-size:196px}#t .sh{-webkit-text-stroke:11px #000;transform:translate(13px,13px)}#t .sk{-webkit-text-stroke:11px #000}
+#s{top:400px}#s .sh{-webkit-text-stroke:5px #000;transform:translate(5px,5px)}#s .sk{-webkit-text-stroke:5px #000}
+.ref{visibility:hidden;position:static!important}
+</style></head><body>
+<div class="n" id="t"><span class="ref">タココ</span><span class="sh">タココ</span><span class="sk">タココ</span><span class="gr">タココ</span></div>
+<div class="n" id="s"><span class="ref">オクトバリ・ニャル・</span><span class="sh">オクトバリ・ニャル・</span><span class="sk">オクトバリ・ニャル・</span><span class="gr">オクトバリ・ニャル・</span></div>
+<script>document.fonts.ready.then(()=>{const a=document.querySelector('#t .ref').getBoundingClientRect().width,s=document.getElementById('s');s.style.fontSize='60px';const w=document.querySelector('#s .ref').getBoundingClientRect().width;s.style.fontSize=(60*a*0.97/w)+'px';document.body.dataset.ready=1;});</script></body></html>
