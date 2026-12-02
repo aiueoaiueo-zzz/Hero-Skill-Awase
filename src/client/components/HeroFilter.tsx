@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HERO_ROLES, HS_RATING, type HeroRole } from "../../shared/constants";
 import { fmtSec } from "../../shared/hs";
 import type { Hero } from "../../shared/types";
@@ -81,6 +81,20 @@ export function useHeroFilter(kind: PickKind) {
 
 export function HeroFilter({ sort, dir, kind, role, set, pick }: { role: HeroRole | null; sort: HeroSort; dir: SortDir; kind: PickKind; set: (p: Partial<State>) => void; pick: (s: HeroSort) => void }) {
   const [info, setInfo] = useState(false);
+  // ⓘ の説明はツールチップ（吹き出し）で出す。吹き出しの外を押すか Esc で閉じる（docs/DECISIONS.md BX）
+  const tipRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!info) return;
+    const close = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !tipRef.current?.contains(e.target as Node)) setInfo(false);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [info]);
   const r = HS_RATING[kind];
   const S = SORTS(kind);
   // 選んでいる並び順には向き（▲／▼）だけを出す（読み上げ用に「古い順」などを付ける）。もう一度押すと逆になる
@@ -105,21 +119,23 @@ export function HeroFilter({ sort, dir, kind, role, set, pick }: { role: HeroRol
           {label("time")}
         </button>
         {/* 並び順のボタンと ⓘ を 1 つの枠に入れて、並び順の最後に置く（ボタンの中にボタンは置けないので、枠で囲む） */}
-        <span className={`sortbox ${sort === "importance" ? "on" : ""}`}>
+        <span className={`sortbox ${sort === "importance" ? "on" : ""}`} ref={tipRef}>
           <button onClick={() => pick("importance")}>{label("importance")}</button>
-          <button className={`info ${info ? "open" : ""}`} aria-label={`${r.name}とは`} aria-expanded={info} onClick={() => setInfo(!info)}>
+          <button className={`info ${info ? "open" : ""}`} aria-label={`${r.name}とは`} aria-expanded={info} aria-describedby={info ? "hinfo-tip" : undefined} onClick={() => setInfo(!info)}>
             ⓘ
           </button>
+          {info && (
+            <span className="hinfo tip" id="hinfo-tip" role="tooltip">
+              <b>{r.name}とは</b>
+              {r.help.map((t, i) => (
+                <span className="p" key={i}>
+                  {t}
+                </span>
+              ))}
+            </span>
+          )}
         </span>
       </div>
-      {info && (
-        <div className="hinfo">
-          <b>{r.name}とは</b>
-          {r.help.map((t, i) => (
-            <p key={i}>{t}</p>
-          ))}
-        </div>
-      )}
       <div className="hfrow roles">
         <button className={!role ? "on" : ""} onClick={() => set({ role: null })}>
           全ロール

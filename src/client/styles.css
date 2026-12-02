@@ -597,6 +597,14 @@ a.entry.ulink{display:block;text-decoration:none;color:inherit}
 .hinfo b{display:block;font-size:13px;margin-bottom:4px}
 .hinfo p{margin:0 0 4px;white-space:pre-line}
 .hinfo p:last-child{margin:0}
+/* 並び順の ⓘ：ツールチップ（吹き出し）。ⓘ の下に重ねて出し、下の一覧は動かさない */
+.hfrow .sortbox{position:relative}
+.hinfo.tip{position:absolute;right:-2px;top:calc(100% + 10px);z-index:30;width:min(300px,calc(100vw - 32px));text-align:left;letter-spacing:.01em;font-weight:500;box-shadow:4px 4px 0 #000;white-space:normal}
+.hinfo.tip::before{content:"";position:absolute;right:10px;top:-8px;width:12px;height:12px;background:#fff;border-left:1px solid #000;border-top:1px solid #000;transform:rotate(45deg)}
+.hinfo.tip,.hinfo.tip b,.hinfo.tip .p{width:auto!important;min-width:0;flex:none;writing-mode:horizontal-tb}
+.hinfo.tip{width:min(300px,calc(100vw - 32px))!important}
+.hinfo.tip .p{display:block;margin:0 0 4px;white-space:pre-line}
+.hinfo.tip .p:last-child{margin:0}
 .atknote{font-size:12px;color:var(--sub);margin:-4px 2px 10px}
 .hcard .hinv .secin{flex:1;min-width:0}
 .hcard .hinv .secin input.atkin{flex:1;min-width:0;width:auto;padding:4px 6px;font-size:12.5px}
