@@ -101,6 +101,7 @@ function MatchPair({ A, T }: { A: Hero; T: Hero }) {
         loaded={!!data}
         tab={tab}
         onTab={select}
+        videoFold
         emptyText={
           <>
             まだ情報がありません。

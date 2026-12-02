@@ -41,6 +41,7 @@ export function PairView<X extends PairTiming>({
   cardClass,
   emptyText,
   showBlocked,
+  videoFold,
 }: {
   A?: Hero;
   T?: Hero;
@@ -55,6 +56,8 @@ export function PairView<X extends PairTiming>({
   emptyText: ReactNode;
   /** 管理画面：合わせ不可の攻撃方法のタイミングも出す */
   showBlocked?: boolean;
+  /** 試合モード：動画を ▼ でたたむ */
+  videoFold?: boolean;
 }) {
   // 自分の HS で、相手の HS 明けに時間が足りるか（足りないときだけ理由が入る）
   const ng = hsJudge(A, T);
@@ -144,7 +147,7 @@ export function PairView<X extends PairTiming>({
             {ATTACK_NOTE[cur] && <div className="atknote">{ATTACK_NOTE[cur]}</div>}
             {list.length ? (
               list.map((x, i) => (
-                <TimingCard key={x.id} id={`t-${x.id}`} flash={flashId === x.id} t={x} num={i + 1} className={cardClass?.(x)} actions={actions(x)} />
+                <TimingCard key={x.id} id={`t-${x.id}`} flash={flashId === x.id} t={x} num={i + 1} className={cardClass?.(x)} actions={actions(x)} videoFold={videoFold} />
               ))
             ) : (
               <div className="empty">「{ATTACK_LABEL[cur]}」での合わせ方はまだありません</div>

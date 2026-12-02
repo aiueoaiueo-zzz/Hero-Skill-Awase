@@ -61,7 +61,7 @@ export function Who({ nickname, supportCode, badge }: { nickname: string | null;
 }
 
 /** 詳細画面のタイミングカード（試作版 pointCard を移植） */
-export function TimingCard({ t, num, actions, id, flash, className }: { t: TimingCardData; num: number; actions?: ReactNode; id?: string; flash?: boolean; className?: string }) {
+export function TimingCard({ t, num, actions, id, flash, className, videoFold }: { t: TimingCardData; num: number; actions?: ReactNode; id?: string; flash?: boolean; className?: string; videoFold?: boolean }) {
   return (
     <div className={`entry ${flash ? "flash" : ""} ${className ?? ""}`} id={id}>
       <span className="pnum">{num}</span>
@@ -70,7 +70,16 @@ export function TimingCard({ t, num, actions, id, flash, className }: { t: Timin
         {formatCue(t.cueType, t.timingText)}
       </div>
       {t.note && <div className="note">{t.note}</div>}
-      {t.videoUrl && <PostVideo src={t.videoUrl} />}
+      {/* 試合モードでは動画を ▼ でたたむ（目印・備考などは閉じていても見える。docs/DECISIONS.md BV） */}
+      {t.videoUrl &&
+        (videoFold ? (
+          <details className="vfold">
+            <summary>動画を見る</summary>
+            <PostVideo src={t.videoUrl} />
+          </details>
+        ) : (
+          <PostVideo src={t.videoUrl} />
+        ))}
       <Who nickname={t.nickname} supportCode={t.supportCode} badge={t.badge} />
       <div className="foot">
         <span>{t.reviewedAt ? `${fmtDate(t.reviewedAt)} 承認` : ""}</span>
