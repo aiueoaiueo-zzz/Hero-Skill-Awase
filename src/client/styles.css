@@ -923,11 +923,11 @@ details.fold:not([open])>summary{margin-bottom:0}
 .card .pickno{position:absolute;top:-7px;left:-7px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid #000;font-family:"Chakra Petch",sans-serif;font-size:13px;display:grid;place-items:center;z-index:10}
 .card.picked{z-index:3}
 .mtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0;position:sticky;z-index:4;background:#fbfbfb;padding-top:4px;border-bottom:3px solid #000}
-.mtab{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #000;border-bottom:none;background:#e6e6e6;padding:6px 2px 6px;font-weight:900;cursor:pointer;color:#000;min-width:0}
+.mtab{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #000;border-bottom:none;background:#cfcfcf;padding:6px 2px 6px;font-weight:900;cursor:pointer;color:#000;min-width:0}
 .mtab .av{width:44px;height:44px;border-radius:0;border:2px solid #000}
 .mtab .mn{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mtab .mj{font-size:11px}
-.mtab.on{background:#fff;border-width:3px;border-bottom:none;padding-bottom:9px}
+.mtab.on{background:#fff;border-width:3px;border-bottom:none;padding-bottom:9px;margin-bottom:-3px;position:relative;z-index:1}
 .mj.ok{color:#1f9d55}.mj.ng{color:#d93636}.mj.pt{color:#d98a00}
 .mpanel{border:3px solid #000;border-top:none;background:var(--bg);padding:10px 8px;margin-bottom:12px}
 /* 試合モード：ヘッダーの下が透けないように（タブがヘッダーにくっついて固定されて見える） */
