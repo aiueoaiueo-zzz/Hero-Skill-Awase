@@ -938,6 +938,8 @@ body:has(.mtabs) header{background:#fbfbfb}
 .mpanel .vs .side .av{margin-bottom:5px}
 .mpanel .vs .side b{font-size:11px;line-height:1.25;display:block}
 .mpanel .vs .x{font-size:11px;line-height:1.3}
+.entry.tfold{position:relative}
+.entry.tfold .taphint{position:absolute;right:12px;top:12px;font-size:12px;font-weight:700;color:#555}
 .entry.tfold{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .entry.tfold .tbody{cursor:auto}
 .mopen{background:var(--accent);color:#fff;border:2px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer}
