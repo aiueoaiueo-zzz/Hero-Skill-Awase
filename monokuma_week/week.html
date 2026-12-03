@@ -49,7 +49,7 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 .st .two .r{display:flex;align-items:baseline;gap:8px}
 .st .two em{font-style:normal;font-size:20px;color:#555;margin-left:10px;white-space:nowrap}
 .st .two b{white-space:nowrap}
-.art{position:absolute;left:430px;top:100px;width:1040px;z-index:3;transform:rotate(3deg)}
+.art{position:absolute;left:361.9px;top:159.8px;width:1040px;z-index:3;transform:rotate(3deg)}
 .art img{width:100%;display:block}
 .tagm{position:absolute;right:46px;top:1100px;z-index:4;background:#e8222c;color:#fff;border:5px solid #000;box-shadow:6px 6px 0 #000;font-family:"Chakra Petch";font-weight:700;font-size:34px;letter-spacing:.14em;padding:2px 18px;transform:rotate(-6deg)}
 .chain{position:absolute;z-index:2;overflow:visible;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.45))}
@@ -111,5 +111,8 @@ function alignName(){const im=document.querySelector('.art img'),r=im.getBoundin
  const px=a.left+(94+136)*(a.width/896),py=a.top+(94+415)*(a.width/896);const th=3*Math.PI/180;
  const ny=cy+(px-cx)*Math.sin(th)+(py-cy)*Math.cos(th);
  const n=document.querySelector('.nm'),nr=document.querySelector('.nm .name').getBoundingClientRect();n.style.top=(parseFloat(getComputedStyle(n).top)+ny-(nr.top+nr.height/2))+'px';}
-document.fonts.ready.then(()=>{alignName();alignGhost();const t=document.querySelector('.title');halftone(t,t.querySelector('.tt'),t.querySelector('.htc'),110);}).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
+function applyLayout(){const g=document.querySelector('.ghost');g.style.left=(parseFloat(g.style.left)+150.7)+'px';g.style.top=(150-5.5)+'px';
+ const n=document.querySelector('.nm');const rg=document.createRange();rg.selectNodeContents(n.querySelector('.name'));
+ const nr=n.getBoundingClientRect();const S=568/681.3;n.style.transformOrigin='1.3px 26.7px';n.style.transform=`translate(${32.1-(nr.left+1.3)}px,${570.9-(nr.top+26.7)}px) scale(${S})`;}
+document.fonts.ready.then(()=>{alignName();alignGhost();applyLayout();const t=document.querySelector('.title');halftone(t,t.querySelector('.tt'),t.querySelector('.htc'),110);}).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
 </script></body></html>
