@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HERO_ROLES, HS_RATING, type HeroRole } from "../../shared/constants";
 import { fmtSec } from "../../shared/hs";
 import type { Hero } from "../../shared/types";
@@ -95,6 +95,21 @@ export function HeroFilter({ sort, dir, kind, role, set, pick }: { role: HeroRol
       document.removeEventListener("keydown", close);
     };
   }, [info]);
+  // 吹き出しが画面の外にはみ出ないよう、横の位置をずらす（三角は ⓘ を指したまま）
+  const bubble = useRef<HTMLSpanElement>(null);
+  const [shift, setShift] = useState(0);
+  useLayoutEffect(() => {
+    if (!info || !bubble.current) return setShift(0);
+    const b = bubble.current;
+    b.style.transform = "";
+    const r = b.getBoundingClientRect();
+    const M = 12;
+    const vw = document.documentElement.clientWidth;
+    let dx = 0;
+    if (r.left < M) dx = M - r.left;
+    else if (r.right > vw - M) dx = vw - M - r.right;
+    setShift(dx);
+  }, [info]);
   const r = HS_RATING[kind];
   const S = SORTS(kind);
   // 選んでいる並び順には向き（▲／▼）だけを出す（読み上げ用に「古い順」などを付ける）。もう一度押すと逆になる
@@ -125,7 +140,7 @@ export function HeroFilter({ sort, dir, kind, role, set, pick }: { role: HeroRol
             ⓘ
           </button>
           {info && (
-            <span className="hinfo tip" id="hinfo-tip" role="tooltip">
+            <span className="hinfo tip" id="hinfo-tip" role="tooltip" ref={bubble} style={{ transform: shift ? `translateX(${shift}px)` : undefined, ["--arrow" as string]: `${10 + shift}px` }}>
               <b>{r.name}とは</b>
               {r.help.map((t, i) => (
                 <span className="p" key={i}>
