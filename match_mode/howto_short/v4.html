@@ -1,0 +1,74 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/dela-gothic-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/chakra-petch/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#st{position:absolute;inset:0;background:url(bg.jpg) center/cover;font-family:"Zen Kaku Gothic New";font-weight:900;overflow:hidden}
+#win{position:absolute;left:0;right:0;top:500px;bottom:120px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 40px);mask-image:linear-gradient(transparent 0,#000 40px)}
+#win{perspective:2400px;z-index:1}
+#phone{position:absolute;left:0;top:0;width:421px;height:934px;transform-origin:0 0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:62px;backface-visibility:hidden}
+.front{transform:translateZ(.5px);background:#0c0c0e;padding:14px;box-shadow:inset 0 0 0 4px #56636e,inset 0 0 0 6px #1a1f24}
+.back{background:linear-gradient(160deg,#4d6a74,#2c3f47)!important;transform:translateZ(-46.7px) rotateY(180deg);background:linear-gradient(135deg,#3b3b42,#1b1b20);box-shadow:inset 0 0 0 3px #55555c;display:flex;align-items:center;justify-content:center}
+.back img{width:150px;opacity:.9}
+.back .cam{position:absolute;right:34px;top:34px;width:96px;height:178px;border-radius:48px;background:#3e5761;box-shadow:inset 0 0 0 2px #6d8791}
+.back .cam i{position:absolute;left:12px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#0e1a22 32%,#000 55%,#56636e 60%,#20282e 72%)}
+.back .cam i:nth-child(1){top:12px}.back .cam i:nth-child(2){top:94px}
+.sl{position:absolute;inset:0;border-radius:62px;background:#2f3a44;box-shadow:inset 0 0 0 2px #56636e}
+.pu{position:absolute;background:#f2f2f2;z-index:6;opacity:0}
+.pr{position:absolute;z-index:6;background-size:393px 852px;opacity:0}
+.scr{position:relative;width:393px;height:906px;border-radius:50px;overflow:hidden;background:#fff}
+.sbar{position:absolute;left:0;top:0;width:393px;height:54px;background:#fbfbfb;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 52px;font-family:-apple-system,"Helvetica Neue",sans-serif;font-weight:600;font-size:17px}
+.island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;background:#000;border-radius:20px;z-index:5}
+.web{position:absolute;left:0;top:54px;width:393px;height:852px}
+.web img{position:absolute;left:0;top:0;width:393px;height:852px}
+.tap{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.5);border:5px solid #ff6a00;z-index:8;opacity:0}
+.fs{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(7px);z-index:9;opacity:0}
+.hl{position:absolute;border:6px solid #ff2d55;border-radius:12px;box-shadow:0 0 0 3px #fff;z-index:7;opacity:0}
+.cap{position:absolute;left:0;right:0;text-align:center;z-index:20;opacity:0}
+.stepno{display:inline-block;font-family:"Dela Gothic One";font-weight:400;font-size:46px;background:#ffe14a;border:5px solid #000;box-shadow:6px 6px 0 #000;padding:2px 24px;transform:rotate(-3deg)}
+.head{display:inline-block;margin-top:20px;background:#fff;border:6px solid #000;box-shadow:10px 10px 0 #000;font-size:64px;padding:10px 34px}
+.head b{color:#ff6a00}
+.sub{display:inline-block;margin-top:20px;font-size:38px;color:#fff;background:#000;padding:6px 24px}
+.big{font-family:"Dela Gothic One";font-weight:400;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:12px 12px 0 #000;font-size:190px;line-height:1.1}
+.tag{display:inline-block;background:#000;color:#ff6a00;font-family:"Chakra Petch";font-weight:700;font-size:40px;letter-spacing:.12em;padding:6px 24px}
+.band{display:inline-block;background:#000;color:#fff;font-size:52px;padding:10px 34px}.band b{font-family:"Chakra Petch";color:#ffe14a;font-size:64px;margin:0 4px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:120px;background:#000;display:flex;align-items:center;gap:20px;padding:0 44px;z-index:30;color:#fff}
+.foot img{width:76px;height:76px}.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:44px;color:#ff6a00}.foot .url{font-family:"Chakra Petch";font-weight:700;font-size:34px}
+</style></head><body><div id="st">
+<div id="win"><div id="phone"><div class="sl" style="transform:translateZ(-2.1px)"></div><div class="sl" style="transform:translateZ(-4.2px)"></div><div class="sl" style="transform:translateZ(-6.3px)"></div><div class="sl" style="transform:translateZ(-8.4px)"></div><div class="sl" style="transform:translateZ(-10.5px)"></div><div class="sl" style="transform:translateZ(-12.6px)"></div><div class="sl" style="transform:translateZ(-14.7px)"></div><div class="sl" style="transform:translateZ(-16.8px)"></div><div class="sl" style="transform:translateZ(-18.9px)"></div><div class="sl" style="transform:translateZ(-21.0px)"></div><div class="sl" style="transform:translateZ(-23.1px)"></div><div class="sl" style="transform:translateZ(-25.2px)"></div><div class="sl" style="transform:translateZ(-27.3px)"></div><div class="sl" style="transform:translateZ(-29.4px)"></div><div class="sl" style="transform:translateZ(-31.5px)"></div><div class="sl" style="transform:translateZ(-33.6px)"></div><div class="sl" style="transform:translateZ(-35.7px)"></div><div class="sl" style="transform:translateZ(-37.8px)"></div><div class="sl" style="transform:translateZ(-39.9px)"></div><div class="sl" style="transform:translateZ(-42.0px)"></div><div class="sl" style="transform:translateZ(-44.1px)"></div><div class="sl" style="transform:translateZ(-46.2px)"></div><div class="face front"><div class="scr"><div class="sbar"><span>18:00</span><span>●●● ▮</span></div><div class="island"></div><div class="web"><img id="scr" src="s2/m1.png"><div class="pu" id="pu"></div><div class="pr" id="pr"></div><div class="hl" id="hl"></div><div class="tap" id="tap"></div><div class="fs" id="fs"></div></div></div><div class="face back"><div class="cam"><i></i><i></i></div><img src="icon-512.png"></div></div></div>
+</div>
+<div class="cap" id="c0" style="top:200px"><div class="tag">NEW FEATURE</div><div class="big" style="margin-top:18px">試合モード</div><div class="sub" style="font-size:44px;margin-top:24px">相手3キャラの合わせを、まとめてチェック！</div></div>
+<div class="cap" id="c1" style="top:150px"><div class="stepno">STEP 1</div><br><div class="head">自分のキャラを選ぶ</div><br><div class="sub">いつもどおり、最初の画面で</div></div>
+<div class="cap" id="c2" style="top:150px"><div class="stepno">STEP 2</div><br><div class="head">試合モードを <b>ON</b></div><br><div class="sub">相手を選ぶ画面の、下の枠をタップ</div></div>
+<div class="cap" id="c3" style="top:150px"><div class="stepno">STEP 3</div><br><div class="head">相手を<b>3</b>キャラ選んで<b>「見る」</b></div><br><div class="sub">試合の相手チームを、そのまま選ぶだけ</div></div>
+<div class="cap" id="c4" style="top:150px"><div class="stepno">STEP 4</div><br><div class="head">タブで相手を切り替え</div><br><div class="sub">合わせられるかも、タブでわかる</div></div>
+<div class="cap" id="c5" style="top:150px"><div class="stepno">STEP 5</div><br><div class="head">タップで動画をチェック</div><br><div class="sub">タイミングはそのまま、動画は必要なときだけ</div></div>
+<div class="cap" id="c6" style="top:200px"><div class="big" style="font-size:170px">試合モード</div><div class="band" style="margin-top:26px"><b>12/4</b>（金）<b>18:00</b>〜 使えます！</div><br><div class="sub" style="margin-top:24px;font-size:42px">試合中に、ぱぱっと確認しよう♪</div></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span></div>
+</div><script>
+const M={"tk": {"x": 16, "y": 229.921875, "w": 64.1875, "h": 115.1875}, "bar": {"x": 12, "y": 782, "w": 369, "h": 56}, "c2": {"x": 16, "y": 624.359375, "w": 64.1875, "h": 115.203125}, "sy2": 0, "c3": {"x": 238.59375, "y": 499.15625, "w": 64.203125, "h": 115.203125}, "sy3": 0, "c4": {"x": 90.1875, "y": 499.15625, "w": 64.203125, "h": 115.203125}, "sy4": 0, "open": {"x": 311.390625, "y": 794, "w": 57.609375, "h": 32}, "tab0": {"x": 16, "y": 81, "w": 117, "h": 99}, "tab1": {"x": 138, "y": 81, "w": 117, "h": 96}, "tab2": {"x": 260, "y": 81, "w": 117, "h": 96}, "card1": {"x": 27, "y": 446.5, "w": 339, "h": 156.5625}};
+const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const K=[[0, 1.3, 196, 453, 540, 2300, 35, -540, -25], [2.0, 1.15, 196, 453, 540, 830, 0, 0, 0], [2.6, 2.0, 196, 330, 540, 650, 0, 0, 0], [4.9, 2.0, 196, 330, 540, 650, 0, 0, 0], [5.5, 2.3, 196, 800, 540, 1000, 0, 0, 0], [8.2, 2.3, 196, 800, 540, 1000, 0, 0, 0], [8.8, 1.75, 196, 600, 540, 740, 0, 0, 0], [11.4, 1.75, 196, 600, 540, 740, 0, 0, 0], [11.9, 2.6, 300, 850, 540, 950, 0, 0, 0], [13.0, 2.6, 300, 850, 540, 950, 0, 0, 0], [13.5, 2.1, 196, 200, 540, 360, 0, 0, 0], [17.2, 2.1, 196, 200, 540, 360, 0, 0, 0], [17.7, 1.9, 196, 560, 540, 700, 0, 0, 0], [20.3, 1.9, 196, 560, 540, 700, 0, 0, 0], [20.3, 1.9, 196, 560, 540, 700, 0, 0, 0], [24, 1.9, 196, 560, 540, 700, 0, 0, 0]];
+function cam(t){let i=0;while(i<K.length-1&&K[i+1][0]<=t)i++;const a=K[i],b=K[Math.min(i+1,K.length-1)];if(a===b||t<=a[0])return a;const u=(a[0]===0?(t=>1-Math.pow(1-t,3)):E)((t-a[0])/(b[0]-a[0]));return a.map((v,j)=>v+(b[j]-v)*u);}
+const SCR=[[0,'m1'],[2.3,'h'],[5.2,'s0'],[6.9,'s1'],[9.25,'s2'],[9.95,'s3'],[10.65,'s4'],[12.6,'m1'],[15.0,'m2'],[16.0,'m3'],[16.9,'m1'],[18.75,'mo'],[20.6,'m1']];
+const c=b=>({x:b.x+b.w/2,y:b.y+b.h/2});
+const BX={};
+const TAPS=[[4.3,c(M.tk),M.tk],[6.7,{x:50,y:810},M.bar],[9.05,c(M.c2),M.c2],[9.75,c(M.c3),M.c3],[10.45,c(M.c4),M.c4],[12.4,c(M.open),M.open],[14.8,c(M.tab1),M.tab1],[15.8,c(M.tab2),M.tab2],[16.7,c(M.tab0),M.tab0],[18.55,{x:196,y:M.card1.y+60},M.card1]];
+const HLS=[[3.4,4.4,M.tk],[5.9,6.8,M.bar],[11.9,12.5,M.open],[13.6,14.7,{x:16,y:81,w:361,h:99}],[17.8,18.6,M.card1]];
+const CAP=[['c0',0.2,2.0],['c1',2.5,4.9],['c2',5.4,8.2],['c3',8.7,13.0],['c4',13.4,17.2],['c5',17.6,20.3],['c6',20.8,24]];
+const fade=(t,a,b,d=.25)=>t<a-d||t>b+d?0:t<a?(t-(a-d))/d:t>b?1-(t-b)/d:1;const $=i=>document.getElementById(i);let cur='';
+window.render=t=>{const [_,s,fx,fy,cx,cy,rx,ry,rz]=cam(t);$('phone').style.transform=`translate3d(${cx}px,${cy}px,0) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${ry}deg) scale(${s}) translate(${-(fx+14)}px,${-(fy+14+54)}px)`;
+ let n='m1';for(const [a,k] of SCR)if(t>=a)n=k;if(n!==cur){$('scr').src='s2/'+n+'.png';cur=n;}
+ const tp=$('tap'),fs=$('fs');tp.style.opacity=0;fs.style.opacity=0;
+ const pr=$('pr'),pu=$('pu');pr.style.opacity=0;pu.style.opacity=0;
+ for(const [a,pt,bx] of TAPS){
+  const d=t<a-0.04||t>a+0.26?0:t<a?(t-(a-0.04))/0.04:t<a+0.12?1:1-(t-a-0.12)/0.14;
+  if(d>0&&bx){pr.style.backgroundImage=`url(${$('scr').src})`;pr.style.backgroundPosition=`${-bx.x}px ${-bx.y}px`;for(const e of [pr,pu]){e.style.left=bx.x+'px';e.style.top=bx.y+'px';e.style.width=bx.w+'px';e.style.height=bx.h+'px';}pu.style.opacity=1;pr.style.opacity=1;pr.style.transform=`translate(${3*d}px,${3*d}px) scale(${1-0.04*d})`;pr.style.filter=`brightness(${1-0.12*d})`;}const u=(t-a)/0.45;if(u>=0&&u<1){tp.style.left=pt.x+'px';tp.style.top=pt.y+'px';tp.style.opacity=.85*(1-u);tp.style.transform=`scale(${.5+u})`;}
+  if(t>=a-.15&&t<=a+.3){const o=t<a?(t-(a-.15))/.15:t<a+.12?1:1-(t-a-.12)/.18;fs.style.left=(pt.x+4)+'px';fs.style.top=(pt.y+6)+'px';fs.style.opacity=.8*o;}}
+ const hl=$('hl');hl.style.opacity=0;for(const [a,b,r] of HLS){const o=fade(t,a,b,.2);if(o>0){hl.style.left=(r.x-6)+'px';hl.style.top=(r.y-6)+'px';hl.style.width=(r.w+12)+'px';hl.style.height=(r.h+12)+'px';hl.style.opacity=o*(.75+.25*Math.sin(t*12));}}
+ for(const [id,a,b] of CAP){const o=fade(t,a,b,.25);const e=$(id);e.style.opacity=o;e.style.transform=`translateY(${-30*(1-o)}px)`;}};
+render(0);document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
+</script></body></html>

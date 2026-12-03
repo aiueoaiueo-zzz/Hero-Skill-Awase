@@ -5,6 +5,7 @@ const {execFile}=require('child_process');const cache=new Map();
 const run=(a)=>new Promise((res,rej)=>execFile('curl',a,{encoding:'buffer',maxBuffer:3e8},(e,o)=>e?rej(e):res(o)));
 const get=(path)=>{if(!cache.has(path))cache.set(path,(async()=>{const h=(await run(['-s','-I',PROD+path])).toString();const ct=(h.match(/content-type:\s*([^\r\n]+)/i)||[])[1]||'application/octet-stream';return {ct,body:await run(['-s',PROD+path])};})());return cache.get(path);};
 await ctx.route(/\/(api|media)\//,async r=>{const u=new URL(r.request().url());if(r.request().method()!=='GET')return r.continue();try{const v=await get(u.pathname+u.search);await r.fulfill({status:200,contentType:v.ct,body:v.body});}catch(e){r.continue()}});
+await ctx.addInitScript(()=>{document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.featmark{display:none!important}';document.head.appendChild(st);});});
 const p=await ctx.newPage();const W=(ms)=>p.waitForTimeout(ms);const M={};
 const bb=async(k,loc)=>{const r=await loc.boundingBox();M[k]={x:r.x,y:r.y,w:r.width,h:r.height};};
 const shot=(k)=>p.screenshot({path:`${OUT}/${k}.png`});
