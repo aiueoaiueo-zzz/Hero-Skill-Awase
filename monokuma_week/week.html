@@ -80,8 +80,8 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 <div class="band"><span>リリース記念！合わせ投稿イベント<i>｜</i>今週 <b>12/4</b>（金）〜 <b>12/10</b>（木）</span></div>
 <div class="week">WEEK 2</div>
 <div class="nm"><div class="name">モノクマ</div></div>
-<div class="st" style="top:900px"><span>HSダメージ発生</span><b>2.3<small>秒</small></b></div>
-<div class="st st2" style="top:1014px"><span>HSの無敵時間</span><span class="two"><span class="r"><em>成功時</em><b>9.2<small>秒</small></b></span><i class="sl2">/</i><span class="r"><em>失敗時</em><b>7<small>秒</small></b></span></span></div>
+<div class="st" style="top:948px"><span>HSダメージ発生</span><b>2.3<small>秒</small></b></div>
+<div class="st st2" style="top:1062px"><span>HSの無敵時間</span><span class="two"><span class="r"><em>成功時</em><b>9.2<small>秒</small></b></span><i class="sl2">/</i><span class="r"><em>失敗時</em><b>7<small>秒</small></b></span></span></div>
 <div class="cta"><div class="l1">モノクマが関わる合わせを投稿すると</div><div class="l2">イベントポイントがプラス！</div><div class="l3">モノクマが「自分」でも「相手」でもOK</div></div>
 <div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span><span class="c">知ってる合わせを投稿しよう！</span></div>
 <div id="slimes"></div>
@@ -111,7 +111,7 @@ function alignName(){const im=document.querySelector('.art img'),r=im.getBoundin
  const px=a.left+(94+136)*(a.width/896),py=a.top+(94+415)*(a.width/896);const th=3*Math.PI/180;
  const ny=cy+(px-cx)*Math.sin(th)+(py-cy)*Math.cos(th);
  const n=document.querySelector('.nm'),nr=document.querySelector('.nm .name').getBoundingClientRect();n.style.top=(parseFloat(getComputedStyle(n).top)+ny-(nr.top+nr.height/2))+'px';}
-function applyLayout(){const g=document.querySelector('.ghost');g.style.left=(parseFloat(g.style.left)+150.7)+'px';g.style.top=(150-5.5)+'px';
+function applyLayout(){const g=document.querySelector('.ghost');g.style.left=(parseFloat(g.style.left)+150.7-90)+'px';g.style.top=(150-5.5)+'px';
  const n=document.querySelector('.nm');const rg=document.createRange();rg.selectNodeContents(n.querySelector('.name'));
  const nr=n.getBoundingClientRect();const S=568/681.3;n.style.transformOrigin='1.3px 26.7px';n.style.transform=`translate(${32.1-(nr.left+1.3)}px,${570.9-(nr.top+26.7)}px) scale(${S})`;}
 document.fonts.ready.then(()=>{alignName();alignGhost();applyLayout();const t=document.querySelector('.title');halftone(t,t.querySelector('.tt'),t.querySelector('.htc'),110);}).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
