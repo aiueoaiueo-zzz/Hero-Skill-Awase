@@ -51,8 +51,15 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 .art img{width:100%;display:block}
 .tagm{position:absolute;right:46px;top:1080px;z-index:4;background:#e8222c;color:#fff;border:5px solid #000;box-shadow:6px 6px 0 #000;font-family:"Chakra Petch";font-weight:700;font-size:34px;letter-spacing:.14em;padding:2px 18px;transform:rotate(-6deg)}
 .chain{position:absolute;z-index:2;overflow:visible;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.45))}
+.split{position:absolute;z-index:0;pointer-events:none}
+.sp1{left:-80px;top:-60px;width:640px;height:420px;transform:rotate(-14deg);background:linear-gradient(90deg,rgba(255,255,255,.75) 0 50%,rgba(0,0,0,.7) 50% 100%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,#000 60%,transparent);mask-image:linear-gradient(180deg,transparent,#000 35%,#000 60%,transparent)}
+.sp2{left:-60px;top:1060px;width:760px;height:520px;transform:rotate(-14deg);background:linear-gradient(90deg,rgba(255,255,255,.6) 0 50%,rgba(0,0,0,.55) 50% 100%);-webkit-mask-image:linear-gradient(90deg,#000 20%,transparent 95%);mask-image:linear-gradient(90deg,#000 20%,transparent 95%)}
+.sp2::after{content:"";position:absolute;left:0;right:0;top:46%;height:18px;background:#e8222c}
+.sp3{right:-120px;top:1180px;width:520px;height:30px;background:#e8222c;transform:rotate(-14deg);box-shadow:0 0 0 5px #000;z-index:1}
+.stk{filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35))}
 </style></head><body><div class="card">
-<div class="dots"></div><div class="dots2"></div>
+<div class="dots"></div>
+<div class="split sp1"></div><div class="split sp2"></div><div class="split sp3"></div><div class="dots2"></div>
 
 <div class="panel"><div class="pw"></div><div class="pb"></div><div class="slash"></div><div class="slash s2"></div></div>
 <svg class="chain" id="ch1" style="left:430px;top:1080px;transform:rotate(-14deg)"></svg>
@@ -71,8 +78,8 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 <div id="slimes"></div>
 </div><script>
 // スライム（リムル）の小さなアイコンを散らす
-const S=[[560,40,54,-10],[1094,128,50,12],[40,300,48,-8],[520,452,40,10],[40,830,46,8],[612,1134,44,-6],[1110,1470,50,10],[1110,880,44,-12]];
-document.getElementById('slimes').innerHTML=S.map(([x,y,w,r],i)=>i%2?`<svg class="sl" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)" viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="#111" stroke="#000" stroke-width="3"/><path d="M25 4a21 21 0 0 0 0 42z" fill="#fff"/><circle cx="25" cy="25" r="21" fill="none" stroke="#000" stroke-width="3"/></svg>`:`<svg class="sl" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)" viewBox="0 0 60 30"><path d="M4 24L40 6l-6 10 22-8-34 18 6-10z" fill="#e8222c" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg>`).join('');
+const S=[[548,30,80,-12,1],[1080,120,72,14,1],[30,290,64,-10,0],[520,452,44,10,0],[30,820,70,8,1],[620,1128,50,-6,0],[1090,1452,76,10,1],[1110,870,48,-12,0]];
+document.getElementById('slimes').innerHTML=S.map(([x,y,w,r,k])=>k?`<img class="sl stk" src="sticker.png" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)">`:`<svg class="sl" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)" viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="#111" stroke="#000" stroke-width="3"/><path d="M25 4a21 21 0 0 0 0 42z" fill="#fff"/><circle cx="25" cy="25" r="21" fill="none" stroke="#000" stroke-width="3"/></svg>`).join('');
 // 鎖
 const chain=(id,n)=>{const el=document.getElementById(id);let h='';const L=46;for(let i=0;i<n;i++){const x=i*L*0.78;h+=i%2?`<rect x="${x}" y="10" width="${L}" height="14" rx="7" fill="none" stroke="#000" stroke-width="9"/><rect x="${x}" y="10" width="${L}" height="14" rx="7" fill="none" stroke="#c9ced6" stroke-width="4"/>`:`<rect x="${x}" y="0" width="${L}" height="34" rx="17" fill="none" stroke="#000" stroke-width="10"/><rect x="${x}" y="0" width="${L}" height="34" rx="17" fill="none" stroke="#e3e7ee" stroke-width="5"/>`;}el.setAttribute('width',n*L*0.78+L);el.setAttribute('height',34);el.innerHTML=h;};
 chain('ch1',22);chain('ch2',14);
