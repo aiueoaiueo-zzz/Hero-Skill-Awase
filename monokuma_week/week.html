@@ -23,7 +23,7 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 .nm{position:absolute;left:34px;top:500px;z-index:5;display:flex;flex-direction:column;align-items:center}
 .sub{position:relative;margin-top:6px;z-index:5;font-family:"Dela Gothic One";font-weight:400;font-size:80px;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:6px 6px 0 #000;line-height:1}
 .name{position:relative;font-size:168px!important;z-index:5;font-family:"Dela Gothic One";font-weight:400;font-size:196px;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:13px 13px 0 #000;line-height:1.05}
-.st{position:absolute;left:48px;width:600px;z-index:5;background:#fff;border:5px solid #000;box-shadow:8px 8px 0 #000;display:flex;align-items:center;justify-content:space-between;padding:10px 28px;font-size:28px}
+.st{position:absolute;left:48px;width:600px;height:100px;z-index:5;background:#fff;border:5px solid #000;box-shadow:8px 8px 0 #000;display:flex;align-items:center;justify-content:space-between;padding:10px 28px;font-size:28px}
 .st b{font-family:"Chakra Petch";font-weight:700;font-size:72px;color:#c94f00;line-height:1}.st b small{font-family:"Zen Kaku Gothic New";font-size:30px;margin-left:4px}
 .cta{position:absolute;left:48px;right:48px;top:1176px;z-index:5;background:#fff;border:5px solid #000;box-shadow:10px 10px 0 #000;text-align:center;padding:18px 20px 16px}
 .cta .l1{font-size:46px}
@@ -42,12 +42,12 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 .por img{display:block;width:100%;border:8px solid #000;outline:10px solid #fff;box-shadow:20px 20px 0 #000;background:#fff}
 .por .ring{position:absolute;inset:-34px;border:4px dashed rgba(255,255,255,.75);border-radius:50%;z-index:-1}
 .por .cap{position:absolute;right:-18px;bottom:-30px;background:#e8222c;color:#fff;border:5px solid #000;box-shadow:6px 6px 0 #000;font-family:"Chakra Petch";font-weight:700;font-size:34px;letter-spacing:.14em;padding:2px 18px;transform:rotate(-6deg)}
-.st2{padding:10px 22px 10px 28px!important;width:600px!important}
+.st2{width:600px!important}
 .st span{white-space:nowrap}
 .st .two{display:flex;align-items:baseline;gap:6px}
 .st .two em{font-style:normal;font-size:20px;color:#555;margin-left:10px;white-space:nowrap}
 .st .two b{font-size:52px!important;white-space:nowrap}
-.art{position:absolute;left:470px;top:300px;width:790px;z-index:3;transform:rotate(3deg)}
+.art{position:absolute;left:400px;top:250px;width:900px;z-index:3;transform:rotate(3deg)}
 .art img{width:100%;display:block}
 .tagm{position:absolute;right:46px;top:1100px;z-index:4;background:#e8222c;color:#fff;border:5px solid #000;box-shadow:6px 6px 0 #000;font-family:"Chakra Petch";font-weight:700;font-size:34px;letter-spacing:.14em;padding:2px 18px;transform:rotate(-6deg)}
 .chain{position:absolute;z-index:2;overflow:visible;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.45))}
@@ -100,5 +100,9 @@ function halftone(t,tt,cv,M){const G=6,RMAX=1.9,S=3;const tr=t.getBoundingClient
  const d=g.getImageData(0,0,W,H).data;let mx=0;for(let k=3;k<d.length;k+=4)mx=Math.max(mx,d[k]);
  const c=cv.getContext('2d');c.scale(S,S);
  for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G){const v=d[(Math.floor(y)*W+Math.floor(x))*4+3]/mx;const r=RMAX*Math.pow(v,1.2);if(r>.3){c.fillStyle=`rgba(255,255,255,${(.35+.6*v).toFixed(2)})`;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}}}
-document.fonts.ready.then(()=>{const t=document.querySelector('.title');halftone(t,t.querySelector('.tt'),t.querySelector('.htc'),110);}).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
+function alignGhost(){const g=document.querySelector('.ghost'),img=g.querySelector('img');const W=g.offsetWidth,H=img.offsetHeight,k=W/708;
+ const ex=82*k,ey=193*k,cx=W/2,cy=H/2,th=-4*Math.PI/180;const rx=cx+(ex-cx)*Math.cos(th)-(ey-cy)*Math.sin(th);
+ const nr=document.createRange();const n=document.querySelector('.name');nr.selectNodeContents(n);const L=nr.getBoundingClientRect().left;
+ g.style.left=(L-rx)+'px';}
+document.fonts.ready.then(()=>{alignGhost();const t=document.querySelector('.title');halftone(t,t.querySelector('.tt'),t.querySelector('.htc'),110);}).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
 </script></body></html>
