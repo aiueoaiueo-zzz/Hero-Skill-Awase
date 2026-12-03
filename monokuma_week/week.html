@@ -1,0 +1,80 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/dela-gothic-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/chakra-petch/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:1600px;overflow:hidden}
+.card{position:relative;width:1200px;height:1600px;overflow:hidden;font-family:"Zen Kaku Gothic New";font-weight:900;color:#000;background:#ff6a00 url(bgdeco.jpg) center top/1200px auto}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.16) 2.2px,transparent 2.6px);background-size:16px 16px;-webkit-mask-image:radial-gradient(ellipse at 30% 45%,#000 0,transparent 60%);mask-image:radial-gradient(ellipse at 30% 45%,#000 0,transparent 60%)}
+.dots2{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.14) 2.2px,transparent 2.6px);background-size:16px 16px;-webkit-mask-image:radial-gradient(ellipse at 90% 15%,#000 0,transparent 35%);mask-image:radial-gradient(ellipse at 90% 15%,#000 0,transparent 35%)}
+.bub{position:absolute;z-index:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 14%,rgba(220,245,255,.35) 30%,rgba(150,215,245,.25) 70%,rgba(255,255,255,.7) 100%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85)}
+.blob{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8f8ff,#8fd3f4 55%,#5ab7e6);opacity:.55}
+.art{position:absolute;z-index:2}.art img{width:100%;display:block}
+.tag{position:absolute;left:44px;top:34px;z-index:5;background:#000;color:#ff6a00;font-family:"Chakra Petch";font-weight:700;font-size:26px;letter-spacing:.1em;padding:3px 16px 1px}
+.title{position:absolute;left:0;right:0;top:92px;text-align:center;z-index:5;font-family:"Dela Gothic One";font-weight:400;font-size:120px;line-height:1;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:9px 9px 0 #000;isolation:isolate}
+.title .tt{position:relative}.title .htc{position:absolute;z-index:-1;pointer-events:none}
+.band{position:absolute;left:0;right:0;top:234px;text-align:center;z-index:5}
+.band span{display:inline-block;background:#111;color:#fff;font-size:30px;padding:9px 26px}
+.band b{color:#ffe14a;font-family:"Chakra Petch";font-weight:700;font-size:34px;margin:0 2px}
+.band i{font-style:normal;color:#888;margin:0 14px}
+.week{position:absolute;left:52px;top:372px;z-index:5;background:#ffe14a;border:5px solid #000;box-shadow:6px 6px 0 #000;font-family:"Chakra Petch";font-weight:700;font-size:44px;padding:2px 26px;transform:rotate(-3deg)}
+.nm{position:absolute;left:34px;top:500px;z-index:5;display:flex;flex-direction:column;align-items:center}
+.sub{position:relative;margin-top:6px;z-index:5;font-family:"Dela Gothic One";font-weight:400;font-size:80px;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:6px 6px 0 #000;line-height:1}
+.name{position:relative;font-size:168px!important;z-index:5;font-family:"Dela Gothic One";font-weight:400;font-size:196px;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:13px 13px 0 #000;line-height:1.05}
+.st{position:absolute;left:48px;width:600px;z-index:5;background:#fff;border:5px solid #000;box-shadow:8px 8px 0 #000;display:flex;align-items:center;justify-content:space-between;padding:10px 28px;font-size:28px}
+.st b{font-family:"Chakra Petch";font-weight:700;font-size:72px;color:#c94f00;line-height:1}.st b small{font-family:"Zen Kaku Gothic New";font-size:30px;margin-left:4px}
+.cta{position:absolute;left:48px;right:48px;top:1176px;z-index:5;background:#fff;border:5px solid #000;box-shadow:10px 10px 0 #000;text-align:center;padding:18px 20px 16px}
+.cta .l1{font-size:46px}
+.cta .l2{display:inline-block;margin-top:8px;background:#ffe14a;font-size:54px;padding:2px 18px}
+.cta .l3{margin-top:10px;font-size:26px;font-weight:700}
+.foot{position:absolute;left:0;right:0;bottom:0;height:70px;background:#000;color:#fff;display:flex;align-items:center;gap:16px;padding:0 44px;z-index:6}
+.foot img{width:50px;height:50px}.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:32px;color:#ff6a00}.foot .url{font-family:"Chakra Petch";font-weight:700;font-size:26px}.foot .c{margin-left:auto;font-size:24px}
+.sl{position:absolute;z-index:4;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35))}
+/* モノクマ：白黒に割れたパネルと、斜めの赤いライン */
+.panel{position:absolute;left:520px;top:330px;width:760px;height:860px;z-index:1;transform:skewY(-8deg);overflow:hidden;border:6px solid #000;box-shadow:14px 14px 0 rgba(0,0,0,.35)}
+.panel .pw{position:absolute;left:0;top:0;bottom:0;width:50%;background:#fff;background-image:radial-gradient(rgba(0,0,0,.08) 2px,transparent 2.4px);background-size:14px 14px}
+.panel .pb{position:absolute;right:0;top:0;bottom:0;width:50%;background:#141414;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.4px);background-size:14px 14px}
+.panel .slash{position:absolute;left:-10%;top:72%;width:120%;height:34px;background:#e8222c;transform:rotate(-14deg);box-shadow:0 0 0 5px #000}
+.panel .slash.s2{top:18%;height:14px;transform:rotate(-14deg);background:#ffe14a}
+.por{position:absolute;left:600px;top:470px;width:470px;z-index:3;transform:rotate(4deg)}
+.por img{display:block;width:100%;border:8px solid #000;outline:10px solid #fff;box-shadow:20px 20px 0 #000;background:#fff}
+.por .ring{position:absolute;inset:-34px;border:4px dashed rgba(255,255,255,.75);border-radius:50%;z-index:-1}
+.por .cap{position:absolute;right:-18px;bottom:-30px;background:#e8222c;color:#fff;border:5px solid #000;box-shadow:6px 6px 0 #000;font-family:"Chakra Petch";font-weight:700;font-size:34px;letter-spacing:.14em;padding:2px 18px;transform:rotate(-6deg)}
+.st2{padding:10px 22px 10px 28px!important;width:600px!important}
+.st span{white-space:nowrap}
+.st .two{display:flex;align-items:baseline;gap:6px}
+.st .two em{font-style:normal;font-size:20px;color:#555;margin-left:10px;white-space:nowrap}
+.st .two b{font-size:52px!important;white-space:nowrap}
+</style></head><body><div class="card">
+<div class="dots"></div><div class="dots2"></div>
+
+<div class="panel"><div class="pw"></div><div class="pb"></div><div class="slash"></div><div class="slash s2"></div></div>
+<div class="por"><div class="ring"></div><img src="icon.jpg"><div class="cap">MONOKUMA</div></div>
+<div class="tag">WEEKLY PICK UP</div>
+<div class="title"><canvas class="htc"></canvas><span class="tt">今週のキャラ</span></div>
+<div class="band"><span>リリース記念！合わせ投稿イベント<i>｜</i>今週 <b>12/4</b>（金）〜 <b>12/10</b>（木）</span></div>
+<div class="week">WEEK 2</div>
+<div class="nm"><div class="name">モノクマ</div></div>
+<div class="st" style="top:900px"><span>HSダメージ発生</span><b>2.3<small>秒</small></b></div>
+<div class="st st2" style="top:1014px"><span>HSの無敵時間</span><span class="two"><em>成功時</em><b>9.2<small>秒</small></b><em>失敗時</em><b>7<small>秒</small></b></span></div>
+<div class="cta"><div class="l1">モノクマが関わる合わせを投稿すると</div><div class="l2">イベントポイントがプラス！</div><div class="l3">モノクマが「自分」でも「相手」でもOK</div></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span><span class="c">知ってる合わせを投稿しよう！</span></div>
+<div id="slimes"></div>
+</div><script>
+// スライム（リムル）の小さなアイコンを散らす
+const S=[[560,36,62,-10],[1094,128,56,12],[40,300,54,-8],[520,452,46,10],[40,830,50,8],[612,1134,52,-6],[1110,1470,54,10],[1100,880,50,-12]];
+document.getElementById('slimes').innerHTML=S.map(([x,y,w,r])=>`<svg class="sl" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)" viewBox="0 0 60 56"><defs><clipPath id="cl"><rect x="0" y="0" width="30" height="56"/></clipPath></defs><circle cx="13" cy="12" r="9" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="47" cy="12" r="9" fill="#111" stroke="#000" stroke-width="3"/><ellipse cx="30" cy="32" rx="24" ry="21" fill="#111" stroke="#000" stroke-width="3"/><ellipse cx="30" cy="32" rx="24" ry="21" fill="#fff" clip-path="url(#cl)"/><ellipse cx="30" cy="32" rx="24" ry="21" fill="none" stroke="#000" stroke-width="3"/><ellipse cx="30" cy="40" rx="11" ry="8" fill="#fff" stroke="#000" stroke-width="2.5"/><circle cx="20" cy="28" r="3.2" fill="#000"/><path d="M36 24l10 4-10 4z" fill="#e8222c"/></svg>`).join('');
+function halftone(t,tt,cv,M){const G=6,RMAX=1.9,S=3;const tr=t.getBoundingClientRect(),rr=tt.getBoundingClientRect();
+ const W=Math.ceil(rr.width+M*2),H=Math.ceil(rr.height+M*2);cv.width=W*S;cv.height=H*S;cv.style.width=W+'px';cv.style.height=H+'px';
+ cv.style.left=(rr.left-tr.left-M)+'px';cv.style.top=(rr.top-tr.top-M)+'px';
+ const a=document.createElement('canvas');a.width=W;a.height=H;const g=a.getContext('2d');const cs=getComputedStyle(tt);
+ g.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;g.textBaseline='middle';const txt=tt.textContent;
+ const draw=(b,al)=>{g.filter=`blur(${b}px)`;g.globalAlpha=al;g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=14;g.lineJoin='round';for(const [dx,dy] of [[0,0],[9,9]]){g.strokeText(txt,M+dx,H/2+dy);g.fillText(txt,M+dx,H/2+dy);}};
+ draw(M*.32,1);draw(M*.18,.8);draw(8,.6);
+ const d=g.getImageData(0,0,W,H).data;let mx=0;for(let k=3;k<d.length;k+=4)mx=Math.max(mx,d[k]);
+ const c=cv.getContext('2d');c.scale(S,S);
+ for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G){const v=d[(Math.floor(y)*W+Math.floor(x))*4+3]/mx;const r=RMAX*Math.pow(v,1.2);if(r>.3){c.fillStyle=`rgba(255,255,255,${(.35+.6*v).toFixed(2)})`;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}}}
+document.fonts.ready.then(()=>{const t=document.querySelector('.title');halftone(t,t.querySelector('.tt'),t.querySelector('.htc'),110);}).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
+</script></body></html>
