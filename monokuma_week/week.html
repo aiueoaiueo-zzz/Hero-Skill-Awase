@@ -47,11 +47,18 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 .st .two{display:flex;align-items:baseline;gap:6px}
 .st .two em{font-style:normal;font-size:20px;color:#555;margin-left:10px;white-space:nowrap}
 .st .two b{font-size:52px!important;white-space:nowrap}
+.art{position:absolute;left:540px;top:340px;width:680px;z-index:3;transform:rotate(3deg)}
+.art img{width:100%;display:block}
+.tagm{position:absolute;right:46px;top:1080px;z-index:4;background:#e8222c;color:#fff;border:5px solid #000;box-shadow:6px 6px 0 #000;font-family:"Chakra Petch";font-weight:700;font-size:34px;letter-spacing:.14em;padding:2px 18px;transform:rotate(-6deg)}
+.chain{position:absolute;z-index:2;overflow:visible;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.45))}
 </style></head><body><div class="card">
 <div class="dots"></div><div class="dots2"></div>
 
 <div class="panel"><div class="pw"></div><div class="pb"></div><div class="slash"></div><div class="slash s2"></div></div>
-<div class="por"><div class="ring"></div><img src="icon.jpg"><div class="cap">MONOKUMA</div></div>
+<svg class="chain" id="ch1" style="left:430px;top:1080px;transform:rotate(-14deg)"></svg>
+<svg class="chain" id="ch2" style="left:700px;top:300px;transform:rotate(-14deg)"></svg>
+<div class="art"><img src="art.png"></div>
+<div class="tagm">MONOKUMA</div>
 <div class="tag">WEEKLY PICK UP</div>
 <div class="title"><canvas class="htc"></canvas><span class="tt">今週のキャラ</span></div>
 <div class="band"><span>リリース記念！合わせ投稿イベント<i>｜</i>今週 <b>12/4</b>（金）〜 <b>12/10</b>（木）</span></div>
@@ -64,8 +71,11 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 <div id="slimes"></div>
 </div><script>
 // スライム（リムル）の小さなアイコンを散らす
-const S=[[560,36,62,-10],[1094,128,56,12],[40,300,54,-8],[520,452,46,10],[40,830,50,8],[612,1134,52,-6],[1110,1470,54,10],[1100,880,50,-12]];
-document.getElementById('slimes').innerHTML=S.map(([x,y,w,r])=>`<svg class="sl" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)" viewBox="0 0 60 56"><defs><clipPath id="cl"><rect x="0" y="0" width="30" height="56"/></clipPath></defs><circle cx="13" cy="12" r="9" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="47" cy="12" r="9" fill="#111" stroke="#000" stroke-width="3"/><ellipse cx="30" cy="32" rx="24" ry="21" fill="#111" stroke="#000" stroke-width="3"/><ellipse cx="30" cy="32" rx="24" ry="21" fill="#fff" clip-path="url(#cl)"/><ellipse cx="30" cy="32" rx="24" ry="21" fill="none" stroke="#000" stroke-width="3"/><ellipse cx="30" cy="40" rx="11" ry="8" fill="#fff" stroke="#000" stroke-width="2.5"/><circle cx="20" cy="28" r="3.2" fill="#000"/><path d="M36 24l10 4-10 4z" fill="#e8222c"/></svg>`).join('');
+const S=[[560,40,54,-10],[1094,128,50,12],[40,300,48,-8],[520,452,40,10],[40,830,46,8],[612,1134,44,-6],[1110,1470,50,10],[1110,880,44,-12]];
+document.getElementById('slimes').innerHTML=S.map(([x,y,w,r],i)=>i%2?`<svg class="sl" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)" viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="#111" stroke="#000" stroke-width="3"/><path d="M25 4a21 21 0 0 0 0 42z" fill="#fff"/><circle cx="25" cy="25" r="21" fill="none" stroke="#000" stroke-width="3"/></svg>`:`<svg class="sl" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)" viewBox="0 0 60 30"><path d="M4 24L40 6l-6 10 22-8-34 18 6-10z" fill="#e8222c" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg>`).join('');
+// 鎖
+const chain=(id,n)=>{const el=document.getElementById(id);let h='';const L=46;for(let i=0;i<n;i++){const x=i*L*0.78;h+=i%2?`<rect x="${x}" y="10" width="${L}" height="14" rx="7" fill="none" stroke="#000" stroke-width="9"/><rect x="${x}" y="10" width="${L}" height="14" rx="7" fill="none" stroke="#c9ced6" stroke-width="4"/>`:`<rect x="${x}" y="0" width="${L}" height="34" rx="17" fill="none" stroke="#000" stroke-width="10"/><rect x="${x}" y="0" width="${L}" height="34" rx="17" fill="none" stroke="#e3e7ee" stroke-width="5"/>`;}el.setAttribute('width',n*L*0.78+L);el.setAttribute('height',34);el.innerHTML=h;};
+chain('ch1',22);chain('ch2',14);
 function halftone(t,tt,cv,M){const G=6,RMAX=1.9,S=3;const tr=t.getBoundingClientRect(),rr=tt.getBoundingClientRect();
  const W=Math.ceil(rr.width+M*2),H=Math.ceil(rr.height+M*2);cv.width=W*S;cv.height=H*S;cv.style.width=W+'px';cv.style.height=H+'px';
  cv.style.left=(rr.left-tr.left-M)+'px';cv.style.top=(rr.top-tr.top-M)+'px';
