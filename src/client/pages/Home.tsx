@@ -8,11 +8,18 @@ import { EventBox } from "../components/EventBox";
 import { RankBox } from "../components/RankBox";
 import { useData } from "../lib/data";
 import { PROG, useBootFx } from "../lib/fx";
+import { matchMode, saveMatchMode } from "./Match";
 
 /** 1. トップ（攻撃する側のキャラ選択） */
 export function Home() {
   const nav = useNavigate();
   useBootFx(true);
+  // 最初の画面（攻撃するキャラの選択）まで戻ったら、試合モードは OFF に戻す（docs/DECISIONS.md BV）
+  if (matchMode.on || matchMode.picked.length) {
+    matchMode.on = false;
+    matchMode.picked = [];
+    saveMatchMode();
+  }
   return (
     <>
       <Header title={<>HS合わせ<span className="brand">ヒロアプ</span></>} sub="① 攻撃する側（自分）のキャラを選択" prog={PROG.step1} />

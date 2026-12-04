@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { useData } from "../lib/data";
 import { isXId, normalizeXId } from "../../shared/ranking";
@@ -61,22 +61,49 @@ export function Who({ nickname, supportCode, badge }: { nickname: string | null;
 }
 
 /** 詳細画面のタイミングカード（試作版 pointCard を移植） */
-export function TimingCard({ t, num, actions, id, flash, className }: { t: TimingCardData; num: number; actions?: ReactNode; id?: string; flash?: boolean; className?: string }) {
+export function TimingCard({ t, num, actions, id, flash, className, videoFold }: { t: TimingCardData; num: number; actions?: ReactNode; id?: string; flash?: boolean; className?: string; videoFold?: boolean }) {
+  // 試合モード：目印・タイミング・備考だけを出し、カードのタップで動画・投稿者・ボタンを開閉する（三角は出さない。docs/DECISIONS.md BV）
+  const [open, setOpen] = useState(false);
+  const shut = videoFold && !open;
   return (
-    <div className={`entry ${flash ? "flash" : ""} ${className ?? ""}`} id={id}>
+    <div
+      className={`entry ${flash ? "flash" : ""} ${videoFold ? "tfold" : ""} ${shut ? "shut" : ""} ${className ?? ""}`}
+      id={id}
+      onClick={videoFold ? (e) => { if (!(e.target as HTMLElement).closest(".tbody")) setOpen((o) => !o); } : undefined}
+      // 読み上げ（VoiceOver・TalkBack）とキーボードでも開閉できるように、ボタンとして扱う
+      role={videoFold ? "button" : undefined}
+      tabIndex={videoFold ? 0 : undefined}
+      aria-expanded={videoFold ? open : undefined}
+      onKeyDown={
+        videoFold
+          ? (e) => {
+              if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+                e.preventDefault();
+                setOpen((o) => !o);
+              }
+            }
+          : undefined
+      }
+    >
       <span className="pnum">{num}</span>
       <span className="chip">目印：{CUE_LABEL[t.cueType] || "その他"}</span>
+      {/* 開いているときも場所はとっておく（開閉でタイミングの枠が動かないように） */}
+      {videoFold && <div className="taphint" style={{ visibility: shut ? "visible" : "hidden" }}>タップで表示</div>}
       <div className="tim" style={{ marginTop: 6 }}>
         {formatCue(t.cueType, t.timingText)}
       </div>
       {t.note && <div className="note">{t.note}</div>}
-      {t.videoUrl && <PostVideo src={t.videoUrl} />}
-      <Who nickname={t.nickname} supportCode={t.supportCode} badge={t.badge} />
-      <div className="foot">
-        <span>{t.reviewedAt ? `${fmtDate(t.reviewedAt)} 承認` : ""}</span>
-        <span className="sp"></span>
-        {actions}
-      </div>
+      {!shut && (
+        <div className="tbody">
+          {t.videoUrl && <PostVideo src={t.videoUrl} />}
+          <Who nickname={t.nickname} supportCode={t.supportCode} badge={t.badge} />
+          <div className="foot">
+            <span>{t.reviewedAt ? `${fmtDate(t.reviewedAt)} 承認` : ""}</span>
+            <span className="sp"></span>
+            {actions}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
