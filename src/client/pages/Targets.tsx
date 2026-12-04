@@ -49,7 +49,7 @@ export function TargetsBody({ attacker, registered, base, match }: { attacker: H
       return n;
     });
   const pickedHeroes = picked.map((id) => heroes.find((h) => h.id === id)).filter((h): h is Hero => !!h);
-  const openMatch = () => nav(`${base}/${attacker.slug}/vs/${pickedHeroes.map((h) => h.slug).join(",")}`);
+  const openMatch = () => nav(`${base}/${attacker.slug}/vs/${pickedHeroes.map((h) => h.slug).join("_")}`);
   const [q, setQ] = useState("");
   const f = useHeroFilter("target");
   const list = f.apply(heroes.filter((h) => heroMatches(h, q)));
