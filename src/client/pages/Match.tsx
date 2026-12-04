@@ -47,7 +47,8 @@ export function Match() {
   const { heroes } = useData();
   const A = heroes.find((h) => h.slug === a);
   const targets = list
-    .split(",")
+    // 区切りは「_」。「,」は Cloudflare が %2C に書き換え、ブラウザが戻してリダイレクトが止まらなくなるため使わない（古い「,」も読めるようにしておく）
+    .split(/[_,]/)
     .map((s) => heroes.find((h) => h.slug === s))
     .filter((h): h is Hero => !!h)
     .slice(0, MATCH_MAX);
