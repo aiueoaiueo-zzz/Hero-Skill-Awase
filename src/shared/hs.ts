@@ -2,7 +2,20 @@
 import { NG_ATTACK_TYPES, type AttackType } from "./constants";
 import type { Hero, HsInvincible } from "./types";
 
-type HsInfo = Pick<Hero, "ngAttacks" | "hsAttackTime" | "hsInvincible"> & { cardMuTime?: number | null };
+type HsInfo = Pick<Hero, "ngAttacks" | "hsAttackTime" | "hsInvincible"> & { cardMuTime?: number | null; id?: string };
+
+/**
+ * 秒数の判定では HS 不可でも、HS の投稿を受け付ける組み合わせ（攻撃側 → 相手。docs/DECISIONS.md BY）。
+ * 実際には合わせられると確認できたもの。見た目（不可の表示など）は今のまま
+ */
+const HS_ALLOW: ReadonlySet<string> = new Set([
+  // ポプテピ → エミリア・ラヴィ・トマス
+  "01JHEROES00000000000000090>01JHEROES00000000000000024",
+  "01JHEROES00000000000000090>01JHEROES00000000000000064",
+  "01JHEROES00000000000000090>01JHEROES00000000000000040",
+]);
+export const hsAllowed = (attacker: HsInfo | null | undefined, target: HsInfo | null | undefined) =>
+  !!attacker?.id && !!target?.id && HS_ALLOW.has(`${attacker.id}>${target.id}`);
 
 /** 相手の HS の無敵時間＋相手の無発動カードの発生が、自分の HS のダメージ発生より短い（docs/DECISIONS.md BE）。
  *  short：足りない場面（無敵時間が場面で変わるキャラは場面ごとに比べる。sec は無敵時間だけの値）。all：全部の場面で足りない。
@@ -24,7 +37,7 @@ export function hsJudge(attacker: HsInfo | null | undefined, target: HsInfo | nu
 /** 合わせ不可（存在しない）の攻撃方法：自分のキャラで「不可」にしたもの＋全部の場面で時間が足りない HS */
 export function blockedAttacks(attacker: HsInfo | null | undefined, target: HsInfo | null | undefined): Set<AttackType> {
   const s = new Set<AttackType>(NG_ATTACK_TYPES.filter((k) => attacker?.ngAttacks.includes(k)));
-  if (hsJudge(attacker, target)?.all) s.add("hs");
+  if (hsJudge(attacker, target)?.all && !hsAllowed(attacker, target)) s.add("hs");
   return s;
 }
 
