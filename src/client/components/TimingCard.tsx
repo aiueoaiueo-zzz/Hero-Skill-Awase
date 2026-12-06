@@ -7,6 +7,7 @@ import { formatCue } from "../../shared/text";
 import { fmtDate } from "../lib/ui";
 import { SupportCodeButton } from "./SupportCode";
 import { PostVideo } from "./PostVideo";
+import { UseButton } from "./UseButton";
 
 export type TimingCardData = {
   cueType: CueType;
@@ -17,6 +18,9 @@ export type TimingCardData = {
   badge?: string | null;
   supportCode: string | null;
   reviewedAt: string | null;
+  /** 「使った」の数（一般向けの画面だけ。docs/DECISIONS.md BZ） */
+  uses?: number;
+  id?: string;
 };
 
 /**
@@ -100,6 +104,7 @@ export function TimingCard({ t, num, actions, id, flash, className, videoFold }:
           <div className="foot">
             <span>{t.reviewedAt ? `${fmtDate(t.reviewedAt)} 承認` : ""}</span>
             <span className="sp"></span>
+            {t.id && t.uses !== undefined && <UseButton id={t.id} uses={t.uses} />}
             {actions}
           </div>
         </div>

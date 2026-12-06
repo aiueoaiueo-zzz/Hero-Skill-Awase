@@ -57,6 +57,7 @@ type TimingRow = {
   share_code: string | null;
   nickname: string | null;
   support_code: string | null;
+  uses?: number;
 };
 
 publicRoutes.get("/pairs/:attacker/:target", async (c) => {
@@ -67,7 +68,8 @@ publicRoutes.get("/pairs/:attacker/:target", async (c) => {
   if (!attacker || !target) return c.json({ error: "not_found" }, 404);
   const { results } = await c.env.DB.prepare(
     `SELECT t.id, t.attack_type, t.cue_type, t.timing_text, t.note, t.video_key, t.reviewed_at, t.share_code,
-            s.nickname, s.support_code
+            s.nickname, s.support_code,
+            (SELECT COUNT(*) FROM timing_uses u WHERE u.timing_id = t.id) AS uses
        FROM timings t JOIN submissions s ON s.id = COALESCE(t.credit_submission_id, t.submission_id)
       WHERE t.attacker_id = ? AND t.target_id = ? AND t.status = 'approved' AND t.hidden = 0
       ORDER BY t.reviewed_at, t.position`,
@@ -98,8 +100,26 @@ publicRoutes.get("/pairs/:attacker/:target", async (c) => {
     supportCode: r.support_code || null,
     reviewedAt: r.reviewed_at,
     shareCode: r.share_code,
+    uses: r.uses ?? 0,
   }));
   return c.json<PairResponse>({ attacker, target, timings });
+});
+
+/**
+ * 「使った」ボタン（docs/DECISIONS.md BZ）。body：{ client：ブラウザの ID, on：押した／取り消した }。
+ * 1 つのタイミングに 1 つのブラウザから 1 回だけ。公開中のタイミングだけ。返すのは押した数
+ */
+const CLIENT_RE = /^[A-Za-z0-9_-]{16,64}$/;
+publicRoutes.post("/timings/:id/use", async (c) => {
+  const id = c.req.param("id");
+  const body = await c.req.json<{ client?: unknown; on?: unknown }>().catch(() => ({}) as { client?: unknown; on?: unknown });
+  if (typeof body.client !== "string" || !CLIENT_RE.test(body.client) || typeof body.on !== "boolean") return c.json({ error: "invalid" }, 400);
+  const t = await c.env.DB.prepare("SELECT id FROM timings WHERE id = ? AND status = 'approved' AND hidden = 0").bind(id).first();
+  if (!t) return c.json({ error: "not_found" }, 404);
+  if (body.on) await c.env.DB.prepare("INSERT OR IGNORE INTO timing_uses (timing_id, client_id, created_at) VALUES (?, ?, ?)").bind(id, body.client, new Date().toISOString()).run();
+  else await c.env.DB.prepare("DELETE FROM timing_uses WHERE timing_id = ? AND client_id = ?").bind(id, body.client).run();
+  const n = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM timing_uses WHERE timing_id = ?").bind(id).first<{ n: number }>();
+  return c.json({ uses: n?.n ?? 0 });
 });
 
 /** ランキング（累計・今月） */
