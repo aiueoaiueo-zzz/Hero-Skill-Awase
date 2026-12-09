@@ -953,11 +953,11 @@ body:has(.mtabs) header{background:#fbfbfb}
 .entry.tfold .tbody{cursor:auto}
 .mopen{background:var(--accent);color:#fff;border:2px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer}
 
-/* 「使った」ボタン（docs/DECISIONS.md BZ） */
+/* 「Thanks!」ボタン（docs/DECISIONS.md BZ） */
 .usebtn{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:3px 10px 3px 8px;border:1.5px solid #bbb;background:#fff;color:#555;font-size:12px;font-weight:700;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.usebtn .ico{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;border:1.5px solid #bbb;color:#bbb;background:#fff}
+.usebtn .ico{display:inline-block;font-size:15px;line-height:1;filter:grayscale(1);opacity:.55}
 .usebtn b{font-family:"Chakra Petch",sans-serif;font-size:13px;min-width:1ch;text-align:left}
-.usebtn.on{border-color:#1a9e5c;color:#1a9e5c;background:#eefaf3}
-.usebtn.on .ico{background:#1a9e5c;border-color:#1a9e5c;color:#fff;animation:usepop .35s cubic-bezier(.2,1.6,.4,1)}
-@keyframes usepop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.usebtn.on{border-color:#ff6a00;color:#c94f00;background:#fff2e6}
+.usebtn.on .ico{filter:none;opacity:1;animation:usepop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes usepop{0%{transform:scale(.5) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
 @media (prefers-reduced-motion:reduce){.usebtn.on .ico{animation:none}}

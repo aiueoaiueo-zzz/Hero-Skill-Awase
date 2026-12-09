@@ -60,13 +60,9 @@ export function UseButton({ id, uses }: { id: string; uses: number }) {
     }
   };
   return (
-    <button className={`usebtn ${on ? "on" : ""}`} aria-pressed={on} aria-label={on ? `使った（${n}）を取り消す` : `使った（${n}）`} onClick={toggle}>
-      <span className="ico" key={pop}>
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-      <span className="lb">使った</span>
+    <button className={`usebtn ${on ? "on" : ""}`} aria-pressed={on} aria-label={on ? `Thanks!（${n}）を取り消す` : `Thanks!（${n}）`} onClick={toggle}>
+      <span className="ico" key={pop} aria-hidden="true">👍</span>
+      <span className="lb">Thanks!</span>
       <b>{n}</b>
     </button>
   );
