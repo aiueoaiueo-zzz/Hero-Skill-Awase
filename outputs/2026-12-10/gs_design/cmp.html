@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e9e9ef;font-family:"Noto Sans JP"}
+.wrap{padding:36px 40px 44px;width:max-content}
+h1{font-family:"Dela Gothic One";font-weight:400;font-size:30px;margin:0 0 22px;display:flex;align-items:center;gap:12px}
+h1 i{display:inline-block;width:30px;height:20px;background:linear-gradient(100deg,#ef4312,#ff9300);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb{font-family:"Dela Gothic One";font-size:22px;padding:4px 22px;color:#fff;background:#333;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.lb.n{background:linear-gradient(100deg,#ef4312,#ff9300)}
+.ph{width:390px;height:844px;border-radius:34px;overflow:hidden;border:10px solid #111;box-shadow:0 14px 30px rgba(0,0,0,.25);background:#fff}
+.ph img{width:390px;display:block}
+.arrow{align-self:center;font-size:44px;color:#ff681f;font-weight:900;margin:0 -16px}
+</style></head><body><div class="wrap"><h1><i></i><span id="t"></span></h1>
+<div class="row"><div class="col"><div class="lb">いま</div><div class="ph"><img id="a"></div></div><div class="arrow">›</div>
+<div class="col"><div class="lb n">グランドスラム風</div><div class="ph"><img id="b"></div></div></div></div>
+<script>const q=new URLSearchParams(location.search);document.getElementById('t').textContent=q.get('t');a.src=q.get('a');b.src=q.get('b');</script></body></html>

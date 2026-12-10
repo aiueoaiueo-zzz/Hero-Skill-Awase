@@ -1,0 +1,213 @@
+@import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@500;700;900&family=Alumni+Sans:ital,wght@0,800;1,800;1,900&display=swap");
+
+/* ===== グランドスラム投票ページ風：オレンジ×黒×白、二重枠の角切りパネル ===== */
+:root{
+  --o1:#f14b1b; --o2:#ff681f; --o3:#ff9300;
+  --og:linear-gradient(100deg,#ef4312 0%,#ff681f 45%,#ff9300 100%);
+  --ink:#0f0f0f; --frame:#e2e2e9; --frame2:#cfd0da;
+  --dela:"Dela Gothic One","Noto Sans JP",sans-serif;
+  --num:"Alumni Sans","Noto Sans JP",sans-serif;
+  /* 二重枠の角（左上を大きく、ほかを小さく切る） */
+  --oct:polygon(20px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 16px),calc(100% - 16px) 100%,14px 100%,0 calc(100% - 14px),0 20px);
+  --octi:polygon(15px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 11px),calc(100% - 11px) 100%,9px 100%,0 calc(100% - 9px),0 15px);
+  --chip:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  --chips:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);
+  --para:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);
+}
+html,body{font-family:"Noto Sans JP",-apple-system,"Hiragino Sans",sans-serif;font-feature-settings:"palt";letter-spacing:.02em;color:#141414}
+html{background:#ebeaf0}
+/* 背景：上は白、下にいくほど薄いグレー。細かいドット */
+body{background-color:#efeff3!important;
+  background-image:radial-gradient(rgba(20,20,40,.07) 1px,transparent 1.3px),linear-gradient(180deg,#fff 0,#f4f4f7 420px,#e9e9ef 100%)!important;
+  background-size:7px 7px,100% 100%!important;background-attachment:scroll!important}
+body::before{content:none!important}
+
+/* ===== ヘッダー ===== */
+header{background:linear-gradient(rgba(255,255,255,.97) 84%,rgba(255,255,255,0))!important;padding:16px 0 16px}
+header h1{font-family:var(--dela);font-weight:400;font-size:19px;letter-spacing:.02em}
+header h1 small{font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:11px;color:#777;letter-spacing:.04em}
+header h1 .brand{font-family:"Noto Sans JP",sans-serif;font-weight:900;background:var(--ink);color:#fff;clip-path:var(--chips);padding:2px 9px}
+header::after{height:4px!important;bottom:4px!important;background:var(--ink)!important;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+header::before{height:6px!important;bottom:3px!important;background:var(--og)!important;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)!important}
+.ibtn{border:none!important;background:linear-gradient(180deg,#3a3a3a,#050505)!important;color:#fff!important;clip-path:var(--chip);box-shadow:none!important;font-weight:900}
+.ibtn.infob{background:var(--og)!important;color:#fff!important}
+.unofficial{color:#999}
+
+/* ===== 二重枠パネル（外：薄いグレー、内：白） ===== */
+.evbox,.rankbox,.vs,.entry,.sitefoot .own{
+  position:relative;isolation:isolate;border:none!important;box-shadow:none!important;border-radius:0!important;
+  background:linear-gradient(180deg,#ececf2,#d9dae3)!important;clip-path:var(--oct);
+  padding:7px!important;filter:drop-shadow(0 6px 10px rgba(30,30,60,.10))}
+.evbox::before,.rankbox::before,.vs::before,.entry::before,.sitefoot .own::before{
+  content:"";position:absolute;inset:7px;background:#fff;clip-path:var(--octi);z-index:-1}
+
+/* パネル上部の黒い帯（左にオレンジの斜めブロック） */
+.evtop,.rankbox .rb-head,.entry .thead{
+  position:relative;margin:0!important;background:linear-gradient(180deg,#2a2a2a,#0d0d0d 60%);color:#fff;
+  clip-path:polygon(15px 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%,0 15px);min-height:40px;padding:6px 10px 6px 0!important}
+
+/* ===== イベント枠 ===== */
+.evbox{gap:0!important;margin-bottom:16px!important}
+.evtop{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:0 10px!important;padding:8px 10px 8px 0!important}
+.evlive{grid-row:1/3;align-self:stretch;display:flex;align-items:center;margin:-8px 0 -8px 0;padding:0 22px 0 14px!important;background:var(--og)!important;color:#fff!important;font-family:var(--dela);font-weight:400!important;font-size:13px!important;clip-path:var(--para)}
+.evtop .evname{color:#fff!important;font-family:var(--dela);font-weight:400;font-size:13.5px!important;line-height:1.35;min-width:0}
+.evtop .evdate{margin-left:0!important;font-size:11.5px!important;color:#ffb98a!important;font-weight:700}
+.evprog,.evfeat{margin:0 10px}
+.evprog{padding-top:12px}
+.evnum{color:#555!important;font-weight:700}
+.evnum b{font-family:var(--num)!important;font-style:italic;font-weight:900;font-size:30px!important;line-height:1;background:var(--og);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding-right:3px}
+.evgoal{font-weight:700;color:#777}
+.evdone{background:var(--ink)!important;color:#ffb35c!important;border:none!important;box-shadow:none!important;clip-path:var(--chips);font-family:var(--dela);font-weight:400!important;padding:2px 8px!important}
+.evbar{height:10px!important;background:#e6e6ec!important;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.evbar i,.evprog.done .evbar i{background:repeating-linear-gradient(115deg,#ef4312 0 10px,#ff7a1f 10px 20px)!important}
+.evfeat{border-top:none!important;padding:10px 0 10px!important;position:relative}
+.evfeat::before{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px dashed #cfcfd8}
+.evlabel{font-family:var(--dela);font-weight:400!important;font-size:12.5px!important;color:#141414}
+.evhero{background:linear-gradient(90deg,#fff3ea,#fff)!important;border:none!important;clip-path:var(--chip);box-shadow:inset 0 0 0 1.5px var(--o2)}
+.evhero b{font-family:var(--dela);font-weight:400;font-size:14px!important}
+.evhero small{color:#c94f00!important;font-weight:700}
+.evhint{color:#666!important}
+
+/* ===== ランキング枠 ===== */
+.rankbox{margin-bottom:16px!important}
+.rankbox .rb-head{display:flex;align-items:center}
+.rankbox .rb-head b{font-family:var(--dela);font-weight:400;font-size:14px;padding-left:12px;display:flex;align-items:center;gap:6px}
+.rankbox .rb-head b::first-letter{color:#ffb000}
+.rankbox .rb-head a{color:#ffb98a!important;font-weight:700}
+.toprank{margin:8px 8px 8px!important;gap:6px!important}
+.toprank .tr{border:none!important;box-shadow:none!important;background:#f3f3f7!important;clip-path:var(--chip);padding-top:20px!important}
+.toprank .tr1{background:linear-gradient(135deg,#fff1e4,#ffe0c4)!important}
+.toprank .trno{left:0!important;top:0!important;font-family:var(--num)!important;font-style:italic;font-weight:900!important;font-size:15px!important;padding:2px 12px 2px 7px!important;background:var(--ink)!important;color:#fff!important;clip-path:var(--para)}
+.toprank .tr1 .trno{background:var(--og)!important;color:#fff!important}
+.toprank .pav{border:none!important;clip-path:var(--chips)}
+.toprank .pid{font-weight:900}
+.toprank .ppt{font-family:var(--num)!important;font-style:italic;font-weight:900!important;font-size:19px!important;color:#141414}
+.toprank .tr1 .ppt{font-size:26px!important;background:var(--og);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding-right:2px}
+
+/* ===== 検索・並び順 ===== */
+.search{border:none!important;background:#fff!important;clip-path:var(--chip);box-shadow:inset 0 0 0 1.5px #c9cad6!important;font-weight:700;padding:13px 16px!important}
+.hfrow>span:not(.sortbox){font-family:var(--dela);font-weight:400!important;color:#141414!important}
+.hfrow button,.hfrow .sortbox{border:none!important;box-shadow:inset 0 0 0 1.5px #c9cad6!important;background:#fff!important;color:#141414!important;clip-path:var(--chips);font-weight:700}
+.hfrow .sortbox button{box-shadow:none!important;clip-path:none}
+.hfrow button.on,.hfrow .sortbox.on{background:linear-gradient(180deg,#2c2c2c,#050505)!important;color:#fff!important;box-shadow:none!important}
+.hfrow .sortbox.on button{color:#fff!important}
+.hfrow.roles button.on{background:var(--og)!important;color:#fff!important}
+.hfrow button .dir{color:var(--o3)}
+
+/* ===== キャラ一覧：黒い帯に、オレンジ線の角切りタイル（出場チーム風） ===== */
+.grid{position:relative;padding:18px 0 22px;margin-bottom:8px;gap:9px!important;
+  background:transparent;isolation:isolate}
+.grid::before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:-16px;z-index:-1;
+  background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px) 0 0/7px 7px,linear-gradient(180deg,#151515,#0b0b0b);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.card{border:none!important;box-shadow:none!important;background:linear-gradient(150deg,#ff9300,#f14b1b 55%,#5a1a08 100%)!important;
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);padding:9px 4px 9px!important;filter:none!important}
+.card::after{content:""!important;position:absolute;inset:1.5px;z-index:0;-webkit-mask-image:none!important;mask-image:none!important;
+  background:linear-gradient(180deg,#1d1d1d,#0c0c0c)!important;background-size:auto!important;
+  clip-path:polygon(8.4px 0,100% 0,100% calc(100% - 8.4px),calc(100% - 8.4px) 100%,0 100%,0 8.4px)}
+.card .av{clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.card .nm{color:#fff!important;font-weight:900!important}
+.card .stars{color:#ff8a2a!important}
+.card .stars.bsec{font-family:var(--num)!important;font-style:italic;font-weight:900!important;font-size:14px!important;color:#ff9a3c!important;letter-spacing:0;white-space:nowrap}
+.card .stars.bsec small{font-family:"Noto Sans JP";font-style:normal;font-size:9px}
+.card .dashmark,.card .stars{color:#ff8a2a}
+.card [class*="tag"],.card .imp{clip-path:var(--chips)}
+@media(hover:hover){.card:hover{background:linear-gradient(150deg,#ffd27a,#ff9300)!important}}
+
+/* ===== 見出し（登録済み など） ===== */
+.sec{font-family:var(--dela);font-weight:400!important;font-size:15px!important;color:#141414!important;gap:8px!important;margin:26px 0 12px!important}
+.sec::before{width:22px!important;height:16px!important;background:var(--og)!important;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.sec::after{height:3px!important;background:linear-gradient(90deg,#141414 0 70%,transparent)!important;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+
+/* ===== VS ===== */
+.vs{margin-bottom:12px!important;padding:16px 14px 14px!important}
+.vs .side{position:relative;z-index:1}
+.vs .side small{font-family:var(--dela);font-weight:400;font-size:11px!important;display:inline-block;padding:1px 10px;clip-path:var(--chips);color:#fff!important;background:var(--ink)}
+.vs .side.def small{background:var(--og)}
+.vs .side .av{outline:none!important;clip-path:var(--chip);width:58px!important;height:58px!important;margin-top:4px!important}
+.vs .side.def .av{box-shadow:none}
+.vs .side.def{filter:drop-shadow(0 0 0 transparent)}
+.vs .side b{font-family:var(--dela);font-weight:400;font-size:15px!important}
+.vs .x{font-family:var(--dela);font-weight:400!important;font-size:14px!important;line-height:1.35;background:var(--og);-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:none!important}
+.vs .side.def::after{content:none!important}
+.invline{margin:2px 4px 14px!important;color:#666!important;font-weight:700}
+.invline{font-size:11.5px!important;align-items:baseline}
+.invline b{font-family:var(--num);font-style:italic;font-weight:900!important;font-size:18px;color:#141414!important;padding:0 2px}
+
+/* 攻撃方法タブ */
+.atabs{gap:5px!important}
+.atabs button{border:none!important;box-shadow:inset 0 0 0 1.5px #c9cad6!important;background:#fff!important;color:#444!important;font-weight:900;clip-path:var(--chip);filter:none!important}
+.atabs button b{font-family:var(--num);font-style:italic;font-weight:900!important;font-size:17px!important}
+.atabs button.on{background:var(--og)!important;color:#fff!important;box-shadow:none!important}
+.atabs button.on b{color:#fff!important}
+.atabs button.off{background:#dedee5!important;color:#a3a3ad!important;box-shadow:none!important}
+
+/* ===== タイミングカード ===== */
+.entry{margin-bottom:18px!important}
+.entry .thead{gap:8px!important;padding-right:8px!important}
+.entry .pnum{align-self:stretch;height:auto!important;min-width:0!important;display:flex!important;align-items:center;margin:-6px 0 -6px 0!important;padding:0 20px 0 14px;
+  background:var(--og)!important;color:#fff!important;font-family:var(--num)!important;font-style:italic;font-weight:900!important;font-size:30px!important;line-height:1;clip-path:var(--para)}
+.entry .chip{background:transparent!important;border:none!important;color:#fff!important;font-family:var(--dela);font-weight:400;font-size:13px;padding:0!important}
+.entry .tacts{gap:5px!important}
+.entry .tacts .sbtn{background:#fff!important;color:#141414!important;border:none!important;box-shadow:none!important;clip-path:var(--chips);font-weight:900;font-size:11.5px!important;min-height:26px!important}
+.entry .tim{margin:14px 12px 0!important;background:#f4f4f8!important;border:none!important;border-left:5px solid var(--o2)!important;font-family:var(--dela);font-weight:400!important;font-size:19px!important;padding:12px 14px!important;color:#141414!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.entry .note{margin:10px 14px 0!important;color:#444!important;font-weight:700}
+.entry .tbody{margin:0 12px 6px}
+.entry .pvideo{clip-path:var(--chip)}
+.entry .foot{font-weight:700}
+.entry .foot .nick{font-weight:900}
+.entry .foot .badge{background:var(--ink)!important;color:#ffb35c!important;border:none!important;clip-path:var(--chips);border-radius:0!important}
+.entry.tfold .taphint{margin:6px 12px -4px!important;color:#888!important;font-weight:700}
+.entry.old .thead{background:linear-gradient(180deg,#666,#444)}
+
+/* 👍 ボタン */
+.usebtn{border-radius:0!important;border:none!important;clip-path:var(--chips);box-shadow:inset 0 0 0 1.5px #c9cad6;background:#fff!important;font-weight:900}
+.usebtn b{font-family:var(--num)!important;font-style:italic;font-weight:900!important;font-size:17px!important}
+.usebtn.on{background:var(--og)!important;color:#fff!important;box-shadow:none}
+
+/* ===== ボタン（黒地＋オレンジの外枠、優勝予想を投票 風） ===== */
+.fab,.links button,.btns .primary{
+  position:relative;isolation:isolate;overflow:visible!important;
+  font-family:var(--dela)!important;font-weight:400!important;letter-spacing:.06em;color:#fff!important;border:none!important;
+  background:var(--og)!important;box-shadow:none!important;
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%)!important;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))!important;padding:17px 46px!important}
+.fab::before,.links button::before,.btns .primary::before{content:""!important;position:absolute;inset:3.5px 4px;z-index:-1;
+  background:linear-gradient(180deg,#444 0,#1a1a1a 45%,#000 100%);
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);box-shadow:none}
+.fab::after,.links button::after{content:"›"!important;position:absolute!important;left:auto!important;width:auto!important;right:24px;top:50%!important;bottom:auto!important;transform:translateY(-54%);background:none!important;animation:none!important;
+  color:var(--o3);font-family:"Noto Sans JP";font-weight:900;font-size:24px;line-height:1}
+.links button{padding:18px!important;font-size:16px!important}
+.sbtn{border:none!important;box-shadow:inset 0 0 0 1.5px #b9bac6!important;clip-path:var(--chips);font-weight:900;background:#fff}
+.supc{border:none!important;background:var(--og)!important;color:#fff!important;clip-path:var(--chip);box-shadow:none!important;font-family:var(--num);font-style:italic;font-weight:900;font-size:18px!important}
+
+/* ===== フッター ===== */
+.sitefoot{border-top:none!important;position:relative;padding-top:26px!important}
+.sitefoot::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--og);clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.sitefoot .own{display:flex!important;align-items:center;padding:7px 7px 7px 7px!important}
+.sitefoot .own span{position:relative;z-index:1;padding-left:12px;font-weight:900}
+.sitefoot .own .supc{position:relative;z-index:1;margin:6px}
+
+/* ===== 試合モード ===== */
+.matchbar{border:none!important;box-shadow:none!important;background:var(--og)!important;isolation:isolate;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));padding:0 14px!important}
+.matchbar::before{content:"";position:absolute;inset:3px;z-index:-1;background:linear-gradient(180deg,#3a3a3a,#0a0a0a 55%);
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.matchbar .mt{font-family:var(--dela);font-weight:400!important;color:#bdbdbd!important;font-size:14px!important}
+.matchbar.on .mt{color:#fff!important}
+.matchbar .mstate{font-family:var(--num)!important;font-style:italic;font-weight:900!important;font-size:18px!important;border:none!important;background:#3a3a3a;color:#999!important;clip-path:var(--chips);padding:1px 10px!important}
+.matchbar.on .mstate{background:var(--og)!important;color:#fff!important}
+.mchip{border:none!important;clip-path:var(--chips);box-shadow:inset 0 0 0 2px var(--o2)}
+.mchip.empty{background:#222!important;color:#777!important;box-shadow:inset 0 0 0 1.5px #555}
+.mopen{background:var(--og)!important;color:#fff!important;border:none!important;clip-path:var(--chips);font-family:var(--dela);font-weight:400!important;box-shadow:none!important}
+.mtabs{background:transparent!important;border-bottom:none!important;gap:6px!important;padding-top:6px!important}
+.mtab{border:none!important;background:#d9dae3!important;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px);font-weight:900}
+.mtab .av{border:none!important;clip-path:var(--chips)}
+.mtab .mn{font-family:var(--dela);font-weight:400}
+.mtab.on{background:var(--og)!important;color:#fff!important;margin-bottom:0!important;padding-bottom:6px!important}
+.mtab.on .mj{color:#fff!important}
+.mtab.on .mj::before{content:"";}
+.mpanel{border:none!important;background:transparent!important;padding:10px 0 0!important;border-top:4px solid #ff681f!important}
+body:has(.mtabs) header{background:linear-gradient(rgba(255,255,255,.97) 84%,rgba(255,255,255,0))!important}
+.mpanel .vs{padding:10px 12px!important}
+.fab{position:fixed!important}
