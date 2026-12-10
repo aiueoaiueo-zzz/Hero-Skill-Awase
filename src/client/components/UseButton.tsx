@@ -60,9 +60,8 @@ export function UseButton({ id, uses }: { id: string; uses: number }) {
     }
   };
   return (
-    <button className={`usebtn ${on ? "on" : ""}`} aria-pressed={on} aria-label={on ? `Thanks!（${n}）を取り消す` : `Thanks!（${n}）`} onClick={toggle}>
+    <button className={`usebtn ${on ? "on" : ""}`} aria-pressed={on} aria-label={on ? `いいね（${n}）を取り消す` : `いいね（${n}）`} onClick={toggle}>
       <span className="ico" key={pop} aria-hidden="true">👍</span>
-      <span className="lb">Thanks!</span>
       <b>{n}</b>
     </button>
   );

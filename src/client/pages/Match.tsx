@@ -135,6 +135,7 @@ function MatchPair({ A, T }: { A: Hero; T: Hero }) {
             知っている方はぜひ投稿してください！
           </>
         }
+        actionsTop
         actions={(x) => (
           <>
             <button

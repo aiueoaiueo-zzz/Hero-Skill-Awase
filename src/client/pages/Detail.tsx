@@ -81,6 +81,7 @@ export function Detail() {
             知っている方はぜひ投稿してください！
           </>
         }
+        actionsTop
         actions={(x) => (
           <>
             <button

@@ -37,6 +37,7 @@ export function PairView<X extends PairTiming>({
   tab,
   onTab,
   actions,
+  actionsTop,
   flashId,
   cardClass,
   emptyText,
@@ -50,6 +51,8 @@ export function PairView<X extends PairTiming>({
   tab: AttackType | undefined;
   onTab: (k: AttackType) => void;
   actions: (x: X) => ReactNode;
+  /** ボタンをカードの右上に置く（一般向けの画面） */
+  actionsTop?: boolean;
   flashId?: string | null;
   /** カードの見た目を変える（管理画面の非公開など） */
   cardClass?: (x: X) => string | undefined;
@@ -153,7 +156,7 @@ export function PairView<X extends PairTiming>({
             {ATTACK_NOTE[cur] && <div className="atknote">{ATTACK_NOTE[cur]}</div>}
             {list.length ? (
               list.map((x, i) => (
-                <TimingCard key={x.id} id={`t-${x.id}`} flash={flashId === x.id} t={x} num={i + 1} className={cardClass?.(x)} actions={actions(x)} videoFold={videoFold} />
+                <TimingCard key={x.id} id={`t-${x.id}`} flash={flashId === x.id} t={x} num={i + 1} className={cardClass?.(x)} actions={actions(x)} actionsTop={actionsTop} videoFold={videoFold} />
               ))
             ) : (
               <div className="empty">「{ATTACK_LABEL[cur]}」での合わせ方はまだありません</div>
