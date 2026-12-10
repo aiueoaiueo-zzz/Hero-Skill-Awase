@@ -81,13 +81,9 @@ export function Detail() {
             知っている方はぜひ投稿してください！
           </>
         }
-        actionsTop
-        actions={(x) => (
-          <>
-            <button
-              className="sbtn"
-              onClick={() =>
-                openShare({
+        social={(x) => ({
+          share: () =>
+            openShare({
                   title: `${A!.name} → ${T!.name}｜ヒロアプ`,
                   text: timingShareText({
                     attacker: A!.name,
@@ -99,16 +95,9 @@ export function Detail() {
                     supportCode: x.supportCode,
                   }),
                   url: x.shareCode ? shortLink(publicAppUrl, x.shareCode) : timingLink(publicAppUrl, A!.slug, T!.slug, x.id),
-                })
-              }
-            >
-              共有
-            </button>
-            <button className="sbtn" onClick={() => nav(`/submit?fix=${x.id}`)}>
-              修正を提案
-            </button>
-          </>
-        )}
+                }),
+          fix: () => nav(`/submit?fix=${x.id}`),
+        })}
       />
       {data && (
         <button className="fab" onClick={() => nav(`/submit?a=${encodeURIComponent(a)}&t=${encodeURIComponent(t)}`)}>

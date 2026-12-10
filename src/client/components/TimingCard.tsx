@@ -9,6 +9,28 @@ import { SupportCodeButton } from "./SupportCode";
 import { PostVideo } from "./PostVideo";
 import { UseButton } from "./UseButton";
 
+/** 一般向けの画面の SNS 風カードで使うボタンの動き（docs/DECISIONS.md BZ） */
+export type CardSocial = { share: () => void; fix: () => void };
+
+/** 承認日：今年なら「12/5」、それより前なら「2025/12/5」（1 行に収めるため） */
+function shortDate(s: string | null) {
+  if (!s) return "";
+  const d = new Date(s);
+  const md = `${d.getMonth() + 1}/${d.getDate()}`;
+  return d.getFullYear() === new Date().getFullYear() ? md : `${d.getFullYear()}/${md}`;
+}
+
+/** 共有アイコン（□↑） */
+function ShareIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v12" />
+      <path d="M7.5 7.5 12 3l4.5 4.5" />
+      <path d="M8 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7.5A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5h-2" />
+    </svg>
+  );
+}
+
 export type TimingCardData = {
   cueType: CueType;
   timingText: string;
@@ -65,7 +87,7 @@ export function Who({ nickname, supportCode, badge }: { nickname: string | null;
 }
 
 /** 詳細画面のタイミングカード（試作版 pointCard を移植） */
-export function TimingCard({ t, num, actions, actionsTop, id, flash, className, videoFold }: { t: TimingCardData; num: number; actions?: ReactNode; actionsTop?: boolean; id?: string; flash?: boolean; className?: string; videoFold?: boolean }) {
+export function TimingCard({ t, num, actions, social, id, flash, className, videoFold }: { t: TimingCardData; num: number; actions?: ReactNode; social?: CardSocial; id?: string; flash?: boolean; className?: string; videoFold?: boolean }) {
   // 試合モード：目印・タイミング・備考だけを出し、カードのタップで動画・投稿者・ボタンを開閉する（三角は出さない。docs/DECISIONS.md BV）
   const [open, setOpen] = useState(false);
   const shut = videoFold && !open;
@@ -73,7 +95,7 @@ export function TimingCard({ t, num, actions, actionsTop, id, flash, className, 
     <div
       className={`entry ${flash ? "flash" : ""} ${videoFold ? "tfold" : ""} ${shut ? "shut" : ""} ${className ?? ""}`}
       id={id}
-      onClick={videoFold ? (e) => { if (!(e.target as HTMLElement).closest(".tbody, .tacts")) setOpen((o) => !o); } : undefined}
+      onClick={videoFold ? (e) => { if (!(e.target as HTMLElement).closest(".tbody, .shead, .sbar")) setOpen((o) => !o); } : undefined}
       // 読み上げ（VoiceOver・TalkBack）とキーボードでも開閉できるように、ボタンとして扱う
       role={videoFold ? "button" : undefined}
       tabIndex={videoFold ? 0 : undefined}
@@ -89,11 +111,19 @@ export function TimingCard({ t, num, actions, actionsTop, id, flash, className, 
           : undefined
       }
     >
+      {/* 一般向け：1 行目に投稿者・応援コード（左）と承認日（右）。試合モードでたたんでいるときは出さない */}
+      {social && !shut && (
+        <div className="shead">
+          <span className="who">
+            {t.nickname && <Poster nickname={t.nickname} badge={t.badge} />}
+            {t.supportCode && <SupportCodeButton code={t.supportCode} compact />}
+          </span>
+          <span className="date">{shortDate(t.reviewedAt)}</span>
+        </div>
+      )}
       <div className="thead">
         <span className="pnum">{num}</span>
         <span className="chip">目印：{CUE_LABEL[t.cueType] || "その他"}</span>
-        {/* 一般向けの画面では「共有」「修正を提案」をカードの右上に置く（docs/DECISIONS.md BZ） */}
-        {actionsTop && actions && !shut && <div className="tacts">{actions}</div>}
       </div>
       {/* 開いているときも場所はとっておく（開閉でタイミングの枠が動かないように） */}
       {videoFold && <div className="taphint" style={{ visibility: shut ? "visible" : "hidden" }}>タップで表示</div>}
@@ -101,18 +131,36 @@ export function TimingCard({ t, num, actions, actionsTop, id, flash, className, 
         {formatCue(t.cueType, t.timingText)}
       </div>
       {t.note && <div className="note">{t.note}</div>}
-      {!shut && (
-        <div className="tbody">
-          {t.videoUrl && <PostVideo src={t.videoUrl} />}
-          <Who nickname={t.nickname} supportCode={t.supportCode} badge={t.badge} />
-          <div className="foot">
-            <span>{t.reviewedAt ? `${fmtDate(t.reviewedAt)} 承認` : ""}</span>
-            <span className="sp"></span>
-            {t.id && t.uses !== undefined && <UseButton id={t.id} uses={t.uses} />}
-            {!actionsTop && actions}
+      {!shut &&
+        (social ? (
+          <>
+            {t.videoUrl && (
+              <div className="tbody">
+                <PostVideo src={t.videoUrl} />
+              </div>
+            )}
+            {/* 左下に「修正を提案」「👍」「共有（□↑）」。枠なしで並べる（X/Twitter 風） */}
+            <div className="sbar">
+              <button type="button" className="sact" onClick={(e) => { e.stopPropagation(); social.fix(); }}>
+                修正を提案
+              </button>
+              {t.id && t.uses !== undefined && <UseButton id={t.id} uses={t.uses} />}
+              <button type="button" className="sact share" aria-label="共有" title="共有" onClick={(e) => { e.stopPropagation(); social.share(); }}>
+                <ShareIcon />
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="tbody">
+            {t.videoUrl && <PostVideo src={t.videoUrl} />}
+            <Who nickname={t.nickname} supportCode={t.supportCode} badge={t.badge} />
+            <div className="foot">
+              <span>{t.reviewedAt ? `${fmtDate(t.reviewedAt)} 承認` : ""}</span>
+              <span className="sp"></span>
+              {actions}
+            </div>
           </div>
-        </div>
-      )}
+        ))}
     </div>
   );
 }

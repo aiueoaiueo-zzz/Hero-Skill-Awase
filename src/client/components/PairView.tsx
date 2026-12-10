@@ -4,7 +4,7 @@ import { blockedAttacks, fmtInvincible, fmtSec, hsJudge } from "../../shared/hs"
 import { displayName } from "../../shared/text";
 import type { Hero } from "../../shared/types";
 import { Avatar } from "./Avatar";
-import { TimingCard, type TimingCardData } from "./TimingCard";
+import { TimingCard, type TimingCardData, type CardSocial } from "./TimingCard";
 
 export type PairTiming = TimingCardData & { id: string; attackType: AttackType };
 
@@ -37,7 +37,7 @@ export function PairView<X extends PairTiming>({
   tab,
   onTab,
   actions,
-  actionsTop,
+  social,
   flashId,
   cardClass,
   emptyText,
@@ -50,9 +50,9 @@ export function PairView<X extends PairTiming>({
   loaded: boolean;
   tab: AttackType | undefined;
   onTab: (k: AttackType) => void;
-  actions: (x: X) => ReactNode;
-  /** ボタンをカードの右上に置く（一般向けの画面） */
-  actionsTop?: boolean;
+  actions?: (x: X) => ReactNode;
+  /** 一般向けの画面：SNS 風のカード（下に「修正を提案」「👍」「共有」。docs/DECISIONS.md BZ） */
+  social?: (x: X) => CardSocial;
   flashId?: string | null;
   /** カードの見た目を変える（管理画面の非公開など） */
   cardClass?: (x: X) => string | undefined;
@@ -156,7 +156,7 @@ export function PairView<X extends PairTiming>({
             {ATTACK_NOTE[cur] && <div className="atknote">{ATTACK_NOTE[cur]}</div>}
             {list.length ? (
               list.map((x, i) => (
-                <TimingCard key={x.id} id={`t-${x.id}`} flash={flashId === x.id} t={x} num={i + 1} className={cardClass?.(x)} actions={actions(x)} actionsTop={actionsTop} videoFold={videoFold} />
+                <TimingCard key={x.id} id={`t-${x.id}`} flash={flashId === x.id} t={x} num={i + 1} className={cardClass?.(x)} actions={actions?.(x)} social={social?.(x)} videoFold={videoFold} />
               ))
             ) : (
               <div className="empty">「{ATTACK_LABEL[cur]}」での合わせ方はまだありません</div>
