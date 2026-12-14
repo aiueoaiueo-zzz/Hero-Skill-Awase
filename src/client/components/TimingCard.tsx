@@ -12,6 +12,13 @@ import { UseButton } from "./UseButton";
 /** 一般向けの画面の SNS 風カードで使うボタンの動き（docs/DECISIONS.md BZ） */
 export type CardSocial = { share: () => void; fix: () => void };
 
+/** 承認日を yy/mm/dd で（例：26/12/05） */
+function yymmdd(s: string) {
+  const d = new Date(s);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${p(d.getFullYear() % 100)}/${p(d.getMonth() + 1)}/${p(d.getDate())}`;
+}
+
 /** 共有アイコン（□↑） */
 function ShareIcon() {
   return (
@@ -106,6 +113,8 @@ export function TimingCard({ t, num, actions, social, id, flash, className, vide
       <div className="thead">
         <span className="pnum">{num}</span>
         <span className="chip">目印：{CUE_LABEL[t.cueType] || "その他"}</span>
+        {/* 一般向け：右上に承認日（yy/mm/dd） */}
+        {social && !shut && t.reviewedAt && <span className="sdate">{yymmdd(t.reviewedAt)}</span>}
       </div>
       {/* 開いているときも場所はとっておく（開閉でタイミングの枠が動かないように） */}
       {videoFold && <div className="taphint" style={{ visibility: shut ? "visible" : "hidden" }}>タップで表示</div>}

@@ -957,6 +957,7 @@ body:has(.mtabs) header{background:#fbfbfb}
 .entry .thead{display:flex;align-items:center;gap:6px}
 .entry .thead .pnum{margin-right:0}
 /* 一般向けのタイミングカード（X/Twitter 風。docs/DECISIONS.md BZ） */
+.entry .thead .sdate{margin-left:auto;color:var(--sub);font-size:12px;font-family:"Chakra Petch",sans-serif;white-space:nowrap}
 .entry .swho{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:12px;color:var(--sub);white-space:nowrap;min-width:0}
 .entry .swho .by{display:flex;align-items:center;min-width:0}
 .entry .swho .nick{color:#000;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
