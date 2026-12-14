@@ -12,14 +12,6 @@ import { UseButton } from "./UseButton";
 /** 一般向けの画面の SNS 風カードで使うボタンの動き（docs/DECISIONS.md BZ） */
 export type CardSocial = { share: () => void; fix: () => void };
 
-/** 承認日：今年なら「12/5」、それより前なら「2025/12/5」（1 行に収めるため） */
-function shortDate(s: string | null) {
-  if (!s) return "";
-  const d = new Date(s);
-  const md = `${d.getMonth() + 1}/${d.getDate()}`;
-  return d.getFullYear() === new Date().getFullYear() ? md : `${d.getFullYear()}/${md}`;
-}
-
 /** 共有アイコン（□↑） */
 function ShareIcon() {
   return (
@@ -111,16 +103,6 @@ export function TimingCard({ t, num, actions, social, id, flash, className, vide
           : undefined
       }
     >
-      {/* 一般向け：1 行目に投稿者・応援コード（左）と承認日（右）。試合モードでたたんでいるときは出さない */}
-      {social && !shut && (
-        <div className="shead">
-          <span className="who">
-            {t.nickname && <Poster nickname={t.nickname} badge={t.badge} />}
-            {t.supportCode && <SupportCodeButton code={t.supportCode} compact />}
-          </span>
-          <span className="date">{shortDate(t.reviewedAt)}</span>
-        </div>
-      )}
       <div className="thead">
         <span className="pnum">{num}</span>
         <span className="chip">目印：{CUE_LABEL[t.cueType] || "その他"}</span>
@@ -139,11 +121,23 @@ export function TimingCard({ t, num, actions, social, id, flash, className, vide
                 <PostVideo src={t.videoUrl} />
               </div>
             )}
-            {/* 左下に「修正を提案」「👍」「共有（□↑）」。枠なしで並べる（X/Twitter 風） */}
+            {/* 下の 1 段目：投稿者・バッジ・応援コード（中央揃え） */}
+            {(t.nickname || t.supportCode) && (
+              <div className="swho">
+                {t.nickname && (
+                  <span className="by">
+                    投稿者：<Poster nickname={t.nickname} badge={t.badge} />
+                  </span>
+                )}
+                {t.supportCode && <SupportCodeButton code={t.supportCode} compact />}
+              </div>
+            )}
+            {/* 下の 2 段目：左に「修正を提案」、右に「👍」「共有（□↑）」。枠なしで並べる（X/Twitter 風） */}
             <div className="sbar">
               <button type="button" className="sact" onClick={(e) => { e.stopPropagation(); social.fix(); }}>
                 修正を提案
               </button>
+              <span className="sp"></span>
               {t.id && t.uses !== undefined && <UseButton id={t.id} uses={t.uses} />}
               <button type="button" className="sact share" aria-label="共有" title="共有" onClick={(e) => { e.stopPropagation(); social.share(); }}>
                 <ShareIcon />
