@@ -34,6 +34,14 @@ function saveUsed(id: string, on: boolean) {
   }
 }
 
+// 押したときに飛び散る粒（角度・距離・色をずらして 12 個。docs/DECISIONS.md BZ）
+const BURST = Array.from({ length: 12 }, (_, i) => ({
+  a: i * 30 + (i % 2 ? 12 : 0),
+  d: i % 2 ? 20 : 29,
+  c: ["#ff6a00", "#ffb000", "#ff3d6e", "#2fd3ef"][i % 4],
+  s: i % 3 === 0 ? 6 : 4,
+}));
+
 export function UseButton({ id, uses }: { id: string; uses: number }) {
   const [on, setOn] = useState(() => usedSet().has(id));
   const [n, setN] = useState(uses);
@@ -62,6 +70,14 @@ export function UseButton({ id, uses }: { id: string; uses: number }) {
   return (
     <button className={`usebtn ${on ? "on" : ""}`} aria-pressed={on} aria-label={on ? `いいね（${n}）を取り消す` : `いいね（${n}）`} onClick={toggle}>
       <span className="ico" key={pop} aria-hidden="true">
+        {on && pop > 0 && (
+          <span className="burst">
+            <i className="ring" />
+            {BURST.map((p, i) => (
+              <i key={i} style={{ "--a": `${p.a}deg`, "--d": `${p.d}px`, "--c": p.c, "--s": `${p.s}px` } as React.CSSProperties} />
+            ))}
+          </span>
+        )}
         {/* 線の 👍（押すと塗りつぶし） */}
         <svg viewBox="0 0 24 24" width="22" height="22" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
           <path d="M7 10.5v9.5H4a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1h3Z" />
