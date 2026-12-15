@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { lineShareUrl, xDmUrl, xShareUrl } from "../../shared/share";
 import { closeShare, openExternal, useShareRequest } from "../lib/share";
@@ -7,18 +7,27 @@ import { copyText, toast } from "../lib/ui";
 /** 共有メニュー（下から出るシート）。Layout に 1 つだけ置く */
 export function ShareSheet() {
   const req = useShareRequest();
+  // 閉じるときは下へ引っ込めてから消す（docs/DECISIONS.md BZ）
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => setLeaving(false), [req]);
+  const close = () => {
+    if (leaving) return;
+    setLeaving(true);
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(closeShare, reduce ? 0 : 220);
+  };
   useEffect(() => {
     if (!req) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeShare();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [req]);
+  });
   if (!req) return null;
 
   const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const go = (fn: () => void) => () => {
     fn();
-    closeShare();
+    close();
   };
   type Item = { key: string; label: string; sub: string; run: () => void | Promise<void> };
   const items: Item[] = [
@@ -45,8 +54,9 @@ export function ShareSheet() {
   ];
 
   return createPortal(
-    <div className="modal" onClick={(e) => e.target === e.currentTarget && closeShare()}>
+    <div className={`modal sharemodal ${leaving ? "leaving" : ""}`} onClick={(e) => e.target === e.currentTarget && close()}>
       <div className="sheet" role="dialog" aria-label="共有">
+        <span className="grab" aria-hidden="true" />
         <h2>共有</h2>
         <div className="note" style={{ fontSize: 12, color: "var(--sub)", whiteSpace: "pre-wrap", marginBottom: 12, lineHeight: 1.5 }}>
           {req.text}
@@ -61,7 +71,7 @@ export function ShareSheet() {
           </button>
         ))}
         <div className="btns">
-          <button onClick={closeShare}>閉じる</button>
+          <button onClick={close}>閉じる</button>
         </div>
       </div>
     </div>,

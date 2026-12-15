@@ -982,3 +982,14 @@ body:has(.mtabs) header{background:#fbfbfb}
 @keyframes useburst{0%{opacity:1;transform:rotate(var(--a)) translateY(-6px) scale(1)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.3)}}
 @keyframes usering{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3.6);border-width:.5px}}
 @media (prefers-reduced-motion:reduce){.usebtn.on .ico{animation:none}.usebtn .burst{display:none}}
+/* 共有シート：下からグッとせり上がる（少し行き過ぎて戻る）。閉じるときは下へ引っ込む（docs/DECISIONS.md BZ） */
+.sharemodal{animation:shfade .22s ease-out both}
+.sharemodal .sheet{position:relative;padding-top:22px;box-shadow:0 -10px 30px rgba(0,0,0,.18),0 80px 0 #fff;animation:shup .42s cubic-bezier(.18,1.25,.4,1) both;will-change:transform}
+.sharemodal .grab{position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#d0d0d0}
+.sharemodal.leaving{animation:shfadeout .22s ease-in both}
+.sharemodal.leaving .sheet{animation:shdown .22s cubic-bezier(.4,0,1,1) both}
+@keyframes shfade{from{background:rgba(0,0,0,0)}}
+@keyframes shfadeout{to{background:rgba(0,0,0,0)}}
+@keyframes shup{from{transform:translateY(100%)}}
+@keyframes shdown{to{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.sharemodal,.sharemodal .sheet{animation:none!important}}
