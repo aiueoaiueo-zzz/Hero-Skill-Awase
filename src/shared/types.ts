@@ -50,6 +50,8 @@ export type PublicTiming = {
   reviewedAt: string;
   /** 共有用の短いコード（/s/<コード>） */
   shareCode: string | null;
+  /** 「使った」を押した数（docs/DECISIONS.md BZ） */
+  uses?: number;
 };
 
 export type Bootstrap = {

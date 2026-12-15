@@ -952,3 +952,44 @@ body:has(.mtabs) header{background:#fbfbfb}
 .entry.tfold{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .entry.tfold .tbody{cursor:auto}
 .mopen{background:var(--accent);color:#fff;border:2px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer}
+
+/* 👍 ボタン（docs/DECISIONS.md BZ） */
+.entry .thead{display:flex;align-items:center;gap:6px}
+.entry .thead .pnum{margin-right:0}
+/* 一般向けのタイミングカード（X/Twitter 風。docs/DECISIONS.md BZ） */
+.entry .thead .sdate{margin-left:auto;color:var(--sub);font-size:12px;font-family:"Chakra Petch",sans-serif;white-space:nowrap}
+.entry .swho{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:5px;font-size:12px;color:var(--sub);white-space:nowrap;min-width:0}
+.entry .swho .by{display:flex;align-items:center;min-width:0}
+.entry .swho .nick{color:#000;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.entry .swho .badge{flex:none;margin-left:6px;font-size:10.5px;padding:1px 7px}
+.entry .swho .supc{flex:none;font-size:11px;padding:1px 6px;box-shadow:none;font-family:"Chakra Petch","Zen Kaku Gothic New",sans-serif}
+.entry .sbar{display:flex;align-items:center;gap:36px;margin:3px 2px -4px}
+.entry .sbar .sp{flex:1;margin-left:-36px}
+.entry .sact{display:inline-flex;align-items:center;gap:4px;border:none;background:none;padding:6px 2px;color:#555;font-size:14.5px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.entry .sact.share{padding:4px 2px;margin-right:12px;color:#333}
+@media(hover:hover){.entry .sact:hover{color:var(--accent-t)}}
+.usebtn{display:inline-flex;align-items:center;gap:9px;padding:6px 2px;border:none;background:none;color:#555;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.usebtn .ico{position:relative;display:inline-flex;line-height:0;color:#333}
+.usebtn b{font-family:"Chakra Petch",sans-serif;font-size:16px;min-width:1ch;text-align:left}
+.usebtn.on{color:#e0560b}
+.usebtn.on .ico{color:#e0560b;animation:usepop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes usepop{0%{transform:scale(.5) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+/* 👍 のパーティクルバースト */
+.usebtn .burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:1}
+.usebtn .burst i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;background:var(--c);opacity:0;
+  animation:useburst .6s cubic-bezier(.15,.7,.3,1) forwards}
+.usebtn .burst i.ring{width:10px;height:10px;margin:-5px 0 0 -5px;background:none;border:2px solid #ff6a00;animation:usering .45s ease-out forwards}
+@keyframes useburst{0%{opacity:1;transform:rotate(var(--a)) translateY(-6px) scale(1)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.3)}}
+@keyframes usering{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3.6);border-width:.5px}}
+@media (prefers-reduced-motion:reduce){.usebtn.on .ico{animation:none}.usebtn .burst{display:none}}
+/* 共有シート：下からグッとせり上がる（少し行き過ぎて戻る）。閉じるときは下へ引っ込む（docs/DECISIONS.md BZ） */
+.sharemodal{animation:shfade .22s ease-out both}
+.sharemodal .sheet{position:relative;padding-top:22px;box-shadow:0 -10px 30px rgba(0,0,0,.18),0 80px 0 #fff;animation:shup .42s cubic-bezier(.18,1.25,.4,1) both;will-change:transform}
+.sharemodal .grab{position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#d0d0d0}
+.sharemodal.leaving{animation:shfadeout .22s ease-in both}
+.sharemodal.leaving .sheet{animation:shdown .22s cubic-bezier(.4,0,1,1) both}
+@keyframes shfade{from{background:rgba(0,0,0,0)}}
+@keyframes shfadeout{to{background:rgba(0,0,0,0)}}
+@keyframes shup{from{transform:translateY(100%)}}
+@keyframes shdown{to{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.sharemodal,.sharemodal .sheet{animation:none!important}}
