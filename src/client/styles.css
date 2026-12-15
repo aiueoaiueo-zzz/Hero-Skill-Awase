@@ -971,6 +971,7 @@ body:has(.mtabs) header{background:#fbfbfb}
 .usebtn{display:inline-flex;align-items:center;gap:9px;padding:6px 2px;border:none;background:none;color:#555;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .usebtn .ico{position:relative;display:inline-flex;line-height:0;color:#333}
 .usebtn b{font-family:"Chakra Petch",sans-serif;font-size:16px;min-width:1ch;text-align:left}
+.usebtn b.zero{visibility:hidden}
 .usebtn.on{color:#e0560b}
 .usebtn.on .ico{color:#e0560b;animation:usepop .35s cubic-bezier(.2,1.6,.4,1)}
 @keyframes usepop{0%{transform:scale(.5) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
