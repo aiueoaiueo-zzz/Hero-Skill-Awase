@@ -17,7 +17,7 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 .title .thumb svg.t{position:absolute;left:24px;top:20px;width:102px;height:102px;color:#ff6a00}
 .title .thumb .sp{position:absolute;border-radius:50%}
 .band{position:absolute;left:0;right:0;top:282px;text-align:center;z-index:5}
-.band span{display:inline-block;background:#111;color:#fff;font-size:34px;padding:10px 30px}
+.band span{display:inline-block;background:#111;color:#fff;font-size:33px;padding:10px 28px}
 .band b{color:#ffe14a}
 svg.ic{width:1.05em;height:1.05em;vertical-align:-.15em;margin:0 .05em}
 .band svg.ic{stroke:#111}
@@ -37,6 +37,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.15em;margin:0 .05em}
 /* 押した瞬間の拡大 */
 .zoom{position:absolute;left:744px;top:990px;width:400px;height:400px;z-index:6;border-radius:50%;border:8px solid #000;box-shadow:12px 12px 0 #000;background:#fff url(zoom.png) no-repeat;background-size:560px 560px;background-position:-112px -88px}
 .zoom .cap{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;background:#ffe14a;border:5px solid #000;box-shadow:5px 5px 0 #000;font-size:30px;padding:2px 20px}
+.shot .mark{position:absolute;left:calc(6px + (100% - 12px) * .653);top:calc(6px + (100% - 12px) * 0);width:0;height:0}
 svg.lead{position:absolute;left:0;top:0;z-index:5;overflow:visible}
 .foot{position:absolute;left:0;right:0;bottom:0;height:118px;z-index:7;background:#000;display:flex;align-items:center;gap:18px;padding:0 44px;color:#fff}
 .foot img{width:76px;height:76px;border-radius:16px}
@@ -53,18 +54,18 @@ svg.lead{position:absolute;left:0;top:0;z-index:5;overflow:visible}
   </div>
   <span class="tt">ボタン追加！</span>
 </div>
-<div class="band"><span>使えた合わせに <b><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="#000" stroke-width="1.6" stroke-linejoin="round"><path d="M7 10.5v9.5H4a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1h3Z"/><path d="M7 10.5 11 3a2.2 2.2 0 0 1 2.6 2.4l-.6 3.6h5.6a2 2 0 0 1 2 2.4l-1.4 6.8a2 2 0 0 1-2 1.8H7"/></svg></b> を送ろう！</span></div>
+<div class="band"><span>感謝感激雨あられ、そんな時に <b><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="#000" stroke-width="1.6" stroke-linejoin="round"><path d="M7 10.5v9.5H4a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1h3Z"/><path d="M7 10.5 11 3a2.2 2.2 0 0 1 2.6 2.4l-.6 3.6h5.6a2 2 0 0 1 2 2.4l-1.4 6.8a2 2 0 0 1-2 1.8H7"/></svg></b> を送ろう！</span></div>
 
-<div class="shot"><div class="lab">NEW</div><div class="frame"><img src="card.png"></div></div>
+<div class="shot"><div class="lab">NEW</div><div class="frame"><img src="card.png"></div><div class="mark" id="mark"></div></div>
 
 <div class="pts">
   <div class="pt"><span class="no">1</span><b>使えた合わせに<em><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="#000" stroke-width="1.6" stroke-linejoin="round"><path d="M7 10.5v9.5H4a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1h3Z"/><path d="M7 10.5 11 3a2.2 2.2 0 0 1 2.6 2.4l-.6 3.6h5.6a2 2 0 0 1 2 2.4l-1.4 6.8a2 2 0 0 1-2 1.8H7"/></svg></em></b><small>タイミングカードの右下のボタンを押すだけ。ログイン不要</small></div>
-  <div class="pt"><span class="no">2</span><b>押された<em>数</em>が見える</b><small>みんなが使っている合わせがひと目でわかる</small></div>
+  <div class="pt"><span class="no">2</span><b>押された<em>数</em>が見える</b><small>投稿者もモチベアップ⤴︎</small></div>
   <div class="pt"><span class="no">3</span><b>もう一度押すと<em>取り消し</em></b><small>押し間違えても大丈夫</small></div>
 </div>
 
 <svg class="lead" id="lead" width="1200" height="1600"></svg>
-<div class="zoom"><div class="cap">タップでパーティクル！</div></div>
+<div class="zoom"><div class="cap">どんどん押しまくろう！</div></div>
 
 <div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span><span class="c">#ヒロアプ #HS合わせ</span></div>
 </div><script>
@@ -73,8 +74,9 @@ const C=["#ff6a00","#ffb000","#ff3d6e","#2fd3ef"];
 document.getElementById('sp').innerHTML=Array.from({length:10},(_,i)=>{const a=(i*36+8)*Math.PI/180,r=i%2?98:112,s=i%3?14:20;return `<div class="sp" style="left:${75+Math.cos(a)*r-s/2}px;top:${75+Math.sin(a)*r-s/2}px;width:${s}px;height:${s}px;background:${C[i%4]};border:3px solid #000"></div>`}).join('');
 // 拡大の丸から、カードの 👍 ボタンへの引き出し線
 function lead(){const im=document.querySelector('.shot img').getBoundingClientRect();
- const tx=im.left+im.width*(938/1432),ty=im.top+im.height*(2425/2532);
- const z=document.querySelector('.zoom').getBoundingClientRect();const zx=z.left+z.width*0.16,zy=z.top+z.height*0.62;
- document.getElementById('lead').innerHTML=`<line x1="${zx}" y1="${zy}" x2="${tx}" y2="${ty}" stroke="#000" stroke-width="14" stroke-linecap="round"/><line x1="${zx}" y1="${zy}" x2="${tx}" y2="${ty}" stroke="#ffe14a" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/><circle cx="${tx}" cy="${ty}" r="28" fill="none" stroke="#000" stroke-width="11"/><circle cx="${tx}" cy="${ty}" r="28" fill="none" stroke="#ffe14a" stroke-width="5"/>`;}
+ const m=document.getElementById('mark');const sh=document.querySelector('.shot img');m.style.top=(6+sh.offsetHeight*0.9447+15)+'px';m.style.marginLeft='8px';const mr=m.getBoundingClientRect();const tx=mr.left,ty=mr.top;
+ const z=document.querySelector('.zoom').getBoundingClientRect();const zx=z.left+z.width*0.08,zy=z.top+z.height*0.36;
+ const R=24,dx=zx-tx,dy=zy-ty,L=Math.hypot(dx,dy),ex=tx+dx/L*R,ey=ty+dy/L*R;
+ document.getElementById('lead').innerHTML=`<line x1="${zx}" y1="${zy}" x2="${ex}" y2="${ey}" stroke="#000" stroke-width="14" stroke-linecap="round"/><line x1="${zx}" y1="${zy}" x2="${ex}" y2="${ey}" stroke="#ffe14a" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/><circle cx="${tx}" cy="${ty}" r="${R}" fill="none" stroke="#000" stroke-width="11"/><circle cx="${tx}" cy="${ty}" r="${R}" fill="none" stroke="#ffe14a" stroke-width="5"/>`;}
 document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{lead();document.body.dataset.ready=1});
 </script></body></html>
