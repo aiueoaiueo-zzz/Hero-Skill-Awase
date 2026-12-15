@@ -1,0 +1,17 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();
+const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:10});
+await p.goto('https://hs-awase-staging.cmps.workers.dev/h/hero-30/hero-78',{waitUntil:'networkidle',timeout:60000});await p.waitForTimeout(1500);
+await p.addStyleTag({content:'.fab{display:none!important}.entry .sbar{background:#fff}.entry .swho{visibility:hidden}.entry .sbar .sact{visibility:hidden}'});
+const u=await p.$('.usebtn');await u.scrollIntoViewIfNeeded();
+const bb=await u.boundingBox();
+const ico=await (await p.$('.usebtn .ico')).boundingBox();
+const cx=ico.x+ico.width/2,cy=ico.y+ico.height/2;
+const clip={x:cx-40,y:cy-40,width:80,height:80};
+await p.screenshot({path:'zoom_off.png',clip});
+await u.click();await p.waitForTimeout(30);
+await p.evaluate(()=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=190}));await p.waitForTimeout(300);
+await p.screenshot({path:'zoom_burst.png',clip});
+await p.evaluate(()=>document.getAnimations().forEach(a=>{try{a.finish()}catch{a.play()}}));await p.waitForTimeout(300);
+await u.click();await p.waitForTimeout(900);console.log('undo',await p.$eval('.usebtn b',x=>x.textContent));
+await b.close();})();
