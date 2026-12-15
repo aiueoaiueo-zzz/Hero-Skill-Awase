@@ -84,7 +84,7 @@ export function UseButton({ id, uses }: { id: string; uses: number }) {
           <path d="M7 10.5 11 3a2.2 2.2 0 0 1 2.6 2.4l-.6 3.6h5.6a2 2 0 0 1 2 2.4l-1.4 6.8a2 2 0 0 1-2 1.8H7" />
         </svg>
       </span>
-      <b>{n}</b>
+      {n > 0 && <b>{n}</b>}
     </button>
   );
 }
