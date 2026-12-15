@@ -11,8 +11,8 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 .dots2{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.14) 2.2px,transparent 2.6px);background-size:16px 16px;-webkit-mask-image:radial-gradient(ellipse at 92% 12%,#000 0,transparent 34%);mask-image:radial-gradient(ellipse at 92% 12%,#000 0,transparent 34%)}
 .tag{position:absolute;left:44px;top:34px;z-index:5;background:#000;color:#ff6a00;font-family:"Chakra Petch";font-weight:700;font-size:26px;letter-spacing:.1em;padding:3px 16px 1px}
 .title{position:absolute;left:0;right:0;top:96px;z-index:5;display:flex;align-items:center;justify-content:center;gap:22px}
-.title .tt{font-family:"Dela Gothic One";font-weight:400;font-size:118px;line-height:1;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:9px 9px 0 #000}
-.title .thumb{position:relative;width:150px;height:150px;flex:none}
+.title .tt{position:relative;z-index:2;font-family:"Dela Gothic One";font-weight:400;font-size:118px;line-height:1;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:9px 9px 0 #000}
+.title .thumb{position:relative;z-index:1;width:150px;height:150px;flex:none}
 .title .thumb .disc{position:absolute;inset:0;border-radius:50%;background:#fff;border:9px solid #000;box-shadow:9px 9px 0 #000}
 .title .thumb svg.t{position:absolute;left:24px;top:20px;width:102px;height:102px;color:#ff6a00}
 .title .thumb .sp{position:absolute;border-radius:50%}
@@ -59,7 +59,7 @@ svg.lead{position:absolute;left:0;top:0;z-index:5;overflow:visible}
 <div class="shot"><div class="lab">NEW</div><div class="frame"><img src="card.png"></div><div class="mark" id="mark"></div></div>
 
 <div class="pts">
-  <div class="pt"><span class="no">1</span><b>使えた合わせに<em><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="#000" stroke-width="1.6" stroke-linejoin="round"><path d="M7 10.5v9.5H4a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1h3Z"/><path d="M7 10.5 11 3a2.2 2.2 0 0 1 2.6 2.4l-.6 3.6h5.6a2 2 0 0 1 2 2.4l-1.4 6.8a2 2 0 0 1-2 1.8H7"/></svg></em></b><small>タイミングカードの右下のボタンを押すだけ。ログイン不要</small></div>
+  <div class="pt"><span class="no">1</span><b>使えた合わせに<em><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="#000" stroke-width="1.6" stroke-linejoin="round"><path d="M7 10.5v9.5H4a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1h3Z"/><path d="M7 10.5 11 3a2.2 2.2 0 0 1 2.6 2.4l-.6 3.6h5.6a2 2 0 0 1 2 2.4l-1.4 6.8a2 2 0 0 1-2 1.8H7"/></svg></em></b><small>タイミングカードの右下のボタンを押すだけ</small></div>
   <div class="pt"><span class="no">2</span><b>押された<em>数</em>が見える</b><small>投稿者もモチベアップ⤴︎</small></div>
   <div class="pt"><span class="no">3</span><b>もう一度押すと<em>取り消し</em></b><small>押し間違えても大丈夫</small></div>
 </div>
