@@ -62,7 +62,23 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 .rc.tie .cnt{margin-top:12px}
 /* タココ：枠より上ははみ出し、下は枠で切る */
 .r1 .clip{position:absolute;left:0;top:60px;width:1112px;height:500px;clip-path:inset(-700px 6px 6px 6px);z-index:4;pointer-events:none}
-.r1 .clip .art{position:absolute;right:-200px;top:-250px;height:1450px}
+.r1 .clip .art{position:absolute;right:-330px;top:-330px;height:1800px}
+/* キラキラの順位数字 */
+.rk{position:relative}
+.rk b{position:relative;color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;z-index:1}
+.rk b::before{content:attr(data-n);position:absolute;left:0;top:0;z-index:-1;color:#000;-webkit-text-stroke:12px #000;text-shadow:8px 8px 0 #000}
+.rk b::after{content:attr(data-n);position:absolute;left:0;top:0;-webkit-background-clip:text;background-clip:text;color:transparent;background-size:100% 100%}
+.g1 b::after{background-image:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.95) 45%,transparent 52%,transparent 64%,rgba(255,255,255,.8) 68%,transparent 72%),linear-gradient(180deg,#fff7c2 0%,#ffd43b 30%,#f0a400 52%,#ffe36b 70%,#d98a00 100%)}
+.g2 b::after{background-image:linear-gradient(112deg,transparent 36%,rgba(255,255,255,1) 45%,transparent 54%),linear-gradient(180deg,#ffffff 0%,#e3e8ee 30%,#9ea8b4 52%,#f1f4f7 70%,#7f8a96 100%)}
+.g3 b::after{background-image:linear-gradient(112deg,transparent 36%,rgba(255,240,220,.95) 45%,transparent 54%),linear-gradient(180deg,#ffe6cc 0%,#f5a868 30%,#b8652c 52%,#f7b780 70%,#8c461b 100%)}
+.rc .rk b::before{-webkit-text-stroke:10px #000;text-shadow:6px 6px 0 #000}
+.rk .sp{position:absolute;z-index:2;filter:drop-shadow(3px 3px 0 #000)}
+.g3{display:inline-flex!important}
+.rk b .sp.a{width:.34em;left:-.2em;top:-.02em}
+.rk b .sp.b{width:.22em;right:-.16em;top:-.12em}
+.rk b .sp.c{width:.17em;left:-.16em;top:.66em}
+.rc .rk b .sp.a{width:.42em}.rc .rk b .sp.b{width:.3em}
+.g1 b{font-size:196px!important}
 </style></head><body><div class="card">
 <div class="dots"></div><div class="rays"></div>
 <div class="tag">HOT RANKING</div>
@@ -73,19 +89,18 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 <div class="r1"><div class="panel"></div>
  <svg class="crown" viewBox="0 0 100 70"><path d="M8 62 4 16l26 22L50 6l20 32 26-22-4 46z" fill="#ffe14a" stroke="#000" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="44" r="7" fill="#ff3d6e" stroke="#000" stroke-width="4"/></svg>
  <div class="clip"><img class="art" src="takoko_cutout.png"></div>
- <div class="info"><div class="rk"><b>1</b><small>位</small></div>
+ <div class="info"><div class="rk g1"><b data-n="1">1<svg class="sp a" viewBox="0 0 40 40"><path d="M20 1C22 14 26 18 39 20 26 22 22 26 20 39 18 26 14 22 1 20 14 18 18 14 20 1z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg><svg class="sp b" viewBox="0 0 40 40"><path d="M20 1C22 14 26 18 39 20 26 22 22 26 20 39 18 26 14 22 1 20 14 18 18 14 20 1z" fill="#ffe14a" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg><svg class="sp c" viewBox="0 0 40 40"><path d="M20 1C22 14 26 18 39 20 26 22 22 26 20 39 18 26 14 22 1 20 14 18 18 14 20 1z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg></b><small>位</small></div>
   <div class="nm">タココ</div>
-  <div class="cnt">投稿 <b>16</b> 件</div>
-  <div class="sub">よく合わせた相手<br><em>まとい・忠信</em>（各4件）</div></div>
+  <div class="cnt">投稿 <b>16</b> 件</div></div>
 </div>
 
 <div class="rs">
- <div class="rc s2"><img src="h2.jpg"><div><div class="rk"><b>2</b><small>位</small></div><div class="nm">芥川</div><div class="cnt">投稿 <b>10</b> 件</div><div class="sub"><em>5キャラ</em>に2件ずつ<br>まんべんなく投稿</div></div></div>
- <div class="rc s3 tie"><div class="rk"><b>3</b><small>位</small><span class="tb">タイ</span></div>
+ <div class="rc s2"><img src="h2.jpg"><div><div class="rk g2"><b data-n="2">2<svg class="sp a" viewBox="0 0 40 40"><path d="M20 1C22 14 26 18 39 20 26 22 22 26 20 39 18 26 14 22 1 20 14 18 18 14 20 1z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg><svg class="sp b" viewBox="0 0 40 40"><path d="M20 1C22 14 26 18 39 20 26 22 22 26 20 39 18 26 14 22 1 20 14 18 18 14 20 1z" fill="#e6ebf2" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg></b><small>位</small></div><div class="nm">芥川</div><div class="cnt">投稿 <b>10</b> 件</div></div></div>
+ <div class="rc s3 tie"><div class="rk g3"><b data-n="3">3<svg class="sp a" viewBox="0 0 40 40"><path d="M20 1C22 14 26 18 39 20 26 22 22 26 20 39 18 26 14 22 1 20 14 18 18 14 20 1z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg><svg class="sp b" viewBox="0 0 40 40"><path d="M20 1C22 14 26 18 39 20 26 22 22 26 20 39 18 26 14 22 1 20 14 18 18 14 20 1z" fill="#ffd2a6" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg></b><small>位</small><span class="tb">タイ</span></div>
   <div class="two"><div><img src="h3a.jpg"><div class="nm">シノン</div></div><div><img src="h3b.jpg"><div class="nm">ファースト</div></div></div>
   <div class="cnt">投稿 <b>2</b> 件ずつ</div></div>
 </div>
 
-<div class="note"><b>あなたの<em>得意キャラの合わせ</em>も投稿しよう！</b><small>※ 12/10〜12/17に公開された合わせを、攻撃側（自分）のキャラで集計しています</small></div>
+<div class="note"><b>あなたの<em>得意キャラの合わせ</em>も投稿しよう！</b><small>12/10〜12/17に公開された合わせを、攻撃側（自分）のキャラで集計しています</small></div>
 <div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span><span class="c">#ヒロアプ で検索！</span></div>
 </div></body></html>
