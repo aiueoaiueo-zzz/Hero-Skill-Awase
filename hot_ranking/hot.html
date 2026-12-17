@@ -21,8 +21,8 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 /* 1位 */
 .r1{position:absolute;left:44px;top:380px;width:1112px;height:560px;z-index:3}
 .r1 .panel{position:absolute;left:0;top:60px;width:1112px;height:500px;background:#fff;border:6px solid #000;box-shadow:12px 12px 0 #000}
-.r1 .art{position:absolute;right:24px;top:-34px;height:600px;z-index:4;filter:drop-shadow(0 0 0 #000)}
-.r1 .info{position:absolute;left:60px;top:104px;z-index:5;width:640px}
+
+.r1 .info{position:absolute;left:60px;top:78px;z-index:5;width:640px}
 .rk{display:flex;align-items:flex-end;gap:6px;font-family:"Chakra Petch";font-weight:700;line-height:.8}
 .rk b{font-size:170px;color:#ff6a00;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:7px 7px 0 #000}
 .rk small{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:52px;margin-bottom:10px}
@@ -52,27 +52,40 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 .foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:40px;color:#ff6a00}
 .foot .url{font-family:"Chakra Petch";font-weight:700;font-size:28px}
 .foot .c{margin-left:auto;font-size:28px}
+.rc.tie{display:block;padding:14px 22px 18px;text-align:center}
+.rc.tie .rk{justify-content:center}
+.rc.tie .rk b{font-size:64px}
+.rc.tie .tb{font-size:26px;background:#111;color:#ffe14a;padding:2px 10px;margin:0 0 6px 8px;font-family:"Zen Kaku Gothic New";font-weight:900}
+.rc.tie .two{display:flex;justify-content:center;gap:26px;margin-top:10px}
+.rc.tie .two img{width:116px;height:116px;display:block;margin:0 auto}
+.rc.tie .two .nm{font-size:34px;margin-top:8px}
+.rc.tie .cnt{margin-top:12px}
+/* タココ：枠より上ははみ出し、下は枠で切る */
+.r1 .clip{position:absolute;left:0;top:60px;width:1112px;height:500px;clip-path:inset(-700px 6px 6px 6px);z-index:4;pointer-events:none}
+.r1 .clip .art{position:absolute;right:-110px;top:-150px;height:1060px}
 </style></head><body><div class="card">
 <div class="dots"></div><div class="rays"></div>
 <div class="tag">HOT RANKING</div>
 <div class="date">2026.12.10 – 12.17</div>
 <div class="title"><span class="tt">今週の<em>HOT</em>キャラ<svg viewBox="0 0 64 72"><path d="M32 2c4 14 22 22 22 42a22 22 0 0 1-44 0c0-10 6-16 10-20 0 8 4 12 8 12-2-14 2-24 4-34z" fill="#ff3d1f" stroke="#000" stroke-width="5" stroke-linejoin="round"/><path d="M32 34c3 7 11 11 11 20a11 11 0 0 1-22 0c0-6 5-9 7-12 0 4 2 6 4 6-1-6 0-10 0-14z" fill="#ffe14a" stroke="#000" stroke-width="4" stroke-linejoin="round"/></svg></span></div>
-<div class="band"><span>直近1週間で<b>いちばん合わせが投稿された</b>キャラ TOP3</span></div>
+<div class="band"><span>直近1週間で<b>いちばん合わせが投稿された</b>攻撃キャラ TOP3</span></div>
 
 <div class="r1"><div class="panel"></div>
  <svg class="crown" viewBox="0 0 100 70"><path d="M8 62 4 16l26 22L50 6l20 32 26-22-4 46z" fill="#ffe14a" stroke="#000" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="44" r="7" fill="#ff3d6e" stroke="#000" stroke-width="4"/></svg>
- <img class="art" src="takoko_cutout.png">
+ <div class="clip"><img class="art" src="takoko_cutout.png"></div>
  <div class="info"><div class="rk"><b>1</b><small>位</small></div>
   <div class="nm">タココ</div>
   <div class="cnt">投稿 <b>16</b> 件</div>
-  <div class="sub">よく合わせた相手：<em>まとい・忠信</em>（各4件）</div></div>
+  <div class="sub">よく合わせた相手<br><em>まとい・忠信</em>（各4件）</div></div>
 </div>
 
 <div class="rs">
  <div class="rc s2"><img src="h2.jpg"><div><div class="rk"><b>2</b><small>位</small></div><div class="nm">芥川</div><div class="cnt">投稿 <b>10</b> 件</div><div class="sub"><em>5キャラ</em>に2件ずつ<br>まんべんなく投稿</div></div></div>
- <div class="rc s3"><img src="h3.jpg"><div><div class="rk"><b>3</b><small>位</small></div><div class="nm">忠信</div><div class="cnt">投稿 <b>6</b> 件</div><div class="sub">6件すべて<br><em>「相手」</em>として登場</div></div></div>
+ <div class="rc s3 tie"><div class="rk"><b>3</b><small>位</small><span class="tb">タイ</span></div>
+  <div class="two"><div><img src="h3a.jpg"><div class="nm">シノン</div></div><div><img src="h3b.jpg"><div class="nm">ファースト</div></div></div>
+  <div class="cnt">投稿 <b>2</b> 件ずつ</div></div>
 </div>
 
-<div class="note"><b>あなたの<em>得意キャラの合わせ</em>も投稿しよう！</b><small>※ 12/10〜12/17に公開された合わせを集計。「自分」「相手」のどちらで登場しても1件として数えています</small></div>
+<div class="note"><b>あなたの<em>得意キャラの合わせ</em>も投稿しよう！</b><small>※ 12/10〜12/17に公開された合わせを、攻撃側（自分）のキャラで集計しています</small></div>
 <div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span><span class="c">#ヒロアプ で検索！</span></div>
 </div></body></html>
