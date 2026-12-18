@@ -1,0 +1,74 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/dela-gothic-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/chakra-petch/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:1600px;overflow:hidden}
+.card{position:relative;width:1200px;height:1600px;overflow:hidden;font-family:"Zen Kaku Gothic New";font-weight:900;color:#000;background:#ff6a00 url(bgdeco.jpg) center top/1200px auto}
+.calm{position:absolute;inset:0;background:rgba(255,106,0,.5)}
+.dots{position:absolute;inset:0;opacity:.6;background-image:radial-gradient(rgba(0,0,0,.16) 2.2px,transparent 2.6px);background-size:16px 16px;-webkit-mask-image:radial-gradient(ellipse at 30% 45%,#000 0,transparent 60%)}
+.rays{position:absolute;left:820px;top:720px;width:1700px;height:1700px;margin:-850px 0 0 -850px;background:repeating-conic-gradient(rgba(255,225,74,.3) 0 6deg,transparent 6deg 16deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%)}
+.tag{position:absolute;left:44px;top:34px;z-index:5;background:#000;color:#ff6a00;font-family:"Chakra Petch";font-weight:700;font-size:26px;letter-spacing:.1em;padding:3px 16px 1px}
+.title{position:absolute;left:0;right:0;top:92px;text-align:center;z-index:5;font-family:"Dela Gothic One";font-weight:400;font-size:120px;line-height:1;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:9px 9px 0 #000;isolation:isolate}
+.title .tt{position:relative}.title .htc{position:absolute;z-index:-1;pointer-events:none}
+.band{position:absolute;left:0;right:0;top:234px;text-align:center;z-index:5}
+.band span{display:inline-block;background:#111;color:#fff;font-size:30px;padding:9px 26px}
+.band b{color:#ffe14a;font-family:"Chakra Petch";font-weight:700;font-size:34px;margin:0 2px}
+.band i{font-style:normal;color:#888;margin:0 14px}
+.week{position:absolute;left:52px;top:372px;z-index:6;background:#ffe14a;border:5px solid #000;box-shadow:6px 6px 0 #000;font-family:"Chakra Petch";font-weight:700;font-size:44px;padding:2px 26px;transform:rotate(-3deg)}
+.name{position:absolute;left:40px;top:470px;z-index:6;font-family:"Dela Gothic One";font-weight:400;font-size:230px;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:14px 14px 0 #000;line-height:1.05}
+/* キャラ（いまはアイコン） */
+.por{position:absolute;left:560px;top:380px;width:560px;height:560px;z-index:3;transform:rotate(4deg)}
+.por .ph{position:absolute;inset:0;border:9px solid #000;outline:12px solid #fff;box-shadow:22px 22px 0 #000;background:#fff;overflow:hidden}
+.por .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.por .ring{position:absolute;inset:-46px;border:5px dashed rgba(255,255,255,.8);border-radius:50%;z-index:-1}
+.por .bell{position:absolute;width:110px;z-index:4;filter:drop-shadow(6px 6px 0 #000)}
+/* 麻雀牌の飾り */
+.tile{position:absolute;z-index:4;width:84px;height:112px;background:linear-gradient(#fffdf3,#f3ead2);border:5px solid #000;border-radius:12px;box-shadow:0 9px 0 #2f9e6b,0 9px 0 5px #000,7px 14px 0 5px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Zen Kaku Gothic New";font-weight:900;line-height:.95}
+.tile b{font-size:46px;color:#111}.tile small{font-size:40px;color:#d4232b}
+.tile.red b{color:#d4232b}
+.paw{position:absolute;z-index:2;opacity:.5}
+.st{position:absolute;left:48px;width:640px;height:104px;z-index:5;background:#fff;border:5px solid #000;box-shadow:8px 8px 0 #000;display:flex;align-items:center;justify-content:space-between;padding:10px 30px;font-size:30px}
+.st b{font-family:"Chakra Petch";font-weight:700;font-size:76px;color:#c94f00;line-height:1}.st b small{font-family:"Zen Kaku Gothic New";font-size:32px;margin-left:4px}
+.cta{position:absolute;left:48px;right:48px;top:1236px;z-index:5;background:#fff;border:5px solid #000;box-shadow:10px 10px 0 #000;text-align:center;padding:18px 20px 16px}
+.cta .l1{font-size:46px}
+.cta .l2{display:inline-block;margin-top:8px;background:#ffe14a;font-size:54px;padding:2px 18px}
+.cta .l3{margin-top:10px;font-size:26px;font-weight:700}
+.foot{position:absolute;left:0;right:0;bottom:0;height:70px;background:#000;color:#fff;display:flex;align-items:center;gap:16px;padding:0 44px;z-index:6}
+.foot img{width:50px;height:50px}.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:32px;color:#ff6a00}.foot .url{font-family:"Chakra Petch";font-weight:700;font-size:26px}.foot .c{margin-left:auto;font-size:24px}
+</style></head><body><div class="card">
+<div class="calm"></div><div class="rays"></div><div class="dots"></div>
+<div id="paws"></div>
+<div class="por"><div class="ring"></div><div class="ph"><img src="art.jpg"></div>
+ <svg class="bell" style="left:-60px;top:-56px;transform:rotate(-18deg)" viewBox="0 0 60 64"><path d="M30 6c-4 0-6 3-6 5-10 3-15 12-15 22v10l-5 7h52l-5-7V33c0-10-5-19-15-22 0-2-2-5-6-5z" fill="#ffd43b" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M9 43h42" stroke="#000" stroke-width="4"/><circle cx="30" cy="54" r="6" fill="#ffd43b" stroke="#000" stroke-width="4"/><path d="M18 24c2-5 6-8 10-9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+</div>
+<div class="tile" style="left:1040px;top:880px;transform:rotate(14deg)"><b>一</b><small>萬</small></div>
+<div class="tile red" style="left:500px;top:860px;transform:rotate(-12deg)"><b>中</b></div>
+<div class="tile" style="left:1090px;top:330px;transform:rotate(-10deg)"><b>東</b></div>
+<div class="tag">WEEKLY PICK UP</div>
+<div class="title"><canvas class="htc"></canvas><span class="tt">今週のキャラ</span></div>
+<div class="band"><span>リリース記念！合わせ投稿イベント<i>｜</i>今週 <b>12/18</b>（金）〜 <b>12/24</b>（木）</span></div>
+<div class="week">WEEK 4</div>
+<div class="name">一姫</div>
+<div class="st" style="top:1008px"><span>HSダメージ発生</span><b>6.9<small>秒</small></b></div>
+<div class="st" style="top:1122px"><span>HSの無敵時間</span><b>8.9<small>秒</small></b></div>
+<div class="cta"><div class="l1">一姫が関わる合わせを投稿すると</div><div class="l2">イベントポイントがプラス！</div><div class="l3">一姫が「自分」でも「相手」でもOK</div></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span><span class="c">知ってる合わせを投稿しよう！</span></div>
+</div><script>
+const P=[[60,760,90,-20],[300,900,70,15],[930,1010,80,25],[1080,1150,64,-10],[720,60,70,20],[60,1450,60,10]];
+document.getElementById('paws').innerHTML=P.map(([x,y,w,r])=>`<svg class="paw" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)" viewBox="0 0 60 60"><g fill="#fff"><ellipse cx="30" cy="40" rx="15" ry="13"/><ellipse cx="13" cy="24" rx="6" ry="8"/><ellipse cx="24" cy="14" rx="6" ry="8"/><ellipse cx="37" cy="14" rx="6" ry="8"/><ellipse cx="48" cy="24" rx="6" ry="8"/></g></svg>`).join('');
+function halftone(t,tt,cv,M){const G=6,RMAX=1.9,S=3;const tr=t.getBoundingClientRect(),rr=tt.getBoundingClientRect();
+ const W=Math.ceil(rr.width+M*2),H=Math.ceil(rr.height+M*2);cv.width=W*S;cv.height=H*S;cv.style.width=W+'px';cv.style.height=H+'px';
+ cv.style.left=(rr.left-tr.left-M)+'px';cv.style.top=(rr.top-tr.top-M)+'px';
+ const a=document.createElement('canvas');a.width=W;a.height=H;const g=a.getContext('2d');const cs=getComputedStyle(tt);
+ g.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;g.textBaseline='middle';const txt=tt.textContent;
+ const draw=(b,al)=>{g.filter=`blur(${b}px)`;g.globalAlpha=al;g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=14;g.lineJoin='round';for(const [dx,dy] of [[0,0],[9,9]]){g.strokeText(txt,M+dx,H/2+dy);g.fillText(txt,M+dx,H/2+dy);}};
+ draw(M*.32,1);draw(M*.18,.8);draw(8,.6);
+ const d=g.getImageData(0,0,W,H).data;let mx=0;for(let k=3;k<d.length;k+=4)mx=Math.max(mx,d[k]);
+ const c=cv.getContext('2d');c.scale(S,S);
+ for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G){const v=d[(Math.floor(y)*W+Math.floor(x))*4+3]/mx;const r=RMAX*Math.pow(v,1.2);if(r>.3){c.fillStyle=`rgba(255,255,255,${(.35+.6*v).toFixed(2)})`;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}}}
+
+document.fonts.ready.then(()=>{const t=document.querySelector('.title');halftone(t,t.querySelector('.tt'),t.querySelector('.htc'),110);}).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
+</script></body></html>
