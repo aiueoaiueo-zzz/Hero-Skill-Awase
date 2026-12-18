@@ -38,15 +38,16 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 .cta .l3{margin-top:10px;font-size:26px;font-weight:700}
 .foot{position:absolute;left:0;right:0;bottom:0;height:70px;background:#000;color:#fff;display:flex;align-items:center;gap:16px;padding:0 44px;z-index:6}
 .foot img{width:50px;height:50px}.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:32px;color:#ff6a00}.foot .url{font-family:"Chakra Petch";font-weight:700;font-size:26px}.foot .c{margin-left:auto;font-size:24px}
-.art{position:absolute;left:440px;top:290px;width:820px;z-index:3;clip-path:inset(-200px -200px calc(100% - 1180px) -200px);filter:drop-shadow(14px 14px 0 rgba(0,0,0,.28))}
+.art{position:absolute;left:330px;top:292px;width:1010px;z-index:3;clip-path:inset(-200px -400px calc(100% - 1178px) -200px);filter:drop-shadow(14px 14px 0 rgba(0,0,0,.28))}
 .art img{width:100%;display:block}
+.dc{position:absolute;z-index:2}
+.dc.t{width:var(--w);height:calc(var(--w)*1.33);background:linear-gradient(#fffdf3,#f3ead2);border:4px solid #000;border-radius:calc(var(--w)*.14);box-shadow:0 calc(var(--w)*.1) 0 #2f9e6b,0 calc(var(--w)*.1) 0 4px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:.95;font-size:calc(var(--w)*.5);color:#111}
+.dc.t small{font-size:1em;color:#d4232b}.dc.t.r{color:#d4232b}
+.dc svg{display:block;width:100%;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.35))}
 </style></head><body><div class="card">
 <div class="calm"></div><div class="rays"></div><div class="dots"></div>
-<div id="paws"></div>
+<div id="deco"></div>
 <div class="art"><img src="ichihime_cutout.png"></div>
-<div class="tile" style="left:1070px;top:1060px;transform:rotate(14deg)"><b>一</b><small>萬</small></div>
-<div class="tile red" style="left:380px;top:760px;transform:rotate(-12deg)"><b>中</b></div>
-<div class="tile" style="left:1070px;top:360px;transform:rotate(-10deg)"><b>東</b></div>
 <div class="tag">WEEKLY PICK UP</div>
 <div class="title"><canvas class="htc"></canvas><span class="tt">今週のキャラ</span></div>
 <div class="band"><span>リリース記念！合わせ投稿イベント<i>｜</i>今週 <b>12/18</b>（金）〜 <b>12/24</b>（木）</span></div>
@@ -57,8 +58,16 @@ html,body{width:1200px;height:1600px;overflow:hidden}
 <div class="cta"><div class="l1">一姫が関わる合わせを投稿すると</div><div class="l2">イベントポイントがプラス！</div><div class="l3">一姫が「自分」でも「相手」でもOK</div></div>
 <div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span><span class="c">知ってる合わせを投稿しよう！</span></div>
 </div><script>
-const P=[[60,760,90,-20],[300,900,70,15],[930,1010,80,25],[1080,1150,64,-10],[720,60,70,20],[60,1450,60,10]];
-document.getElementById('paws').innerHTML=P.map(([x,y,w,r])=>`<svg class="paw" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)" viewBox="0 0 60 60"><g fill="#fff"><ellipse cx="30" cy="40" rx="15" ry="13"/><ellipse cx="13" cy="24" rx="6" ry="8"/><ellipse cx="24" cy="14" rx="6" ry="8"/><ellipse cx="37" cy="14" rx="6" ry="8"/><ellipse cx="48" cy="24" rx="6" ry="8"/></g></svg>`).join('');
+
+const BELL='<svg viewBox="0 0 60 64"><path d="M30 6c-4 0-6 3-6 5-10 3-15 12-15 22v10l-5 7h52l-5-7V33c0-10-5-19-15-22 0-2-2-5-6-5z" fill="#ffd43b" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M9 43h42" stroke="#000" stroke-width="4"/><circle cx="30" cy="54" r="6" fill="#ffd43b" stroke="#000" stroke-width="4"/><path d="M18 24c2-5 6-8 10-9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+const RIB='<svg viewBox="0 0 80 56"><path d="M40 28 8 8c-6 6-6 34 0 40zM40 28 72 8c6 6 6 34 0 40z" fill="#e8222c" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M36 30 26 54l8-3 4 5 2-26zM44 30l10 24-8-3-4 5-2-26z" fill="#c4161f" stroke="#000" stroke-width="4" stroke-linejoin="round"/><rect x="32" y="20" width="16" height="16" rx="5" fill="#ff4d55" stroke="#000" stroke-width="4"/><path d="M14 18c3 6 3 14 0 20M66 18c-3 6-3 14 0 20" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></svg>';
+const T=(x,y,w,r,h,cls='')=>`<div class="dc t ${cls}" style="--w:${w}px;left:${x}px;top:${y}px;transform:rotate(${r}deg)">${h}</div>`;
+const G=(x,y,w,r,svg)=>`<div class="dc" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)">${svg}</div>`;
+document.getElementById('deco').innerHTML=[
+ T(1086,330,74,-12,'東'),T(330,330,58,10,'中','r'),T(50,740,62,-16,'白'),T(250,858,56,12,'九<small>萬</small>'),T(468,420,50,-10,'發','r'),
+ G(990,310,70,18,BELL),G(176,756,60,-20,BELL),G(566,322,52,16,BELL),
+ G(1000,470,84,-14,RIB),G(300,762,70,12,RIB),G(70,900,66,-10,RIB),G(40,306,60,-8,RIB)
+].join('');
 function halftone(t,tt,cv,M){const G=6,RMAX=1.9,S=3;const tr=t.getBoundingClientRect(),rr=tt.getBoundingClientRect();
  const W=Math.ceil(rr.width+M*2),H=Math.ceil(rr.height+M*2);cv.width=W*S;cv.height=H*S;cv.style.width=W+'px';cv.style.height=H+'px';
  cv.style.left=(rr.left-tr.left-M)+'px';cv.style.top=(rr.top-tr.top-M)+'px';
