@@ -49,6 +49,7 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .c.ok i{background:#000;color:#fff}
 .L4 .qn,.L4 .kind{display:none}
 .L4 .tag{z-index:8}
+.L4 .ch{gap:30px}.L4 .c{height:150px}
 .L4 .artclip{position:absolute;left:0;top:0;width:1080px;height:1284px;overflow:hidden;z-index:5;pointer-events:none}
 .L4 .artclip img{position:absolute;left:-135px;top:-10px;width:1536px}
 .L4 .artclip img.ht{left:-117px;top:6px;opacity:1}
@@ -103,6 +104,6 @@ ch.innerHTML=Z.ch.map((t,i)=>`<div class="c${Z.big?' big':''}${A?(i===Z.ok?' ok'
 requestAnimationFrame(()=>{const bx=document.getElementById('box').getBoundingClientRect();ch.style.top=(bx.bottom+(Z.lay?25:30))+'px';
  const cr=ch.getBoundingClientRect();const ex=document.getElementById('extra');
  if(A){ex.innerHTML=`<div class="ans" style="top:${cr.bottom+(Z.lay?22:30)}px">${Z.ans}${Z.by?`<span class="by">${Z.by}</span>`:''}</div>`;}
- else{ex.innerHTML=`<div class="hint" style="top:${cr.bottom+(Z.lay?36:40)}px"><span>答えはリプ欄で！🤔</span></div>`;}
+ else{ex.innerHTML=`<div class="hint" style="top:${Z.lay?Math.round((cr.bottom+1284)/2-50):cr.bottom+40}px"><span>答えはリプ欄で！🤔</span></div>`;}
  document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);});
 </script></body></html>
