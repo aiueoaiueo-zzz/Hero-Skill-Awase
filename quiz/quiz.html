@@ -63,12 +63,16 @@ const QZ={
  q:'一姫のHSで、<br>2Bの<em>HS明け</em>に合わせられる？',
  ch:['○','×'],ok:1,g:'g2',big:1,
  ans:'正解は <b>×</b>（合わせられない）！<br>一姫のダメージ発生 <b>6.9秒</b> に対して、<br>2Bの無敵時間 6.3秒＋無発動カード 0.57秒＝<b>6.87秒</b>。<br>たった <b>0.03秒</b> 足りない…！',by:''},
+4:{kind:'何秒？',a:null,b:['kokuriko.jpg','コクリコ'],lb:'キャラ',
+ q:'<em>コクリコ</em>のHSの<br><em>無敵時間</em>は何秒？',
+ ch:['5.5秒','6.7秒','7.3秒','8.0秒'],ok:1,g:'g2',
+ ans:'正解は <b>6.7秒</b>！<br>コクリコのHSは攻撃しないので、<b>相手に合わせられる側</b>。<br>HS明けを狙われる時間として覚えておこう！',by:''},
 };
 const P=new URLSearchParams(location.search),n=+P.get('q'),A=P.get('m')==='a',Z=QZ[n];
 document.getElementById('qn').textContent='Q'+n;
 document.getElementById('kind').innerHTML=(A?'<b>答え</b>　':'')+Z.kind;
 const h=(x,l)=>x?`<div class="h"><small>${l}</small><img src="${x[0]}"><b>${x[1]}</b></div>`:'';
-document.getElementById('box').innerHTML=`<div class="vs">${h(Z.a,'自分')}${Z.a?'<div class="ar">▶</div>':''}${h(Z.b,Z.a?'相手':'今週のキャラ')}</div><div class="q">${Z.q}</div>`;
+document.getElementById('box').innerHTML=`<div class="vs">${h(Z.a,'自分')}${Z.a?'<div class="ar">▶</div>':''}${h(Z.b,Z.a?'相手':(Z.lb||'今週のキャラ'))}</div><div class="q">${Z.q}</div>`;
 const L='ABCD';const ch=document.getElementById('ch');ch.className='ch '+Z.g;
 ch.innerHTML=Z.ch.map((t,i)=>`<div class="c${Z.big?' big':''}${A?(i===Z.ok?' ok':' ng'):''}"><i>${L[i]}</i><span>${t}</span>${A&&i===Z.ok?'<span class="stamp">正解！</span>':''}</div>`).join('');
 requestAnimationFrame(()=>{const bx=document.getElementById('box').getBoundingClientRect();ch.style.top=(bx.bottom+30)+'px';
