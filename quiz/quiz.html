@@ -55,7 +55,10 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .L4 .qcard em{font-style:normal;color:#e0560b}
 .L4 .hint{left:auto;right:40px;text-align:right}
 .L4 .ans{font-size:26px;padding:20px 28px}
-.L4 .c.ok{transform:none}
+.L4 .c.ok{transform:none;background:#7fd6ff}
+.L4 .ans b{color:#7fd6ff}
+.L4 .hint span{background:#7fd6ff}
+.L4 .ans{font-size:30px}
 </style></head><body><div class="card"><div class="calm"></div><div class="dots"></div>
 <div class="tag">HS AWASE QUIZ</div><div class="qn" id="qn"></div>
 <div class="title">HS合わせ<em>クイズ</em></div>
@@ -81,7 +84,7 @@ const QZ={
 4:{kind:'何秒？',a:null,b:null,art:'kokuriko_art.png',name:'コクリコ',lay:1,
  q:'<em>コクリコ</em>の<br>HSの<br><em>無敵時間</em>は<br>何秒？',
  ch:['5.5秒','6.7秒','7.3秒','8.0秒'],ok:1,g:'g2',
- ans:'正解は <b>6.7秒</b>！<br>コクリコのHSは攻撃しないので、<b>相手に合わせられる側</b>。<br>HS明けを狙われる時間として覚えておこう！',by:''},
+ ans:'正解は <b>6.7秒</b>！<br>強力なヒーロースキルなので、<b>HS明けを狙って撃破</b>しよう！',by:''},
 };
 const P=new URLSearchParams(location.search),n=+P.get('q'),A=P.get('m')==='a',Z=QZ[n];
 document.getElementById('qn').textContent='Q'+n;
