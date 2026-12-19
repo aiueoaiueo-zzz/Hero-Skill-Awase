@@ -1,0 +1,217 @@
+[
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000100",
+   "name": "タココ",
+   "fullName": "オクトバリ･ニャル･タココ",
+   "slug": "hero-104",
+   "ngAttacks": [],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.95
+    }
+   ],
+   "hsAttackTime": 2.95,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.67
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000100-facd6e3566a29ba9.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000064",
+   "name": "ラヴィ",
+   "fullName": "ラヴィ・シュシュマルシュ",
+   "slug": "hero-68",
+   "ngAttacks": [
+    "hs",
+    "normal",
+    "action"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.6
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000064-ae060f8f0c355daf.jpg"
+  },
+  "timing": {
+   "id": "01M8183A24DFB1EXTFT6SM43EK",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "ラヴィが椅子に座る瞬間",
+   "note": "3〜4本目が当たるパターン。\nボイスで多分変わりますが\n「分からせてあげる♡」の後にすぐ打つのがコツです。",
+   "videoUrl": "/media/public/01M81834QYT5Y75X5CRMKGP8Y1.mp4",
+   "nickname": "COFFEESan17",
+   "badge": "レジェンド",
+   "supportCode": null,
+   "reviewedAt": "2026-11-22T09:36:03.714Z",
+   "shareCode": "qpfwry",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000050",
+   "name": "芥川",
+   "fullName": "芥川 龍之介",
+   "slug": "hero-54",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.7
+    }
+   ],
+   "hsAttackTime": 2.7,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.57,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 5.73
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "gunner",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000050-6924bc5b8412ccaa.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000054",
+   "name": "ジョーカー",
+   "fullName": "ジョーカー",
+   "slug": "hero-58",
+   "ngAttacks": [
+    "hs",
+    "normal"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 7.34
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000054-f2d4812ebf443239.jpg"
+  },
+  "timing": {
+   "id": "01M83X4BNPHERQCKCYF2Q3FEAH",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "アルセーヌが三回羽ばたいたら",
+   "note": null,
+   "videoUrl": "/media/public/01M83X48G9X0TKKF4GCDQNJYGD.mp4",
+   "nickname": "rmaou_",
+   "badge": "レジェンド",
+   "supportCode": "C-jqFS & C-jnZe",
+   "reviewedAt": "2026-11-23T11:09:54.278Z",
+   "shareCode": "zqusch",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000072",
+   "name": "某",
+   "fullName": "某 <なにがし>",
+   "slug": "hero-76",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 1.77
+    }
+   ],
+   "hsAttackTime": 1.77,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 4
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000072-a3768c00eb37c9ac.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000010",
+   "name": "まとい",
+   "fullName": "深川 まとい",
+   "slug": "hero-10",
+   "ngAttacks": [
+    "hs",
+    "normal"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 7.5
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "gunner",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000010-500eb354002e66f1.jpg"
+  },
+  "timing": {
+   "id": "01M8C4SYD9VKSGFGQMGT8Z498H",
+   "attackType": "hs",
+   "cueType": "other",
+   "timingText": "わっしょい！後、某の通常攻撃2撃分",
+   "note": "☆撃破後のタレット対策も忘れずに\n(ダメージカットや鍵を使ったタゲ外し)",
+   "videoUrl": "/media/public/01M8C4SWZX1WA66K1DBA6EPH95.mp4",
+   "nickname": "nanienma",
+   "badge": "HSマスター",
+   "supportCode": "C-xCXo",
+   "reviewedAt": "2026-11-26T14:44:47.484Z",
+   "shareCode": "pfu7xd",
+   "uses": 0
+  }
+ }
+]

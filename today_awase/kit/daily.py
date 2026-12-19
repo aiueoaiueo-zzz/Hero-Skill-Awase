@@ -146,7 +146,10 @@ def build(c, i, date, base, templates, outdir, no_shot):
     open(os.path.join(w, "b.jpg"), "wb").write(get(base, b["imageUrl"], raw=True))
     vu = t["videoUrl"] if t["videoUrl"].startswith("http") else base + t["videoUrl"]
     open(os.path.join(w, "clip.mp4"), "wb").write(get("", vu, raw=True))
-    rest = open(os.path.join(w, "data.js"), encoding="utf-8").read().split("\n", 2)[2]
+    # 3 行目以降（boxes 関数）は一番新しい data_YYYYMMDD.js から取る（data.js は古い版のことがある）
+    latest = sorted(glob.glob(os.path.join(w, "data_2*.js")))
+    src = latest[-1] if latest else os.path.join(w, "data.js")
+    rest = open(src, encoding="utf-8").read().split("\n", 2)[2]
     open(os.path.join(w, "data.js"), "w", encoding="utf-8").write(data_js(c, date) + "\n" + rest)
     if no_shot:
         print("  (--no-shot: frame.png / top.png は自分で用意)")

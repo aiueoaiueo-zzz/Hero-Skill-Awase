@@ -47,3 +47,10 @@ hs-awase.cmps.workers.dev/s/{共有コード}
   ffmpeg の合成と候補選びは、ダミーのデータと動画で動くことを確認済み
 - 動画は枠いっぱいに拡大して上下を切る（cover）。元の render.sh の詰め方と違う可能性あり
 - Shorts（9:16＋エンドカード）は作らない。必要なら templates の boxes.html / compose.py / endcard.html を足す
+
+## 12/20 に直したこと
+- 動画の収め方を 12/18 の render.sh と同じにした（切らずに全体を枠に収め、すき間はぼかして少し暗くした同じ動画で埋める。crf 19）
+- data.js の 3 行目以降（boxes 関数）は一番新しい data_YYYYMMDD.js から取るようにした（templates/data.js は古い版だった）
+- templates/common.css：キャラ名を折り返さない（「ジョーカー」が「ジョーカ／ー」になっていた）
+- 目印がボイス以外で長い文は自動で改行しないので、案N_確認.jpg ではみ出していたら work/candN/data.js の tx に `<br>` を入れて
+  `node shot.cjs`（work/candN で）→ `bash render_tw.sh work/candN 案N_….mp4` で作り直す
