@@ -1,0 +1,225 @@
+[
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000063",
+   "name": "2B",
+   "fullName": "2B",
+   "slug": "hero-67",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 1.6
+    }
+   ],
+   "hsAttackTime": 1.6,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.57,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.3
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000063-d06c6f00d6949f99.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000012",
+   "name": "ディズィー",
+   "fullName": "ディズィー",
+   "slug": "hero-12",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 6.6
+    }
+   ],
+   "hsAttackTime": 6.6,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.58,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 8
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "gunner",
+   "hsAttackImportance": 2,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000012-53c1b24d9152af12.jpg"
+  },
+  "timing": {
+   "id": "01M80K152GBRFET65Z44XTDCG8",
+   "attackType": "hs",
+   "cueType": "voice",
+   "timingText": "え？「な」に？",
+   "note": null,
+   "videoUrl": "/media/public/01M80K1028SDWPWJ1WWC4FSE4M.mp4",
+   "nickname": null,
+   "badge": null,
+   "supportCode": null,
+   "reviewedAt": "2026-11-22T09:07:01.932Z",
+   "shareCode": "cda5d7",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000054",
+   "name": "ジョーカー",
+   "fullName": "ジョーカー",
+   "slug": "hero-58",
+   "ngAttacks": [
+    "hs",
+    "normal"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 7.34
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000054-f2d4812ebf443239.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000044",
+   "name": "オルタ",
+   "fullName": "セイバーオルタ",
+   "slug": "hero-44",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 3.85
+    }
+   ],
+   "hsAttackTime": 3.85,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.58,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 8.2
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000044-f54ced147d0778c2.jpg"
+  },
+  "timing": {
+   "id": "01M8EDBHNBGP308GVYBQRT6PRP",
+   "attackType": "card",
+   "cueType": "motion",
+   "timingText": "HSを撃ち終わり、剣を斜めに振り抜いた瞬間",
+   "note": "近距離の合わせ動画です。",
+   "videoUrl": "/media/public/01M8EDBEZ1T6JKFRC1YA2ZCR76.mp4",
+   "nickname": "maguro_taberuyo",
+   "badge": "レジェンド",
+   "supportCode": "C-dCPP",
+   "reviewedAt": "2026-11-27T13:40:56.023Z",
+   "shareCode": "7bdwyk",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000065",
+   "name": "リムル",
+   "fullName": "リムル=テンペスト",
+   "slug": "hero-69",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 1.4
+    }
+   ],
+   "hsAttackTime": 1.4,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 5.8
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000065-18174faeba1faa90.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000100",
+   "name": "タココ",
+   "fullName": "オクトバリ･ニャル･タココ",
+   "slug": "hero-104",
+   "ngAttacks": [],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.95
+    }
+   ],
+   "hsAttackTime": 2.95,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.67
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000100-facd6e3566a29ba9.jpg"
+  },
+  "timing": {
+   "id": "01M938WYPMX631Z017HW4G0BWY",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "少し屈んだ後に脚を伸ばし始めた時",
+   "note": "気持ち遅めにやるのが確実",
+   "videoUrl": "/media/public/01M938WWZFTH8736FZEPTZJJ6B.mp4",
+   "nickname": "kakumisako",
+   "badge": "合わせ見習い",
+   "supportCode": null,
+   "reviewedAt": "2026-12-06T04:35:26.323Z",
+   "shareCode": "exjbpm",
+   "uses": 0
+  }
+ }
+]
