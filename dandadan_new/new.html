@@ -1,0 +1,42 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/dela-gothic-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/chakra-petch/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+.card{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:"Zen Kaku Gothic New";font-weight:900;color:#000;background:#ff6a00 url(bgdeco.jpg) center top/1080px auto}
+.calm{position:absolute;inset:0;background:rgba(255,106,0,.5)}
+.rays{position:absolute;left:540px;top:760px;width:1800px;height:1800px;margin:-900px 0 0 -900px;background:repeating-conic-gradient(rgba(255,225,74,.32) 0 6deg,transparent 6deg 16deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%)}
+.dots{position:absolute;inset:0;opacity:.6;background-image:radial-gradient(rgba(0,0,0,.16) 2.2px,transparent 2.6px);background-size:16px 16px;-webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000 0,transparent 65%)}
+.tag{position:absolute;left:40px;top:32px;z-index:6;background:#000;color:#ff6a00;font-family:"Chakra Petch";font-weight:700;font-size:24px;letter-spacing:.1em;padding:3px 14px 1px}
+.title{position:absolute;left:0;right:0;top:82px;text-align:center;z-index:6;font-family:"Dela Gothic One";font-weight:400;font-size:108px;line-height:1;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:8px 8px 0 #000}
+.title em{font-style:normal;color:#ffe14a}
+.band{position:absolute;left:0;right:0;top:218px;text-align:center;z-index:6}
+.band span{display:inline-block;background:#111;color:#fff;font-size:32px;padding:8px 28px}
+.band b{color:#ffe14a}
+.ch{position:absolute;z-index:3;filter:drop-shadow(12px 12px 0 rgba(0,0,0,.3))}
+.ch img{display:block;width:100%}
+.momo{left:70px;top:300px;width:392px}
+.oka{left:600px;top:290px;width:372px}
+.nm{position:absolute;z-index:5;font-family:"Dela Gothic One";font-weight:400;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:10px 10px 0 #000;line-height:1}
+.amp{position:absolute;left:0;right:0;top:600px;text-align:center;z-index:5;font-family:"Dela Gothic One";font-size:150px;color:#ffe14a;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:10px 10px 0 #000}
+.cta{position:absolute;left:40px;right:40px;top:1082px;z-index:6;background:#fff;border:5px solid #000;box-shadow:10px 10px 0 #000;text-align:center;padding:18px 20px 18px}
+.cta .l1{font-size:44px}
+.cta .l1 b{display:inline-block;background:#ffe14a;padding:0 12px;margin:0 4px}
+.cta .l2{margin-top:10px;font-size:28px;font-weight:900;color:#c94f00}
+.foot{position:absolute;left:0;right:0;bottom:0;height:66px;background:#000;color:#fff;display:flex;align-items:center;gap:14px;padding:0 40px;z-index:7}
+.foot img{width:46px;height:46px}.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:30px;color:#ff6a00}.foot .url{font-family:"Chakra Petch";font-weight:700;font-size:24px}.foot .c2{margin-left:auto;font-size:22px}
+</style></head><body><div class="card">
+<div class="calm"></div><div class="rays"></div><div class="dots"></div>
+<div class="tag">NEW HEROES</div>
+<div class="title">新ヒーロー<em>追加！</em></div>
+<div class="band"><span>「<b>ダンダダン</b>」コラボで実装</span></div>
+<div class="ch momo"><img src="momo.png"></div>
+<div class="ch oka"><img src="okarun.png"></div>
+<div class="nm" style="left:36px;top:880px;font-size:150px;transform:rotate(-5deg)">モモ</div>
+<div class="nm" style="right:30px;top:900px;font-size:112px;transform:rotate(4deg)">オカルン</div>
+<div class="amp">＆</div>
+<div class="cta"><div class="l1">ヒロアプに<b>追加しました！</b></div><div class="l2">モモ・オカルンの合わせ、さっそく投稿してね</div></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span><span class="c2">#ヒロアプ #HS合わせ</span></div>
+</div><script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);</script></body></html>
