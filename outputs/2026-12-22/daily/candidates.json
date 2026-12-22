@@ -1,0 +1,64 @@
+[
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000100",
+   "name": "タココ",
+   "fullName": "オクトバリ･ニャル･タココ",
+   "slug": "hero-104",
+   "ngAttacks": [],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.95
+    }
+   ],
+   "hsAttackTime": 2.95,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.67
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000100-facd6e3566a29ba9.jpg"
+  },
+  "target": {
+   "id": "01MABTC6Y8XYTVAN9T0SPDXK48",
+   "name": "モモ",
+   "fullName": "モモ",
+   "slug": "hero-105",
+   "ngAttacks": [],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": null,
+   "hsInvincible": [],
+   "hsAttackKey": false,
+   "role": "gunner",
+   "hsAttackImportance": null,
+   "hsTargetImportance": null,
+   "imageUrl": "/media/heroes/01MABTC6Y8XYTVAN9T0SPDXK48-b6e9af1c24c91bf9.jpg"
+  },
+  "timing": {
+   "id": "01MAC1H2JNG2074XMX8DSD87Q6",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "捕まってるキャラが上に浮いたらすぐ",
+   "note": "中距離合わせ(誰か掴んでる場合)\n味方のボイスがあるかどうかで\n掴んでる方とわかるのでまだ良心的",
+   "videoUrl": "/media/public/01MAC1GVHYFNCJNEW4SK1W47BQ.mp4",
+   "nickname": "COFFEESan17",
+   "badge": "レジェンド",
+   "supportCode": null,
+   "reviewedAt": "2026-12-22T02:29:00.494Z",
+   "shareCode": "b37rgf",
+   "uses": 0
+  }
+ }
+]
