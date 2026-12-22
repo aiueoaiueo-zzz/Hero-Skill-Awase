@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/dela-gothic-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/chakra-petch/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+.card{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:"Zen Kaku Gothic New";font-weight:900;color:#000;background:#ff6a00 url(bgdeco.jpg) center top/1080px auto}
+.calm{position:absolute;inset:0;background:rgba(255,106,0,.5)}
+.rays{position:absolute;left:820px;top:820px;width:1800px;height:1800px;margin:-900px 0 0 -900px;background:repeating-conic-gradient(rgba(255,225,74,.3) 0 6deg,transparent 6deg 16deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%)}
+.dots{position:absolute;inset:0;opacity:.6;background-image:radial-gradient(rgba(0,0,0,.16) 2.2px,transparent 2.6px);background-size:16px 16px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 65%)}
+.tag{position:absolute;left:40px;top:32px;z-index:6;background:#000;color:#ff6a00;font-family:"Chakra Petch";font-weight:700;font-size:24px;letter-spacing:.1em;padding:3px 14px 1px}
+.title{position:absolute;left:44px;top:92px;z-index:6;font-family:"Dela Gothic One";font-weight:400;font-size:96px;line-height:1.18;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:8px 8px 0 #000}
+.title em{font-style:normal;color:#ffe14a}
+.sub{position:absolute;left:44px;top:340px;z-index:6;background:#111;color:#fff;font-size:32px;padding:8px 24px}
+.sub b{color:#ffe14a}
+.tk{position:absolute;right:-230px;top:300px;width:720px;z-index:3;filter:drop-shadow(12px 12px 0 rgba(0,0,0,.3))}
+.tk img{display:block;width:100%}
+.steps{position:absolute;left:44px;top:430px;width:690px;z-index:5;display:grid;gap:22px}
+.st{position:relative;background:#fff;border:5px solid #000;box-shadow:8px 8px 0 #000;padding:18px 24px 18px 118px;min-height:124px;display:flex;flex-direction:column;justify-content:center}
+.st i{position:absolute;left:20px;top:50%;margin-top:-40px;width:80px;height:80px;border-radius:50%;background:#000;color:#fff;font-style:normal;font-family:"Chakra Petch";font-weight:700;font-size:50px;display:grid;place-items:center}
+.st b{font-size:38px;line-height:1.25;white-space:nowrap}
+.st small{display:block;font-size:24px;font-weight:700;color:#555;margin-top:4px}
+.st b em{font-style:normal;color:#e0560b}
+.after{position:absolute;left:44px;top:886px;width:690px;z-index:5;text-align:center;font-size:30px;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill}
+.perk{position:absolute;left:40px;right:40px;top:1000px;z-index:6;background:#ffe14a;border:5px solid #000;box-shadow:10px 10px 0 #000;padding:18px 28px}
+.perk .h{font-size:28px;background:#000;color:#ffe14a;display:inline-block;padding:2px 14px;margin-bottom:8px}
+.perk ul{list-style:none;font-size:31px;line-height:1.5}
+.perk li::before{content:"✔ ";color:#e0560b}
+.url{position:absolute;left:0;right:0;top:1214px;z-index:6;text-align:center}
+.url span{display:inline-block;background:#fff;border:4px solid #000;font-family:"Chakra Petch";font-weight:700;font-size:36px;padding:2px 22px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:66px;background:#000;color:#fff;display:flex;align-items:center;gap:14px;padding:0 40px;z-index:7}
+.foot img{width:46px;height:46px}.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:30px;color:#ff6a00}.foot .url2{font-family:"Chakra Petch";font-weight:700;font-size:24px}.foot .c2{margin-left:auto;font-size:22px}
+</style></head><body><div class="card">
+<div class="calm"></div><div class="rays"></div><div class="dots"></div>
+<div class="tag">POST YOUR HS AWASE</div>
+<div class="title">HS合わせ、<br><em>投稿</em>してみませんか？</div>
+<div class="sub"><b>ログイン不要</b>・かんたん3ステップ</div>
+<div class="tk"><img src="takoko_cutout.png"></div>
+<div class="steps">
+ <div class="st"><i>1</i><b><em>自分</em>と<em>相手</em>のキャラを選ぶ</b><small>攻撃する側と、HSを使う側</small></div>
+ <div class="st"><i>2</i><b>合わせる<em>タイミング</em>を書く</b><small>ボイスや動きの目印でOK</small></div>
+ <div class="st"><i>3</i><b><em>動画</em>をつけて申請</b><small>動画は自動で軽くしてから送られます</small></div>
+</div>
+<div class="after">承認されたらサイトに公開！</div>
+<div class="perk"><div class="h">投稿するとこんなことも</div><ul>
+ <li>X の ID・応援コードをいっしょに載せられる</li>
+ <li>「今日の合わせ紹介」で紹介されるかも！</li>
+</ul></div>
+<div class="url"><span>hs-awase.cmps.workers.dev</span></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url2">hs-awase.cmps.workers.dev</span><span class="c2">#ヒロアプ #HS合わせ</span></div>
+</div><script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);</script></body></html>
