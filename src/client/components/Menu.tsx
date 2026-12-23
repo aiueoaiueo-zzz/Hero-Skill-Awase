@@ -2,12 +2,10 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router";
 import { prefetch } from "../lib/api";
-import { prefetchTimeline } from "../lib/timeline";
 
 /** メニューの項目（フッターのリンクも全部ここに入れる。docs/DECISIONS.md CB） */
 const ITEMS: { to: string; label: string; icon: string }[] = [
   { to: "/", label: "ホーム（キャラを選ぶ）", icon: "🏠" },
-  { to: "/timeline", label: "HSタイムライン", icon: "📺" },
   { to: "/ranking", label: "ランキング", icon: "🏆" },
   { to: "/submit", label: "投稿する", icon: "＋" },
   { to: "/about", label: "概要", icon: "ⓘ" },
@@ -62,9 +60,8 @@ export function MenuButton() {
         aria-expanded={open}
         onClick={() => {
           setOpen(true);
-          // データのいるページ（ランキング・HSタイムライン）は、メニューを開いた時点で読み始める（docs/DECISIONS.md CC）
+          // データのいるページ（ランキング）は、メニューを開いた時点で読み始める（docs/DECISIONS.md CC）
           prefetch("/api/ranking").catch(() => {});
-          prefetchTimeline();
         }}
       >
         <i />

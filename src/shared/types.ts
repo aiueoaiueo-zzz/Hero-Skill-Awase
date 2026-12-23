@@ -168,12 +168,6 @@ export type PairResponse = {
   timings: PublicTiming[];
 };
 
-/** HS タイムラインの 1 件：一般向けのタイミングと、攻撃する側・される側のキャラの id */
-export type TimelineItem = PublicTiming & { attackerId: string; targetId: string };
-
-/** HS タイムライン：公開中の全タイミングの id（承認の新しい順）と、先頭の何件かの中身 */
-export type TimelineResponse = { ids: string[]; items: TimelineItem[] };
-
 export type TargetsResponse = {
   attacker: Hero;
   /** 承認済みデータがある相手の id */

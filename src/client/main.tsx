@@ -7,7 +7,6 @@ import { DataProvider } from "./lib/data";
 import { About } from "./pages/About";
 import { Contact } from "./pages/Contact";
 import { Ranking } from "./pages/Ranking";
-import { Timeline } from "./pages/Timeline";
 import { User } from "./pages/User";
 import { Detail } from "./pages/Detail";
 import { Match } from "./pages/Match";
@@ -61,7 +60,6 @@ function App() {
         <Route path="/operator" element={<Operator />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/ranking" element={<Ranking />} />
-        <Route path="/timeline" element={<Timeline />} />
         <Route path="/u/:xid" element={<Keyed><User /></Keyed>} />
         <Route path="/submit" element={<Keyed><Submit /></Keyed>} />
         <Route path="/submit/done/:code" element={<Done />} />

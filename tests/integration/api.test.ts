@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import type { PairResponse, TimelineItem, TimelineResponse } from "../../src/shared/types";
+import type { PairResponse, PublicTiming } from "../../src/shared/types";
 
 const BASE = (process.env.IT_BASE_URL || "http://127.0.0.1:8787").replace(/\/+$/, "");
 if (!/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error("結合テストはデータを書き換えるので、ローカルの Worker にだけつなぐ");
@@ -8,8 +8,6 @@ if (!/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(
 // サンプルデータ（scripts/dev-sample.sql）
 const ATARI = "01JHEROES00000000000000001";
 const JEANNE = "01JHEROES00000000000000006";
-const APPROVED = ["devsample-t1", "devsample-t2", "devsample-t3", "devsample-t4", "devsample-t7"];
-const NOT_PUBLIC = ["devsample-t5", "devsample-t6", "devsample-t8"];
 
 const req = async (method: string, path: string, body?: unknown, raw?: string) => {
   const res = await fetch(BASE + path, {
@@ -29,6 +27,9 @@ const req = async (method: string, path: string, body?: unknown, raw?: string) =
 };
 const get = (p: string) => req("GET", p);
 const post = (p: string, b?: unknown) => req("POST", p, b);
+/** アタリ → ジャンヌの公開中のタイミング（承認の古い順） */
+const pairTimings = async () => ((await get(`/api/pairs/${slugs[ATARI]}/${slugs[JEANNE]}`)).json as PairResponse).timings;
+const pairTiming = async (id: string): Promise<PublicTiming | undefined> => (await pairTimings()).find((t) => t.id === id);
 
 let slugs: Record<string, string> = {};
 beforeAll(async () => {
@@ -57,65 +58,9 @@ describe("一般向けの読み取り", () => {
   it("組み合わせ：知らないキャラは 404", async () => {
     expect((await get(`/api/pairs/no-such-hero/${slugs[JEANNE]}`)).status).toBe(404);
   });
-});
 
-describe("HS タイムライン", () => {
-  it("id は公開中のものだけ、承認の新しい順（同じ時刻は position の大きいほうが先）", async () => {
-    const r = await get("/api/timeline");
-    const d = r.json as TimelineResponse;
-    expect(d.ids).toEqual(["devsample-t7", "devsample-t4", "devsample-t3", "devsample-t2", "devsample-t1"]);
-    expect(d.items).toEqual([]); // n なしは中身を返さない
-    for (const id of NOT_PUBLIC) expect(d.ids).not.toContain(id);
-  });
-
-  it("n 件の中身を、id と同じ順で返す（キャラの id つき）", async () => {
-    const d = (await get("/api/timeline?n=3")).json as TimelineResponse;
-    expect(d.items.map((x) => x.id)).toEqual(d.ids.slice(0, 3));
-    const t7 = d.items[0];
-    expect(t7.attackerId).toBe(ATARI);
-    expect(t7.targetId).toBe("01JHEROES00000000000000010");
-    expect(t7.videoUrl).toBe("/media/public/demo.mp4");
-    expect(t7.reviewedAt).toBe("2026-10-05T09:00:00.000Z");
-  });
-
-  it("n は 0〜20 に収める（大きすぎ・負・数字でないもの）", async () => {
-    expect(((await get("/api/timeline?n=999")).json as TimelineResponse).items).toHaveLength(5); // 全部で 5 件
-    expect(((await get("/api/timeline?n=-5")).json as TimelineResponse).items).toHaveLength(0);
-    expect(((await get("/api/timeline?n=abc")).json as TimelineResponse).items).toHaveLength(0);
-  });
-
-  it("おすすめ（order=random）：同じ顔ぶれを混ぜた並びで、先頭 n 件の中身もその順", async () => {
-    const all = ((await get("/api/timeline")).json as TimelineResponse).ids;
-    const orders: string[] = [];
-    for (let i = 0; i < 8; i++) {
-      const d = (await get("/api/timeline?n=3&order=random")).json as TimelineResponse;
-      expect([...d.ids].sort()).toEqual([...all].sort());
-      expect(d.items.map((x) => x.id)).toEqual(d.ids.slice(0, 3));
-      orders.push(d.ids.join(","));
-    }
-    // 8 回とも同じ並びになることは、まずない（5 件なら 1/120 の 7 乗）
-    expect(new Set(orders).size).toBeGreaterThan(1);
-  });
-
-  it("続き（items）：頼んだ順のまま返す。重複・知らない id・公開していないもの・形のおかしい id は除く", async () => {
-    const ids = ["devsample-t3", "devsample-t1", "devsample-t3", "nope", "devsample-t5", "bad id!", "devsample-t7"];
-    const r = await get(`/api/timeline/items?ids=${encodeURIComponent(ids.join(","))}`);
-    expect((r.json.items as TimelineItem[]).map((x) => x.id)).toEqual(["devsample-t3", "devsample-t1", "devsample-t7"]);
-  });
-
-  it("続き（items）：一度に 20 件まで、空なら空", async () => {
-    const many = Array.from({ length: 25 }, (_, i) => (i === 24 ? "devsample-t1" : `x${i}`));
-    expect((await get(`/api/timeline/items?ids=${many.join(",")}`)).json.items).toEqual([]); // 21 件目以降は見ない
-    expect((await get("/api/timeline/items")).json.items).toEqual([]);
-  });
-
-  it("中身は組み合わせの API と同じ（投稿者・応援コード・共有コード）", async () => {
-    const p = ((await get(`/api/pairs/${slugs[ATARI]}/${slugs[JEANNE]}`)).json as PairResponse).timings.find((t) => t.id === "devsample-t1")!;
-    const t = ((await get("/api/timeline/items?ids=devsample-t1")).json.items as TimelineItem[])[0];
-    const { attackerId, targetId, ...rest } = t;
-    expect(attackerId).toBe(ATARI);
-    expect(targetId).toBe(JEANNE);
-    expect(rest).toEqual(p);
+  it("HS タイムラインの API はまだ無い（金曜に出す機能）", async () => {
+    expect((await get("/api/timeline")).status).toBe(404);
   });
 });
 
@@ -124,8 +69,7 @@ describe("👍 ボタン", () => {
   it("押す・もう一度押しても 1・取り消す", async () => {
     expect((await post("/api/timings/devsample-t2/use", { client, on: true })).json).toEqual({ uses: 1 });
     expect((await post("/api/timings/devsample-t2/use", { client, on: true })).json).toEqual({ uses: 1 });
-    const t = ((await get("/api/timeline/items?ids=devsample-t2")).json.items as TimelineItem[])[0];
-    expect(t.uses).toBe(1);
+    expect((await pairTiming("devsample-t2"))!.uses).toBe(1);
     expect((await post("/api/timings/devsample-t2/use", { client, on: false })).json).toEqual({ uses: 0 });
   });
   it("おかしな値は 400、公開していないものは 404", async () => {
@@ -137,7 +81,7 @@ describe("👍 ボタン", () => {
 
 describe("共有用の短いリンク", () => {
   it("/s/<コード> は詳細画面のそのタイミングへ", async () => {
-    const t = ((await get("/api/timeline/items?ids=devsample-t4")).json.items as TimelineItem[])[0];
+    const t = (await pairTiming("devsample-t4"))!;
     const r = await get(`/s/${t.shareCode}`);
     expect(r.status).toBe(302);
     expect(r.headers.get("location")).toBe(`/h/${slugs[ATARI]}/${slugs[JEANNE]}#t-devsample-t4`);
@@ -191,7 +135,7 @@ describe("管理：却下は本文なしでも受け付ける（理由なし）"
   });
 });
 
-describe("投稿 → 承認 → タイムライン → 非公開 → 公開に戻す（全体の流れ）", () => {
+describe("投稿 → 承認 → 非公開 → 公開に戻す（全体の流れ）", () => {
   const video = readFileSync(new URL("../../scripts/demo.mp4", import.meta.url));
   const text = `結合テスト ${Date.now()}`;
   let code = "";
@@ -216,12 +160,11 @@ describe("投稿 → 承認 → タイムライン → 非公開 → 公開に�
     ({ code, deleteKey } = e.json);
   });
 
-  it("承認待ちのあいだは、タイムラインにも組み合わせにも出ない", async () => {
+  it("承認待ちのあいだは、組み合わせに出ない", async () => {
     const s = await get(`/api/status/${code}`);
     expect(s.json.timings[0].status).toBe("pending");
     id = s.json.timings[0].id;
-    expect(((await get("/api/timeline")).json as TimelineResponse).ids).not.toContain(id);
-    expect(((await get(`/api/pairs/${slugs[ATARI]}/${slugs[JEANNE]}`)).json as PairResponse).timings.map((t) => t.id)).not.toContain(id);
+    expect((await pairTimings()).map((t) => t.id)).not.toContain(id);
   });
 
   it("管理画面の承認待ちに出る", async () => {
@@ -231,19 +174,18 @@ describe("投稿 → 承認 → タイムライン → 非公開 → 公開に�
     expect(ids).toContain(id);
   });
 
-  it("本文なしで承認（編集なし）→ タイムラインの新着の先頭に、組み合わせのいちばん後ろに", async () => {
+  it("本文なしで承認（編集なし）→ 組み合わせのいちばん後ろに", async () => {
     const a = await req("POST", `/api/admin/timings/${id}/approve`);
     expect(a.status).toBe(200);
     expect(a.json.ok).toBe(true);
     expect(a.json.shareCode).toMatch(/^[a-z2-9]{6}$/);
-    const tl = (await get("/api/timeline?n=1")).json as TimelineResponse;
-    expect(tl.ids[0]).toBe(id);
-    expect(tl.items[0].timingText).toBe(text);
-    expect(tl.items[0].nickname).toBe("itest_user");
-    expect(tl.items[0].videoUrl).toMatch(/^\/media\/public\//);
-    const pair = (await get(`/api/pairs/${slugs[ATARI]}/${slugs[JEANNE]}`)).json as PairResponse;
-    expect(pair.timings.at(-1)!.id).toBe(id);
-    const v = await fetch(BASE + tl.items[0].videoUrl);
+    const last = (await pairTimings()).at(-1)!;
+    expect(last.id).toBe(id);
+    expect(last.timingText).toBe(text);
+    expect(last.nickname).toBe("itest_user");
+    expect(last.shareCode).toBe(a.json.shareCode);
+    expect(last.videoUrl).toMatch(/^\/media\/public\//);
+    const v = await fetch(BASE + last.videoUrl);
     expect(v.status).toBe(200);
     expect(Buffer.from(await v.arrayBuffer()).equals(video)).toBe(true);
   });
@@ -254,13 +196,11 @@ describe("投稿 → 承認 → タイムライン → 非公開 → 公開に�
     expect((await get(`/api/status/${code}`)).json.timings[0].status).toBe("approved");
   });
 
-  it("非公開にする → タイムライン・続き・組み合わせから消え、動画も公開の URL では見えない", async () => {
-    const before = ((await get(`/api/timeline/items?ids=${id}`)).json.items as TimelineItem[])[0].videoUrl;
+  it("非公開にする → 組み合わせから消え、動画も公開の URL では見えない", async () => {
+    const before = (await pairTiming(id))!.videoUrl;
     const h = await post(`/api/admin/timings/${id}/hide`);
     expect(h.status).toBe(200);
-    expect(((await get("/api/timeline")).json as TimelineResponse).ids).not.toContain(id);
-    expect((await get(`/api/timeline/items?ids=${id}`)).json.items).toEqual([]);
-    expect(((await get(`/api/pairs/${slugs[ATARI]}/${slugs[JEANNE]}`)).json as PairResponse).timings.map((t) => t.id)).not.toContain(id);
+    expect((await pairTimings()).map((t) => t.id)).not.toContain(id);
     expect((await get(`/api/status/${code}`)).json.timings[0].status).toBe("hidden");
     expect((await fetch(BASE + before)).status).toBe(404);
     expect((await post(`/api/timings/${id}/use`, { client: "itest_client_0123456789", on: true })).status).toBe(404);
@@ -275,18 +215,18 @@ describe("投稿 → 承認 → タイムライン → 非公開 → 公開に�
   it("公開に戻す → 元どおり（動画も見える）", async () => {
     const u = await post(`/api/admin/timings/${id}/unhide`);
     expect(u.status).toBe(200);
-    const tl = (await get("/api/timeline?n=1")).json as TimelineResponse;
-    expect(tl.ids[0]).toBe(id);
-    expect((await fetch(BASE + tl.items[0].videoUrl)).status).toBe(200);
+    const t = (await pairTimings()).at(-1)!;
+    expect(t.id).toBe(id);
+    expect((await fetch(BASE + t.videoUrl)).status).toBe(200);
     expect((await get(`/api/status/${code}`)).json.timings[0].status).toBe("approved");
     // もう一度「公開に戻す」は何もしない
     expect((await post(`/api/admin/timings/${id}/unhide`)).json).toEqual({ ok: true });
   });
 
-  it("管理：内容を直すと、タイムラインにもすぐ出る", async () => {
+  it("管理：内容を直すと、組み合わせにもすぐ出る", async () => {
     const e = await post(`/api/admin/timings/${id}/edit`, { attackType: "other", cueType: "voice", timingText: text + "（修正）", note: null });
     expect(e.status).toBe(200);
-    const t = ((await get(`/api/timeline/items?ids=${id}`)).json.items as TimelineItem[])[0];
+    const t = (await pairTiming(id))!;
     expect(t.timingText).toBe(text + "（修正）");
     expect(t.cueType).toBe("voice");
     expect(t.note).toBeNull();
