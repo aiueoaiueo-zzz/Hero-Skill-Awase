@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useProgress } from "../lib/fx";
+import { MenuButton } from "./Menu";
 
 type Props = { title: ReactNode; sub?: ReactNode; back?: string; right?: ReactNode; prog: number };
 
@@ -9,7 +10,7 @@ export function Header({ title, sub, back, right, prog }: Props) {
   const nav = useNavigate();
   const { pathname } = useLocation();
   useProgress(ref, prog);
-  const hideAbout = pathname === "/about" || pathname.startsWith("/admin");
+  const admin = pathname.startsWith("/admin");
   return (
     <header ref={ref}>
       {/* 非公式であることを、邪魔にならない大きさで常に示す（管理画面では出さない） */}
@@ -27,11 +28,8 @@ export function Header({ title, sub, back, right, prog }: Props) {
         {sub && <small>{sub}</small>}
       </h1>
       {right}
-      {!hideAbout && (
-        <button className="ibtn infob" aria-label="このアプリについて" onClick={() => nav("/about")}>
-          ⓘ 概要
-        </button>
-      )}
+      {/* 概要・審査状況などは右上のメニューから（管理画面では出さない） */}
+      {!admin && <MenuButton />}
     </header>
   );
 }
