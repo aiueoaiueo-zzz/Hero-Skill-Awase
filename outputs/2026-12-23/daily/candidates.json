@@ -1,0 +1,221 @@
+[
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000057",
+   "name": "輪廻",
+   "fullName": "糸廻 輪廻",
+   "slug": "hero-61",
+   "ngAttacks": [
+    "hs",
+    "normal"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 8.55
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "gunner",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000057-a69cab9b2ce96284.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000093",
+   "name": "アーチャー",
+   "fullName": "アーチャー",
+   "slug": "hero-97",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 6.5
+    }
+   ],
+   "hsAttackTime": 6.5,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 10
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000093-e64d0ef3438016ab.jpg"
+  },
+  "timing": {
+   "id": "01M80TSE2C2AZ40KF787EGQ63W",
+   "attackType": "card",
+   "cueType": "motion",
+   "timingText": "飛び上がってから約3秒後",
+   "note": null,
+   "videoUrl": "/media/public/01M80TSCQ8V3NBHYPF197BBMGP.mp4",
+   "nickname": "tamurakahoch",
+   "badge": "レジェンド",
+   "supportCode": null,
+   "reviewedAt": "2026-11-22T09:21:57.182Z",
+   "shareCode": "asgeu2",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000100",
+   "name": "タココ",
+   "fullName": "オクトバリ･ニャル･タココ",
+   "slug": "hero-104",
+   "ngAttacks": [],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.95
+    }
+   ],
+   "hsAttackTime": 2.95,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.67
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000100-facd6e3566a29ba9.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000085",
+   "name": "キルア",
+   "fullName": "キルア=ゾルディック",
+   "slug": "hero-89",
+   "ngAttacks": [
+    "hs",
+    "normal"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 5.3
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000085-acb6cf407df106c7.jpg"
+  },
+  "timing": {
+   "id": "01M8490T91F3K722YYM7ZA4PS1",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "キルアの頭が光った瞬間",
+   "note": "0距離合わせ",
+   "videoUrl": "/media/public/01M8490MYEY2284QNQFHTWEJ16.mp4",
+   "nickname": "0cto_punch",
+   "badge": "合わせ職人",
+   "supportCode": "C-mBNr",
+   "reviewedAt": "2026-11-23T13:27:12.886Z",
+   "shareCode": "4w7vwe",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000018",
+   "name": "リュウ",
+   "fullName": "リュウ",
+   "slug": "hero-18",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.2
+    }
+   ],
+   "hsAttackTime": 2.2,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 3.5
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000018-b6f3b8dca16d7bf9.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000039",
+   "name": "デルミン",
+   "fullName": "デビルミント鬼龍 デルミン",
+   "slug": "hero-39",
+   "ngAttacks": [
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 3.22
+    }
+   ],
+   "hsAttackTime": 3.22,
+   "hsAttackLabel": "",
+   "hsDamageDuration": 1.46,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 7.1
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "attacker",
+   "hsAttackImportance": 2,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000039-53e3020bdbe9e83d.jpg"
+  },
+  "timing": {
+   "id": "01M7J9S456NMZKFGHDEPB3050C",
+   "attackType": "hs",
+   "cueType": "time",
+   "timingText": "ビームを撃ち始めてから約1秒後",
+   "note": "中距離当て",
+   "videoUrl": "/media/public/01M7J9RYZDV0NVQE7NKFQXZP78.mp4",
+   "nickname": "noppo_pan34",
+   "badge": "レジェンド",
+   "supportCode": "C-GPnz",
+   "reviewedAt": "2026-11-16T15:55:23.491Z",
+   "shareCode": "e8kf3d",
+   "uses": 0
+  }
+ }
+]
