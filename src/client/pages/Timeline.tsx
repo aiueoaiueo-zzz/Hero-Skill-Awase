@@ -6,32 +6,15 @@ import type { Hero, TimelineItem, TimelineResponse } from "../../shared/types";
 import { Avatar } from "../components/Avatar";
 import { Header } from "../components/Header";
 import { TimingCard, useTimingSocial } from "../components/TimingCard";
-import { api } from "../lib/api";
+import { api, prefetch } from "../lib/api";
 import { useData } from "../lib/data";
 import { PROG, useBootFx, useHeaderHeight } from "../lib/fx";
+import { firstUrl, fresh, memory, PAGE, type Feed, type Tab } from "../lib/timeline";
 
-type Tab = "random" | "new";
 const TABS: [Tab, string][] = [
   ["random", "おすすめ"],
   ["new", "新着"],
 ];
-/** 1 回に読む件数 */
-const PAGE = 8;
-/** この時間より前に読んだものは、画面を開き直したときに読み直す */
-const KEEP_MS = 10 * 60 * 1000;
-
-type Feed = { at: number; order: string[]; items: TimelineItem[]; scroll: number };
-/** タブごとに読んだところを覚えておく（詳細画面から戻ったときに、同じ並びと位置に戻す） */
-const memory: { tab: Tab; feeds: Partial<Record<Tab, Feed>> } = { tab: "random", feeds: {} };
-
-const shuffle = <X,>(a: X[]) => {
-  const b = [...a];
-  for (let i = b.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [b[i], b[j]] = [b[j], b[i]];
-  }
-  return b;
-};
 
 /** HS タイムライン：公開中の合わせを、おすすめ（ランダム）と新着（承認の新しい順）で流す */
 export function Timeline() {
@@ -39,10 +22,6 @@ export function Timeline() {
   const { heroes } = useData();
   const social = useTimingSocial();
   const [tab, setTab] = useState<Tab>(memory.tab);
-  const fresh = (t: Tab) => {
-    const f = memory.feeds[t];
-    return f && Date.now() - f.at < KEEP_MS ? f : undefined;
-  };
   const [feed, setFeed] = useState<Feed | undefined>(() => fresh(memory.tab));
   const [error, setError] = useState(false);
   // おすすめのタブをもう一度押したとき、混ぜ直すための番号
@@ -63,16 +42,12 @@ export function Timeline() {
     }
     setFeed(undefined);
     let alive = true;
-    api<TimelineResponse>(`/api/timeline?n=${tab === "new" ? PAGE : 0}`).then(
-      async (r) => {
-        let f: Feed;
-        if (tab === "new") f = { at: Date.now(), order: r.ids, items: r.items, scroll: 0 };
-        else {
-          const order = shuffle(r.ids);
-          const { items } = await api<{ items: TimelineItem[] }>(`/api/timeline/items?ids=${order.slice(0, PAGE).join(",")}`);
-          f = { at: Date.now(), order, items, scroll: 0 };
-        }
+    // 先読みしたものがあれば使う。おすすめの混ぜ直し（もう一度押した）は、先読みを使わずに読み直す
+    const load = round > 0 && tab === "random" ? api<TimelineResponse>(`${firstUrl(tab)}&r=${round}`) : (prefetch(firstUrl(tab)) as Promise<TimelineResponse>);
+    load.then(
+      (r) => {
         if (!alive) return;
+        const f: Feed = { at: Date.now(), order: r.ids, items: r.items, scroll: 0 };
         memory.feeds[tab] = f;
         setFeed(f);
       },
@@ -175,7 +150,7 @@ export function Timeline() {
           num={0}
           className="tlcard"
           head={
-            <Link className="tlpair" to={`/h/${A.slug}/${T.slug}#t-${x.id}`}>
+            <Link className="tlpair" to={`/h/${A.slug}/${T.slug}#t-${x.id}`} onPointerDown={() => prefetch(`/api/pairs/${encodeURIComponent(A.slug)}/${encodeURIComponent(T.slug)}`).catch(() => {})}>
               <Avatar hero={A} />
               <b>{A.name}</b>
               <span className="ar">▶</span>

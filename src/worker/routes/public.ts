@@ -8,7 +8,7 @@ import type { AppEnv, Env } from "../env";
 import { heroBySlug, listHeroes } from "../lib/heroes";
 import { mediaUrl } from "../lib/media";
 import { ensureShareCodes, SHARE_CODE_RE } from "../lib/share-code";
-import { computeScores, rankingSummary } from "../lib/ranking";
+import { cachedRankingSummary } from "../lib/ranking";
 import { getSettings } from "../lib/settings";
 
 // 一般向け API：承認済み（status = 'approved'）のタイミングしか返さない（仕様 7-2）
@@ -92,7 +92,8 @@ async function toPublic(env: Env, results: TimingRow[]): Promise<PublicTiming[]>
     for (const r of results) if (!r.share_code) r.share_code = codes.get(r.id) ?? null;
   }
   // 投稿者のバッジ（ランキングの対象の X の ID のときだけ）
-  const { users } = results.some((r) => isXId(normalizeXId(r.nickname))) ? await computeScores(env) : { users: new Map() };
+  // バッジは累計のポイントで決まる（集計は 1 分のあいだ使い回す。docs/DECISIONS.md CC）
+  const { users } = results.some((r) => isXId(normalizeXId(r.nickname))) ? await cachedRankingSummary(env) : { users: new Map() };
   const badgeOf = (raw: string | null) => {
     const x = normalizeXId(raw);
     return isXId(x) ? badgeFor(users.get(x.toLowerCase())?.total ?? 0) : null;
@@ -130,9 +131,20 @@ async function timelineItems(env: Env, ids: string[]): Promise<TimelineItem[]> {
   return ids.map((id) => byId.get(id)).filter((x): x is TimelineItem => !!x);
 }
 
+/** 並びをランダムに混ぜる（Fisher–Yates） */
+const shuffle = <X>(a: X[]) => {
+  const r = new Uint32Array(a.length);
+  crypto.getRandomValues(r);
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = r[i] % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
 /**
- * HS タイムライン：公開中のタイミングの id を承認の新しい順で全部と、先頭 n 件の中身。
- * 「おすすめ」はブラウザ側で id を混ぜて、続きは /timeline/items で読む
+ * HS タイムライン：公開中のタイミングの id を全部と、先頭 n 件の中身（1 回の往復で最初の画面が出せる）。
+ * 並びは承認の新しい順。?order=random なら「おすすめ」用にランダムに混ぜる。続きは /timeline/items で読む
  */
 publicRoutes.get("/timeline", async (c) => {
   const n = Math.min(TL_MAX, Math.max(0, Number(c.req.query("n")) || 0));
@@ -140,6 +152,7 @@ publicRoutes.get("/timeline", async (c) => {
     "SELECT id FROM timings WHERE status = 'approved' AND hidden = 0 ORDER BY reviewed_at DESC, position DESC",
   ).all<{ id: string }>();
   const ids = results.map((r) => r.id);
+  if (c.req.query("order") === "random") shuffle(ids);
   return c.json<TimelineResponse>({ ids, items: await timelineItems(c.env, ids.slice(0, n)) });
 });
 
@@ -168,7 +181,7 @@ publicRoutes.post("/timings/:id/use", async (c) => {
 
 /** ランキング（累計・今月） */
 publicRoutes.get("/ranking", async (c) => {
-  const r = await rankingSummary(c.env);
+  const r = await cachedRankingSummary(c.env);
   return c.json<RankingResponse>(r.view);
 });
 
@@ -185,7 +198,7 @@ publicRoutes.get("/users/:xid", async (c) => {
   if (!isXId(xid)) return c.json({ error: "not_found" }, 404);
   const db = c.env.DB;
   const [r, posts, fixes, heroes, codes, eventBadges] = await Promise.all([
-    rankingSummary(c.env),
+    cachedRankingSummary(c.env),
     db
       .prepare(
         `SELECT t.id, t.attacker_id AS a, t.target_id AS tg, t.attack_type, t.cue_type, t.timing_text, t.reviewed_at AS at

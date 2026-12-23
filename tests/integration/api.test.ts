@@ -84,6 +84,19 @@ describe("HS タイムライン", () => {
     expect(((await get("/api/timeline?n=abc")).json as TimelineResponse).items).toHaveLength(0);
   });
 
+  it("おすすめ（order=random）：同じ顔ぶれを混ぜた並びで、先頭 n 件の中身もその順", async () => {
+    const all = ((await get("/api/timeline")).json as TimelineResponse).ids;
+    const orders: string[] = [];
+    for (let i = 0; i < 8; i++) {
+      const d = (await get("/api/timeline?n=3&order=random")).json as TimelineResponse;
+      expect([...d.ids].sort()).toEqual([...all].sort());
+      expect(d.items.map((x) => x.id)).toEqual(d.ids.slice(0, 3));
+      orders.push(d.ids.join(","));
+    }
+    // 8 回とも同じ並びになることは、まずない（5 件なら 1/120 の 7 乗）
+    expect(new Set(orders).size).toBeGreaterThan(1);
+  });
+
   it("続き（items）：頼んだ順のまま返す。重複・知らない id・公開していないもの・形のおかしい id は除く", async () => {
     const ids = ["devsample-t3", "devsample-t1", "devsample-t3", "nope", "devsample-t5", "bad id!", "devsample-t7"];
     const r = await get(`/api/timeline/items?ids=${encodeURIComponent(ids.join(","))}`);

@@ -22,7 +22,7 @@ function Fold({ title, open, rules, children }: { title: string; open: boolean; 
 /** ランキング（イベント期間中はイベントだけ。それ以外は公開にしたもの）と、参加の注意事項・バッジの種類（docs/DECISIONS.md AM） */
 export function Ranking() {
   const nav = useNavigate();
-  const { data, error } = useApi<RankingResponse>("/api/ranking");
+  const { data, error } = useApi<RankingResponse>("/api/ranking", { cached: true });
   // イベント期間中で合わせ賞の設定があるときの段階（下から）
   const ev = data?.mode === "event" ? data.event : null;
   const evTiers = ev?.badgeName ? (["low", "mid", "high"] as const).filter((k) => ev.tiers[k] != null).map((k) => ({ kind: k, min: ev.tiers[k]! })) : [];

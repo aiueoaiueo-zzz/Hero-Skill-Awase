@@ -84,6 +84,31 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
   await p.waitForTimeout(450);
   ok((await p.$$(".drawer")).length === 0, "Esc で閉じる");
 
+  console.log("■ 先読み（メニューを開いた時点で、ランキングと HSタイムラインを読み始める）");
+  {
+    const p2 = await ctx.newPage();
+    await p2.goto(BASE + "/about");
+    await p2.waitForLoadState("networkidle").catch(() => {});
+    const seen = [];
+    p2.on("request", (r) => r.url().includes("/api/") && seen.push(new URL(r.url()).pathname + new URL(r.url()).search));
+    await p2.click(".hamb");
+    await p2.waitForTimeout(1500);
+    ok(seen.includes("/api/ranking") && seen.includes("/api/timeline?n=8&order=random"), `メニューを開くと読み始める ${JSON.stringify(seen)}`);
+    seen.length = 0;
+    await p2.click('.dpanel a[href="/timeline"]');
+    await p2.waitForSelector(".tlcard");
+    await p2.waitForTimeout(500);
+    ok(!seen.some((u) => u.startsWith("/api/timeline?")), `タイムラインを開いても読み直さない ${JSON.stringify(seen)}`);
+    seen.length = 0;
+    await p2.click(".hamb");
+    await p2.waitForTimeout(300);
+    await p2.click('.dpanel a[href="/ranking"]');
+    await p2.waitForSelector(".box, .empty");
+    await p2.waitForTimeout(500);
+    ok(!seen.includes("/api/ranking"), `ランキングを開いても読み直さない ${JSON.stringify(seen)}`);
+    await p2.close();
+  }
+
   console.log("■ ランキング");
   await go("/ranking");
   const rk = await p.$$eval(".rkperiod", (e) => e.map((x) => x.textContent));
