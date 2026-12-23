@@ -3,8 +3,8 @@ import { userEventBadges } from "../lib/event-badges";
 import { Hono } from "hono";
 import { PRIVATE_SETTING_KEYS } from "../../shared/constants";
 import { badgeFor, eventBadgeKind, eventBadgeLabel, isXId, normalizeXId, type Tiers } from "../../shared/ranking";
-import type { Bootstrap, PairResponse, PublicTiming, RankingResponse, TargetsResponse, UserResponse, UserTiming } from "../../shared/types";
-import type { AppEnv } from "../env";
+import type { Bootstrap, PairResponse, PublicTiming, RankingResponse, TargetsResponse, TimelineItem, TimelineResponse, UserResponse, UserTiming } from "../../shared/types";
+import type { AppEnv, Env } from "../env";
 import { heroBySlug, listHeroes } from "../lib/heroes";
 import { mediaUrl } from "../lib/media";
 import { ensureShareCodes, SHARE_CODE_RE } from "../lib/share-code";
@@ -76,25 +76,31 @@ publicRoutes.get("/pairs/:attacker/:target", async (c) => {
   )
     .bind(attacker.id, target.id)
     .all<TimingRow>();
+  const timings = await toPublic(c.env, results);
+  return c.json<PairResponse>({ attacker, target, timings });
+});
+
+/** DB の行を一般向けのタイミングにする（共有コードの発行・投稿者のバッジ付き） */
+async function toPublic(env: Env, results: TimingRow[]): Promise<PublicTiming[]> {
   // 共有コードがまだないもの（この機能より前に承認されたもの）は、ここで発行する
   const missing = results.filter((r) => !r.share_code).map((r) => r.id);
   if (missing.length) {
-    const codes = await ensureShareCodes(c.env, missing);
+    const codes = await ensureShareCodes(env, missing);
     for (const r of results) if (!r.share_code) r.share_code = codes.get(r.id) ?? null;
   }
   // 投稿者のバッジ（ランキングの対象の X の ID のときだけ）
-  const { users } = results.some((r) => isXId(normalizeXId(r.nickname))) ? await computeScores(c.env) : { users: new Map() };
+  const { users } = results.some((r) => isXId(normalizeXId(r.nickname))) ? await computeScores(env) : { users: new Map() };
   const badgeOf = (raw: string | null) => {
     const x = normalizeXId(raw);
     return isXId(x) ? badgeFor(users.get(x.toLowerCase())?.total ?? 0) : null;
   };
-  const timings: PublicTiming[] = results.map((r) => ({
+  return results.map((r) => ({
     id: r.id,
     attackType: r.attack_type,
     cueType: r.cue_type,
     timingText: r.timing_text,
     note: r.note,
-    videoUrl: mediaUrl(c.env, r.video_key)!,
+    videoUrl: mediaUrl(env, r.video_key)!,
     nickname: r.nickname || null,
     badge: badgeOf(r.nickname),
     supportCode: r.support_code || null,
@@ -102,7 +108,47 @@ publicRoutes.get("/pairs/:attacker/:target", async (c) => {
     shareCode: r.share_code,
     uses: r.uses ?? 0,
   }));
-  return c.json<PairResponse>({ attacker, target, timings });
+}
+
+const TIMING_COLS = `t.id, t.attack_type, t.cue_type, t.timing_text, t.note, t.video_key, t.reviewed_at, t.share_code,
+            s.nickname, s.support_code,
+            (SELECT COUNT(*) FROM timing_uses u WHERE u.timing_id = t.id) AS uses`;
+const TIMING_FROM = `FROM timings t JOIN submissions s ON s.id = COALESCE(t.credit_submission_id, t.submission_id)`;
+
+/** タイムラインの 1 回で返す件数の上限 */
+const TL_MAX = 20;
+
+/** 行を、キャラの id を付けたタイムラインの項目にする（読み込んだ順のまま） */
+async function timelineItems(env: Env, ids: string[]): Promise<TimelineItem[]> {
+  if (!ids.length) return [];
+  const { results } = await env.DB.prepare(
+    `SELECT ${TIMING_COLS}, t.attacker_id AS a, t.target_id AS tg ${TIMING_FROM}
+      WHERE t.id IN (${ids.map(() => "?").join(",")}) AND t.status = 'approved' AND t.hidden = 0`,
+  )
+    .bind(...ids)
+    .all<TimingRow & { a: string; tg: string }>();
+  const pub = await toPublic(env, results);
+  const byId = new Map(pub.map((p, i) => [p.id, { ...p, attackerId: results[i].a, targetId: results[i].tg }]));
+  return ids.map((id) => byId.get(id)).filter((x): x is TimelineItem => !!x);
+}
+
+/**
+ * HS タイムライン：公開中のタイミングの id を承認の新しい順で全部と、先頭 n 件の中身。
+ * 「おすすめ」はブラウザ側で id を混ぜて、続きは /timeline/items で読む
+ */
+publicRoutes.get("/timeline", async (c) => {
+  const n = Math.min(TL_MAX, Math.max(0, Number(c.req.query("n")) || 0));
+  const { results } = await c.env.DB.prepare(
+    "SELECT id FROM timings WHERE status = 'approved' AND hidden = 0 ORDER BY reviewed_at DESC, position DESC",
+  ).all<{ id: string }>();
+  const ids = results.map((r) => r.id);
+  return c.json<TimelineResponse>({ ids, items: await timelineItems(c.env, ids.slice(0, n)) });
+});
+
+/** HS タイムラインの続き：?ids=a,b,c（最大 20 件）の中身を、その順で */
+publicRoutes.get("/timeline/items", async (c) => {
+  const ids = [...new Set((c.req.query("ids") || "").split(",").filter((x) => /^[A-Za-z0-9_-]{1,64}$/.test(x)))].slice(0, TL_MAX);
+  return c.json<{ items: TimelineItem[] }>({ items: await timelineItems(c.env, ids) });
 });
 
 /**

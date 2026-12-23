@@ -6,6 +6,7 @@ import { HeroFilter, useHeroFilter } from "../components/HeroFilter";
 import { HeroGrid } from "../components/HeroGrid";
 import { EventBox } from "../components/EventBox";
 import { RankBox } from "../components/RankBox";
+import { TimelineBox } from "../components/TimelineBox";
 import { useData } from "../lib/data";
 import { PROG, useBootFx } from "../lib/fx";
 import { matchMode, saveMatchMode } from "./Match";
@@ -25,6 +26,7 @@ export function Home() {
       <Header title={<>HS合わせ<span className="brand">ヒロアプ</span></>} sub="① 攻撃する側（自分）のキャラを選択" prog={PROG.step1} />
       <EventBox />
       <RankBox />
+      <TimelineBox />
       <AttackerPick base="/h" />
       <div className="links">
         <button onClick={() => nav("/submit")}>＋ 投稿する</button>
