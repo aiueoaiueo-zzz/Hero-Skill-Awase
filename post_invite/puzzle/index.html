@@ -1,4 +1,4 @@
-<title>投稿お誘い 配置パズル</title><meta name="claude:search" content="投稿のお誘い画像のパーツをドラッグで動かし、拡大縮小・回転して配置を決めるパズル。並べ終わったら配置コードをコピーしてチャットに貼る。">
+<title>投稿お誘い 配置パズル</title><meta name="claude:search" content="投稿のお誘い画像のパーツをドラッグで動かし、拡大縮小・回転して配置を決めるパズル。手順3つも1つずつ動かせる。並べ終わったら配置コードをコピーしてチャットに貼る。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -71,9 +71,9 @@ textarea{width:100%;height:80px;font:12px/1.4 ui-monospace,Menlo,monospace;backg
 
 <script>
 {
-const INIT=[{"k": "art", "src": "art.png", "x": 220, "y": 440, "w": 960, "h": 1862, "r": 0}, {"k": "title", "src": "title.png", "x": 20, "y": 64, "w": 988.03125, "h": 273.59375, "r": 0}, {"k": "tag", "src": "tag.png", "x": 16, "y": 8, "w": 375.546875, "h": 83, "r": 0}, {"k": "sub", "src": "sub.png", "x": 20, "y": 314, "w": 692, "h": 108, "r": 0}, {"k": "how", "src": "how.png", "x": 20, "y": 388, "w": 400.015625, "h": 94, "r": 0}, {"k": "flow", "src": "flow.png", "x": 16, "y": 446, "w": 889.4375, "h": 105, "r": 0}, {"k": "merh", "src": "merh.png", "x": 20, "y": 616, "w": 243.328125, "h": 96, "r": 0}, {"k": "m1", "src": "m1.png", "x": 20, "y": 678, "w": 648, "h": 132, "r": 0}, {"k": "m2", "src": "m2.png", "x": 20, "y": 780, "w": 648, "h": 132, "r": 0}, {"k": "m3", "src": "m3.png", "x": 20, "y": 882, "w": 648, "h": 132, "r": 0}];
-const NAMES={"art": "芥川", "title": "タイトル", "tag": "POST YOUR HS AWASE", "sub": "あなたの合わせを〜", "how": "投稿の仕方はかんたん！", "flow": "3ステップ", "merh": "投稿すると…", "m1": "ランキングに掲載", "m2": "バッジがもらえる", "m3": "今日の合わせで紹介"};
-const KEY='invite-puzzle-v1';
+const INIT=[{"k": "art", "src": "art.png", "x": -124.4, "y": 216.5, "w": 1276.8, "h": 2476.46, "r": 0}, {"k": "title", "src": "title.png", "x": 19.99924087524414, "y": 63.999237060546875, "w": 988.0015258789062, "h": 273.58660888671875, "r": 0}, {"k": "tag", "src": "tag.png", "x": 15.997005462646484, "y": 7.997005462646484, "w": 375.5059814453125, "h": 82.99563217163086, "r": 0}, {"k": "sub", "src": "sub.png", "x": 16, "y": 306, "w": 928, "h": 112, "r": 0}, {"k": "how", "src": "how.png", "x": 20, "y": 446, "w": 440.015625, "h": 106, "r": 0}, {"k": "s1", "src": "s1.png", "x": 20, "y": 516, "w": 340.25, "h": 119, "r": 0}, {"k": "s2", "src": "s2.png", "x": 20, "y": 601, "w": 410.390625, "h": 119, "r": 0}, {"k": "s3", "src": "s3.png", "x": 20, "y": 686, "w": 411.3125, "h": 119, "r": 0}, {"k": "merh", "src": "merh.png", "x": 19.99722671508789, "y": 841.397216796875, "w": 243.30555725097656, "h": 95.99444580078125, "r": 0}, {"k": "m1", "src": "m1.png", "x": 20, "y": 916.2999877929688, "w": 648, "h": 132.00006103515625, "r": 0}, {"k": "m2", "src": "m2.png", "x": 20, "y": 1025.300048828125, "w": 648, "h": 132, "r": 0}, {"k": "m3", "src": "m3.png", "x": 20, "y": 1137.300048828125, "w": 648, "h": 132, "r": 0}];
+const NAMES={"art": "芥川", "title": "タイトル", "tag": "POST YOUR HS AWASE", "sub": "あなたの合わせを〜", "how": "投稿の仕方はかんたん！", "s1": "1 キャラを選ぶ", "s2": "2 タイミングを書く", "s3": "3 動画をつけて申請", "merh": "投稿すると…", "m1": "ランキングに掲載", "m2": "バッジがもらえる", "m3": "今日の合わせで紹介"};
+const KEY='invite-puzzle-v2';
 const stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
 const fresh=()=>INIT.map((d,i)=>({...d,z:i+1,on:d.on!==false}));
 let P;try{P=JSON.parse(localStorage.getItem(KEY))}catch(e){}
