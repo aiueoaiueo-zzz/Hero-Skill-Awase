@@ -9,7 +9,6 @@ import { useApi } from "../lib/api";
 import { PROG, useBootFx } from "../lib/fx";
 import { fmtMd } from "../lib/ui";
 
-
 /** ▼でたためる枠（イベント期間中の累計ランキング・通常のバッジ。docs/DECISIONS.md BU） */
 function Fold({ title, open, rules, children }: { title: string; open: boolean; rules?: boolean; children: ReactNode }) {
   return (

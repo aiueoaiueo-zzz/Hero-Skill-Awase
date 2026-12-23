@@ -3,7 +3,6 @@ import { useData } from "../lib/data";
 import { Avatar } from "./Avatar";
 import { fmtMd } from "../lib/ui";
 
-
 /** トップ：開催中のイベントと今週のキャラ（docs/DECISIONS.md AL）。どちらもなければ何も出さない */
 export function EventBox() {
   const { event, featured, heroes } = useData();
