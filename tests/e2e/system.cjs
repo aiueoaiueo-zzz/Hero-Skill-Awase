@@ -181,7 +181,7 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
       return { right: Math.round(window.innerWidth - r.right), colRight: Math.round(window.innerWidth - col.right), bottom: Math.round(window.innerHeight - r.bottom), left: Math.round(r.left), vw: window.innerWidth };
     });
   const fp = await fabPos();
-  ok(fp.right === fp.colRight + 14 && fp.bottom >= 14 && fp.bottom <= 30 && fp.left > fp.vw / 2 - 20, `「＋ 投稿する」は右下（右から ${fp.right}px・下から ${fp.bottom}px）`);
+  ok(Math.abs(fp.left - fp.right) <= 1 && fp.bottom >= 14 && fp.bottom <= 30, `「＋ 投稿する」は下の真ん中（左 ${fp.left}px・右 ${fp.right}px・下から ${fp.bottom}px）`);
 
   const ids = await (await p.request.get(BASE + "/api/timeline")).json();
   const n0 = (await p.$$(".tlcard")).length;
@@ -243,7 +243,7 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
   const gd = await geo(".tltabs");
   ok(Math.abs(gd.tt - gd.hb) <= 1.5, "タブがヘッダーのすぐ下");
   const fd = await fabPos();
-  ok(fd.right === fd.colRight + 14, `「＋ 投稿する」は中身の列の右下（右から ${fd.right}px／列の外 ${fd.colRight}px）`);
+  ok(Math.abs(fd.left - fd.right) <= 1, `「＋ 投稿する」は下の真ん中（左 ${fd.left}px・右 ${fd.right}px）`);
   await p.click(".hamb");
   await p.waitForTimeout(400);
   const pw = await p.$eval(".dpanel", (e) => e.getBoundingClientRect());

@@ -87,7 +87,7 @@ header h1 small{display:block;font-size:11px;color:var(--sub);font-weight:500}
 .sbtn.danger{color:var(--danger);border-color:#5a2a35}
 .sbtn.ok{background:var(--ok);color:#06210f;border:none;font-weight:700}
 .sbtn.armed{background:var(--danger);color:#fff}
-.fab{position:fixed;right:max(14px,calc((100vw - 640px) / 2 + 14px));bottom:max(18px,env(safe-area-inset-bottom));background:var(--accent);color:#1a1400;font-weight:800;border:none;border-radius:999px;padding:14px 26px;box-shadow:0 6px 20px #0008;cursor:pointer;z-index:6;white-space:nowrap}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));background:var(--accent);color:#1a1400;font-weight:800;border:none;border-radius:999px;padding:14px 26px;box-shadow:0 6px 20px #0008;cursor:pointer;z-index:6;white-space:nowrap}
 .empty{text-align:center;color:var(--sub);padding:28px 10px;border:1px dashed var(--line);border-radius:14px;font-size:14px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .box p{margin:0 0 8px;font-size:13px;color:var(--sub)}
@@ -277,7 +277,7 @@ header{background:linear-gradient(rgba(251,251,251,.97) 82%,rgba(251,251,251,0))
 .btns .primary,.fab,.links button,.atabs button.on{box-shadow:none}
 .btns .primary{filter:drop-shadow(0 3px 0 #000)}
 .fab{filter:drop-shadow(0 4px 0 #000);font-size:15px}
-.fab:active{transform:translateY(4px);filter:none}
+.fab:active{transform:translate(-50%,4px);filter:none}
 .links button{filter:drop-shadow(0 3px 0 var(--accent))}
 .links button:active{transform:translateY(3px);filter:none}
 .atabs button.on{filter:drop-shadow(0 3px 0 #000)}
@@ -294,7 +294,7 @@ header{background:linear-gradient(rgba(251,251,251,.97) 82%,rgba(251,251,251,0))
 
 /* ===== 画面に入ったときの起動演出 ===== */
 .boot{animation:boot .5s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes boot{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-8px)}40%{opacity:1}70%{clip-path:inset(0 0 0 0)}85%{transform:none;filter:brightness(1.6) saturate(0)}100%{filter:none}}
+@keyframes boot{0%{opacity:0;clip-path:inset(-10px 100% -10px -10px);transform:translateX(-8px)}40%{opacity:1}70%{clip-path:inset(-10px -10px -10px -10px)}85%{transform:none;filter:brightness(1.6) saturate(0)}100%{filter:none}}
 header.boot::after{animation:wipe .6s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes wipe{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
 header.boot h1{animation:glitch .5s steps(2) .1s backwards}
@@ -311,7 +311,7 @@ header.boot h1{animation:glitch .5s steps(2) .1s backwards}
 
 /* 固定ボタンの光の走査 */
 .fab{overflow:hidden}
-.fab::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 3.5s ease-in-out 1s infinite}
+.fab::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;z-index:-1;background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 80%);animation:sheen 3.5s ease-in-out 1s infinite}
 @keyframes sheen{0%{left:-60%}35%,100%{left:130%}}
 
 /* 選択中のタブ・種類が切り替わったとき */
@@ -335,7 +335,7 @@ header.boot h1{animation:glitch .5s steps(2) .1s backwards}
 .btns .primary,.atabs button.on{box-shadow:none;filter:drop-shadow(3px 3px 0 #000)}
 .btns .primary:active,.atabs button.on:active{transform:translate(3px,3px);filter:none}
 .fab{filter:drop-shadow(4px 4px 0 #000)}
-.fab:active{transform:translate(4px,4px);filter:none}
+.fab:active{transform:translate(calc(-50% + 4px),4px);filter:none}
 .links button{filter:drop-shadow(3px 3px 0 var(--accent))}
 .links button:active{transform:translate(3px,3px);filter:none}
 /* キャラのボタン */
@@ -391,7 +391,7 @@ div.av{background:#e9e9e9!important;background-image:none!important;box-shadow:n
 .card div.av{border-bottom:none}
 .vs .side.atk .av{outline:1px dashed var(--void)}
 /* 画面表示の演出：最後に明るさが変わらないように */
-@keyframes boot{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-8px)}40%{opacity:1}70%{clip-path:inset(0 0 0 0)}100%{transform:none}}
+@keyframes boot{0%{opacity:0;clip-path:inset(-10px 100% -10px -10px);transform:translateX(-8px)}40%{opacity:1}70%{clip-path:inset(-10px -10px -10px -10px)}100%{transform:none}}
 .chip.atk{background:#fff4ea}
 /* ===== 調整4：影と枠を中間の濃さに ===== */
 :root{--sh:rgba(0,0,0,.38);--sh-strong:rgba(0,0,0,.45)}
@@ -1038,3 +1038,7 @@ body:has(.tltabs) header{background:#fbfbfb}
   .toprank .tr1 .pav{width:38px;height:38px}
   .toprank .tr1 .ppt{font-size:15px}
 }
+
+/* 起動演出：角を切ったボタン（自分の clip-path を持つもの）は、切り抜きで現れる動きを使わない（途中で角が四角になって見えるため） */
+.atabs button.on.boot,.btns .primary.boot,.links button.boot{animation-name:bootcut}
+@keyframes bootcut{0%{opacity:0;transform:translateX(-8px)}40%{opacity:1}100%{transform:none}}
