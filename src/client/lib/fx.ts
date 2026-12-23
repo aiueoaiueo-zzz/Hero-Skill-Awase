@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
 // 画面に入ったときの起動演出（試作版 bootFx を移植）。
@@ -45,4 +45,19 @@ export function useProgress(ref: React.RefObject<HTMLElement | null>, prog: numb
     lastProg = prog;
     return () => cancelAnimationFrame(id);
   }, [ref, prog]);
+}
+
+/** ヘッダーの高さ（px）。スクロールしてもヘッダーのすぐ下に固定するタブの top に使う */
+export function useHeaderHeight() {
+  const [h, setH] = useState(0);
+  useLayoutEffect(() => {
+    const el = document.querySelector("header");
+    if (!el) return;
+    const f = () => setH(el.getBoundingClientRect().height);
+    f();
+    const ro = new ResizeObserver(f);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return h;
 }

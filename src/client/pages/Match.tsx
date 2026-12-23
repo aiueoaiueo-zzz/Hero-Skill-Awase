@@ -9,7 +9,7 @@ import { Header } from "../components/Header";
 import { PairView, tabMemory } from "../components/PairView";
 import { useApi } from "../lib/api";
 import { useData } from "../lib/data";
-import { PROG, useBootFx } from "../lib/fx";
+import { PROG, useBootFx, useHeaderHeight } from "../lib/fx";
 import { openShare } from "../lib/share";
 
 /** 試合モードで選べる相手の数 */
@@ -53,17 +53,8 @@ export function Match() {
     .filter((h): h is Hero => !!h)
     .slice(0, MATCH_MAX);
   const [cur, setCur] = useState(0);
-  // タブはスクロールしてもヘッダーのすぐ下に固定する（ヘッダーの高さを測る）
-  const [top, setTop] = useState(0);
-  useLayoutEffect(() => {
-    const h = document.querySelector("header");
-    if (!h) return;
-    const f = () => setTop(h.getBoundingClientRect().height);
-    f();
-    const ro = new ResizeObserver(f);
-    ro.observe(h);
-    return () => ro.disconnect();
-  }, []);
+  // タブはスクロールしてもヘッダーのすぐ下に固定する
+  const top = useHeaderHeight();
   useBootFx(true);
   // 試合モードの画面を開いている＝試合モードは ON。URL の相手を選んだ状態にしておく
   // （直接開いた・読み込み直したときでも、← で戻ると ON のまま 3 キャラが選ばれている）

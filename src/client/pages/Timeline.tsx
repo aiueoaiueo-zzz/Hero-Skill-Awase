@@ -9,7 +9,7 @@ import { Header } from "../components/Header";
 import { TimingCard } from "../components/TimingCard";
 import { api } from "../lib/api";
 import { useData } from "../lib/data";
-import { PROG, useBootFx } from "../lib/fx";
+import { PROG, useBootFx, useHeaderHeight } from "../lib/fx";
 import { openShare } from "../lib/share";
 
 type Tab = "random" | "new";
@@ -49,6 +49,8 @@ export function Timeline() {
   // おすすめのタブをもう一度押したとき、混ぜ直すための番号
   const [round, setRound] = useState(0);
   const busy = useRef(false);
+  // タブはスクロールしてもヘッダーのすぐ下に固定する
+  const top = useHeaderHeight();
   const feedRef = useRef(feed);
   feedRef.current = feed;
 
@@ -158,7 +160,7 @@ export function Timeline() {
   return (
     <>
       <Header title="HSタイムライン" sub="みんなが投稿した合わせ" back="/" prog={PROG.other} />
-      <div className="tabs tltabs">
+      <div className="tabs tltabs" style={{ top }}>
         {TABS.map(([k, l]) => (
           <button key={k} className={k === tab ? "on" : ""} onClick={() => pick(k)}>
             {l}
