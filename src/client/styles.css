@@ -87,7 +87,7 @@ header h1 small{display:block;font-size:11px;color:var(--sub);font-weight:500}
 .sbtn.danger{color:var(--danger);border-color:#5a2a35}
 .sbtn.ok{background:var(--ok);color:#06210f;border:none;font-weight:700}
 .sbtn.armed{background:var(--danger);color:#fff}
-.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));background:var(--accent);color:#1a1400;font-weight:800;border:none;border-radius:999px;padding:14px 26px;box-shadow:0 6px 20px #0008;cursor:pointer;z-index:6;white-space:nowrap}
+.fab{position:fixed;right:max(14px,calc((100vw - 640px) / 2 + 14px));bottom:max(18px,env(safe-area-inset-bottom));background:var(--accent);color:#1a1400;font-weight:800;border:none;border-radius:999px;padding:14px 26px;box-shadow:0 6px 20px #0008;cursor:pointer;z-index:6;white-space:nowrap}
 .empty{text-align:center;color:var(--sub);padding:28px 10px;border:1px dashed var(--line);border-radius:14px;font-size:14px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .box p{margin:0 0 8px;font-size:13px;color:var(--sub)}
@@ -277,7 +277,7 @@ header{background:linear-gradient(rgba(251,251,251,.97) 82%,rgba(251,251,251,0))
 .btns .primary,.fab,.links button,.atabs button.on{box-shadow:none}
 .btns .primary{filter:drop-shadow(0 3px 0 #000)}
 .fab{filter:drop-shadow(0 4px 0 #000);font-size:15px}
-.fab:active{transform:translate(-50%,4px);filter:none}
+.fab:active{transform:translateY(4px);filter:none}
 .links button{filter:drop-shadow(0 3px 0 var(--accent))}
 .links button:active{transform:translateY(3px);filter:none}
 .atabs button.on{filter:drop-shadow(0 3px 0 #000)}
@@ -335,7 +335,7 @@ header.boot h1{animation:glitch .5s steps(2) .1s backwards}
 .btns .primary,.atabs button.on{box-shadow:none;filter:drop-shadow(3px 3px 0 #000)}
 .btns .primary:active,.atabs button.on:active{transform:translate(3px,3px);filter:none}
 .fab{filter:drop-shadow(4px 4px 0 #000)}
-.fab:active{transform:translate(calc(-50% + 4px),4px);filter:none}
+.fab:active{transform:translate(4px,4px);filter:none}
 .links button{filter:drop-shadow(3px 3px 0 var(--accent))}
 .links button:active{transform:translate(3px,3px);filter:none}
 /* キャラのボタン */
