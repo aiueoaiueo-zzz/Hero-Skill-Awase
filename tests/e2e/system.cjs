@@ -190,10 +190,12 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
   const dates = await p.$$eval(".tlcard .sdate", (e) => e.map((x) => x.textContent));
   ok(dates.every((d, i) => i === 0 || d <= dates[i - 1]), "新着は新しい順");
   // 少し下まで見てから詳細へ行き、戻ると同じタブ・同じ位置
-  await p.evaluate(() => window.scrollTo(0, 1500));
+  // （押すキャラ部分は画面の中に入れておく。見えていないものを押すと、ブラウザがそこまでスクロールしてしまう）
+  const link = await p.evaluateHandle(() => [...document.querySelectorAll(".tlcard .tlpair")].find((a) => a.getBoundingClientRect().top + window.scrollY > 1200));
+  await link.evaluate((a) => a.scrollIntoView({ block: "center" }));
   await p.waitForTimeout(500);
   const y0 = await p.evaluate(() => window.scrollY);
-  const link = await p.evaluateHandle(() => [...document.querySelectorAll(".tlcard .tlpair")].find((a) => a.getBoundingClientRect().top > 120));
+  ok(y0 > 500, `少し下までスクロールした（${y0}）`);
   await link.click();
   await p.waitForTimeout(1500);
   ok(path().startsWith("/h/") && (await p.$$(".entry")).length > 0, "キャラ部分を押すと詳細へ");
