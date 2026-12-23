@@ -94,18 +94,27 @@ export function Timeline() {
 
   // 戻ってきたときは前の位置へ（画面の切り替えで先頭に戻されたあとに動かす）
   const restored = useRef(false);
+  // 位置を戻し終わるまでは、スクロールの位置を覚えない（先頭に戻されたときの 0 で上書きしない）
+  const hold = useRef(true);
   useEffect(() => {
     if (restored.current || !feed) return;
     restored.current = true;
-    if (feed.scroll > 0) requestAnimationFrame(() => window.scrollTo(0, feed.scroll));
+    const y = feed.scroll;
+    requestAnimationFrame(() => {
+      if (y > 0) window.scrollTo(0, y);
+      hold.current = false;
+    });
   }, [feed]);
-  useEffect(
-    () => () => {
+  // 位置はスクロールのたびに覚える（画面を閉じるときに読むと、次の画面がすぐ出たときに、動いたあとの位置を覚えてしまう）
+  useEffect(() => {
+    const save = () => {
+      if (hold.current) return;
       const f = memory.feeds[memory.tab];
       if (f) f.scroll = window.scrollY;
-    },
-    [],
-  );
+    };
+    window.addEventListener("scroll", save, { passive: true });
+    return () => window.removeEventListener("scroll", save);
+  }, []);
 
   useBootFx(!!feed || error);
   const byId = new Map(heroes.map((h) => [h.id, h]));
@@ -126,6 +135,7 @@ export function Timeline() {
     }
     const cur = memory.feeds[tab];
     if (cur) cur.scroll = window.scrollY;
+    hold.current = true;
     restored.current = false;
     setTab(t);
     window.scrollTo(0, 0);

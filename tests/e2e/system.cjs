@@ -202,6 +202,20 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
   const y1 = await p.evaluate(() => window.scrollY);
   ok((await p.$eval(".tltabs .on", (e) => e.textContent)) === "新着", "戻ると新着のタブのまま");
   ok(Math.abs(y1 - y0) < 40, `戻ると同じ位置（${y0} → ${y1}）`);
+  // タブを切り替えて戻ると、それぞれのタブの位置に戻る
+  await p.click(".tltabs button:nth-child(1)");
+  await p.waitForTimeout(1500);
+  ok((await p.evaluate(() => window.scrollY)) < 5, "おすすめに切り替えると先頭から");
+  await p.evaluate(() => window.scrollTo(0, 700));
+  await p.waitForTimeout(500);
+  await p.click(".tltabs button:nth-child(2)");
+  await p.waitForTimeout(800);
+  const y2 = await p.evaluate(() => window.scrollY);
+  ok(Math.abs(y2 - y1) < 40, `新着に戻すと新着の位置（${y1} → ${y2}）`);
+  await p.click(".tltabs button:nth-child(1)");
+  await p.waitForTimeout(800);
+  const y3 = await p.evaluate(() => window.scrollY);
+  ok(Math.abs(y3 - 700) < 40, `おすすめに戻すとおすすめの位置（700 → ${y3}）`);
   // おすすめをもう一度押すと先頭へ
   await p.click(".tltabs button:nth-child(1)");
   await p.waitForTimeout(1200);
