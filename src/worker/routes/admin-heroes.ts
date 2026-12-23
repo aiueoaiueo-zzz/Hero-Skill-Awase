@@ -7,6 +7,7 @@ import { toHero, type HeroRow } from "../lib/heroes";
 import { nowIso, ulid } from "../lib/ids";
 import { closeEmptyPosterChanges } from "../lib/poster-changes";
 import { deleteIfUnused, deleteMedia, recordObject } from "../lib/storage";
+import { parseBody } from "../lib/body";
 
 // 管理：キャラ管理（仕様 4-7）。/api/admin/heroes 以下（requireAdmin は admin.ts 側で適用済み）
 const IMAGE_MAX_BYTES = 512 * 1024; // 256×256 の WebP なら通常 30KB 前後
@@ -34,7 +35,7 @@ adminHeroRoutes.get("/", async (c) => c.json({ heroes: await listAdminHeroes(c.e
 
 /** 追加（1 行に 1 キャラ。slug を省略したら仮の slug を付ける） */
 adminHeroRoutes.post("/", async (c) => {
-  const body = heroAddSchema.safeParse(await c.req.json().catch(() => null));
+  const body = await parseBody(c, heroAddSchema);
   if (!body.success) return c.json({ error: "invalid_request", issues: body.error.issues.map((i) => i.message) }, 400);
   const db = c.env.DB;
   const { results } = await db.prepare("SELECT name, slug, sort_order FROM heroes").all<{ name: string; slug: string; sort_order: number }>();
@@ -63,7 +64,7 @@ adminHeroRoutes.post("/", async (c) => {
 
 /** 名前・正式名称・slug の変更 */
 adminHeroRoutes.patch("/:id", async (c) => {
-  const body = heroPatchSchema.safeParse(await c.req.json().catch(() => null));
+  const body = await parseBody(c, heroPatchSchema);
   if (!body.success) return c.json({ error: "invalid_request", issues: body.error.issues.map((i) => i.message) }, 400);
   const { name, slug, fullName, ngAttacks, hsAttackTime, hsAttackLabel, hsAttack, hsDamageDuration, cardMuTime, hsInvincible, role, hsAttackImportance, hsTargetImportance, hsAttackKey } = body.data;
   if ([name, slug, fullName, ngAttacks, hsAttackTime, hsAttackLabel, hsAttack, hsDamageDuration, cardMuTime, hsInvincible, role, hsAttackImportance, hsTargetImportance, hsAttackKey].every((v) => v === undefined)) return c.json({ error: "invalid_request" }, 400);
@@ -101,7 +102,7 @@ adminHeroRoutes.patch("/:id", async (c) => {
 
 /** 並べ替え：1 つ上／下と入れ替える（sort_order を振り直してから入れ替え） */
 adminHeroRoutes.post("/:id/move", async (c) => {
-  const body = heroMoveSchema.safeParse(await c.req.json().catch(() => null));
+  const body = await parseBody(c, heroMoveSchema);
   if (!body.success) return c.json({ error: "invalid_request" }, 400);
   const list = await listAdminHeroes(c.env);
   const i = list.findIndex((h) => h.id === c.req.param("id"));

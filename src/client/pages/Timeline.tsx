@@ -2,15 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { ATTACK_LABEL } from "../../shared/constants";
 import { blockedAttacks } from "../../shared/hs";
-import { shortLink, timingLink, timingShareText } from "../../shared/share";
 import type { Hero, TimelineItem, TimelineResponse } from "../../shared/types";
 import { Avatar } from "../components/Avatar";
 import { Header } from "../components/Header";
-import { TimingCard } from "../components/TimingCard";
+import { TimingCard, useTimingSocial } from "../components/TimingCard";
 import { api } from "../lib/api";
 import { useData } from "../lib/data";
 import { PROG, useBootFx, useHeaderHeight } from "../lib/fx";
-import { openShare } from "../lib/share";
 
 type Tab = "random" | "new";
 const TABS: [Tab, string][] = [
@@ -38,7 +36,8 @@ const shuffle = <X,>(a: X[]) => {
 /** HS タイムライン：公開中の合わせを、おすすめ（ランダム）と新着（承認の新しい順）で流す */
 export function Timeline() {
   const nav = useNavigate();
-  const { heroes, publicAppUrl } = useData();
+  const { heroes } = useData();
+  const social = useTimingSocial();
   const [tab, setTab] = useState<Tab>(memory.tab);
   const fresh = (t: Tab) => {
     const f = memory.feeds[t];
@@ -185,23 +184,7 @@ export function Timeline() {
               <span className="atk">{ATTACK_LABEL[x.attackType]}</span>
             </Link>
           }
-          social={{
-            share: () =>
-              openShare({
-                title: `${A.name} → ${T.name}｜ヒロアプ`,
-                text: timingShareText({
-                  attacker: A.name,
-                  target: T.name,
-                  attackType: x.attackType,
-                  cueType: x.cueType,
-                  timingText: x.timingText,
-                  nickname: x.nickname,
-                  supportCode: x.supportCode,
-                }),
-                url: x.shareCode ? shortLink(publicAppUrl, x.shareCode) : timingLink(publicAppUrl, A.slug, T.slug, x.id),
-              }),
-            fix: () => nav(`/submit?fix=${x.id}`),
-          }}
+          social={social(A, T, x)}
         />
       ))}
       <div ref={end} className="tlend">

@@ -11,6 +11,7 @@ import { mediaUrl } from "../lib/media";
 import { capacityPayload, newSubmissionPayload, sendDiscord, sendDiscordThrottled } from "../lib/notify";
 import { deleteMedia, getUsage, recordStmt, videoAccepting } from "../lib/storage";
 import { verifyTurnstile } from "../lib/turnstile";
+import { parseBody } from "../lib/body";
 
 // 投稿・審査状況・取り下げ（ログイン不要）
 export const submitRoutes = new Hono<AppEnv>();
@@ -30,7 +31,7 @@ submitRoutes.get("/uploads/status", async (c) => c.json({ accepting: await video
 
 /** 1. 動画アップロードの受付：Turnstile と容量を確認し、アップロード先を返す */
 submitRoutes.post("/uploads", async (c) => {
-  const parsed = uploadRequestSchema.safeParse(await c.req.json().catch(() => null));
+  const parsed = await parseBody(c, uploadRequestSchema);
   if (!parsed.success) return c.json({ error: "invalid_request" }, 400);
   if (!(await verifyTurnstile(c.env, c.req.raw, parsed.data.turnstileToken))) return c.json({ error: "turnstile_failed" }, 403);
   // 課金防止：これから受け付ける分も含めて上限を超えないか
@@ -117,7 +118,7 @@ async function isOwner(db: D1Database, t: Pick<TimingRow, "submission_id" | "cre
 
 /** 修正提案の画面：元のタイミングを投稿した本人か（本人なら一部の修正でよい） */
 submitRoutes.post("/timings/:id/owner", async (c) => {
-  const body = ownerCheckSchema.safeParse(await c.req.json().catch(() => null));
+  const body = await parseBody(c, ownerCheckSchema);
   if (!body.success) return c.json({ error: "invalid_request" }, 400);
   const t = await c.env.DB.prepare("SELECT submission_id, credit_submission_id FROM timings WHERE id = ? AND status = 'approved' AND hidden = 0")
     .bind(c.req.param("id"))
@@ -147,7 +148,7 @@ submitRoutes.get("/timings/:id", async (c) => {
 
 /** 3. エントリの登録 */
 submitRoutes.post("/entries", async (c) => {
-  const parsed = entryInputSchema.safeParse(await c.req.json().catch(() => null));
+  const parsed = await parseBody(c, entryInputSchema);
   if (!parsed.success) return c.json({ error: "invalid_request", issues: parsed.error.issues.map((i) => i.message) }, 400);
   const input = parsed.data;
   const db = c.env.DB;
@@ -363,7 +364,7 @@ submitRoutes.get("/status/:code", async (c) => {
 /** 承認待ちの分を取り下げる（取り下げ用キーが必要） */
 submitRoutes.post("/status/:code/withdraw", async (c) => {
   const code = codeSchema.safeParse(c.req.param("code").toUpperCase());
-  const body = withdrawSchema.safeParse(await c.req.json().catch(() => null));
+  const body = await parseBody(c, withdrawSchema);
   if (!code.success || !body.success) return c.json({ error: "invalid_request" }, 400);
   const s = await c.env.DB.prepare("SELECT id, delete_key_hash FROM submissions WHERE code = ?").bind(code.data).first<SubRow>();
   if (!s || s.delete_key_hash !== (await sha256Hex(body.data.deleteKey))) return c.json({ error: "invalid_delete_key" }, 403);

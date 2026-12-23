@@ -7,12 +7,8 @@ import { Header } from "../components/Header";
 import { NotYet, Podium } from "../components/RankBits";
 import { useApi } from "../lib/api";
 import { PROG, useBootFx } from "../lib/fx";
+import { fmtMd } from "../lib/ui";
 
-const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
-const md = (d: string) => {
-  const t = new Date(d + "T00:00:00Z");
-  return `${t.getUTCMonth() + 1}/${t.getUTCDate()}（${WEEK[t.getUTCDay()]}）`;
-};
 
 /** ▼でたためる枠（イベント期間中の累計ランキング・通常のバッジ。docs/DECISIONS.md BU） */
 function Fold({ title, open, rules, children }: { title: string; open: boolean; rules?: boolean; children: ReactNode }) {
@@ -43,7 +39,7 @@ export function Ranking() {
               <p className="bt">
                 {data.event.name} ランキング
                 <small className="rkperiod">
-                  {md(data.event.startsOn)}〜{md(data.event.endsOn)}
+                  {fmtMd(data.event.startsOn)}〜{fmtMd(data.event.endsOn)}
                 </small>
               </p>
               {data.event.rows ? <Podium rows={data.event.rows} /> : <NotYet />}

@@ -60,6 +60,12 @@ type TimingRow = {
   uses?: number;
 };
 
+/** 一般向けのタイミングの列（投稿者・👍の数つき）と、そのための結合 */
+const TIMING_COLS = `t.id, t.attack_type, t.cue_type, t.timing_text, t.note, t.video_key, t.reviewed_at, t.share_code,
+            s.nickname, s.support_code,
+            (SELECT COUNT(*) FROM timing_uses u WHERE u.timing_id = t.id) AS uses`;
+const TIMING_FROM = `FROM timings t JOIN submissions s ON s.id = COALESCE(t.credit_submission_id, t.submission_id)`;
+
 publicRoutes.get("/pairs/:attacker/:target", async (c) => {
   const [attacker, target] = await Promise.all([
     heroBySlug(c.env, c.req.param("attacker")),
@@ -67,10 +73,7 @@ publicRoutes.get("/pairs/:attacker/:target", async (c) => {
   ]);
   if (!attacker || !target) return c.json({ error: "not_found" }, 404);
   const { results } = await c.env.DB.prepare(
-    `SELECT t.id, t.attack_type, t.cue_type, t.timing_text, t.note, t.video_key, t.reviewed_at, t.share_code,
-            s.nickname, s.support_code,
-            (SELECT COUNT(*) FROM timing_uses u WHERE u.timing_id = t.id) AS uses
-       FROM timings t JOIN submissions s ON s.id = COALESCE(t.credit_submission_id, t.submission_id)
+    `SELECT ${TIMING_COLS} ${TIMING_FROM}
       WHERE t.attacker_id = ? AND t.target_id = ? AND t.status = 'approved' AND t.hidden = 0
       ORDER BY t.reviewed_at, t.position`,
   )
@@ -109,11 +112,6 @@ async function toPublic(env: Env, results: TimingRow[]): Promise<PublicTiming[]>
     uses: r.uses ?? 0,
   }));
 }
-
-const TIMING_COLS = `t.id, t.attack_type, t.cue_type, t.timing_text, t.note, t.video_key, t.reviewed_at, t.share_code,
-            s.nickname, s.support_code,
-            (SELECT COUNT(*) FROM timing_uses u WHERE u.timing_id = t.id) AS uses`;
-const TIMING_FROM = `FROM timings t JOIN submissions s ON s.id = COALESCE(t.credit_submission_id, t.submission_id)`;
 
 /** タイムラインの 1 回で返す件数の上限 */
 const TL_MAX = 20;

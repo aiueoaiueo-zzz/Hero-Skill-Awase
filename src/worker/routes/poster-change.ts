@@ -5,6 +5,7 @@ import type { AppEnv, Env } from "../env";
 import { nowIso, sha256Hex, ulid } from "../lib/ids";
 import { closeEmptyPosterChanges } from "../lib/poster-changes";
 import { posterChangePayload, sendDiscord } from "../lib/notify";
+import { parseBody } from "../lib/body";
 
 // 投稿者情報（X の ID・応援コード）の変更申請（docs/DECISIONS.md BC）
 //   投稿したブラウザに残っている「受付番号と取り下げ用キー」で本人と確かめる。まとめて複数の投稿を申請できる。
@@ -69,7 +70,7 @@ const detachStmts = (env: Env, ids: string[]) =>
   );
 /** 変更を申請する */
 posterChangeRoutes.post("/poster-changes", async (c) => {
-  const body = posterChangeSchema.safeParse(await c.req.json().catch(() => null));
+  const body = await parseBody(c, posterChangeSchema);
   if (!body.success) return c.json({ error: "invalid_request", issues: body.error.issues.map((i) => i.message) }, 400);
   const { nickname, supportCode } = body.data;
   const env = c.env;
@@ -123,7 +124,7 @@ posterChangeRoutes.post("/poster-changes", async (c) => {
 
 /** 申請を取り下げる（審査待ちのものだけ） */
 posterChangeRoutes.post("/poster-changes/withdraw", async (c) => {
-  const body = posterChangeWithdrawSchema.safeParse(await c.req.json().catch(() => null));
+  const body = await parseBody(c, posterChangeWithdrawSchema);
   if (!body.success) return c.json({ error: "invalid_request" }, 400);
   const owned = await verifyOwned(c.env, body.data.items);
   if (!owned) return c.json({ error: "invalid_delete_key" }, 403);

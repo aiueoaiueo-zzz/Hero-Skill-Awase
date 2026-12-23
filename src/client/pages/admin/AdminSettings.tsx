@@ -123,14 +123,7 @@ export function AdminSettings() {
             </p>
             <textarea style={{ minHeight: 220 }} value={notices} onChange={(e) => setNotices(e.target.value)} />
             <div className="btns">
-              <button
-                onClick={() => {
-                  setNotices(DEFAULT_NOTICES);
-                  toast("初期の文面を入れました（保存で確定）");
-                }}
-              >
-                初期の文面に戻す
-              </button>
+              <ResetButton onReset={() => setNotices(DEFAULT_NOTICES)} />
               <button className="primary" onClick={() => save({ notices }, "フッターの注意書きを保存しました")}>
                 保存
               </button>
@@ -144,25 +137,13 @@ export function AdminSettings() {
             </p>
             <textarea style={{ minHeight: 360 }} value={terms} onChange={(e) => setTerms(e.target.value)} />
             <div className="btns">
-              <button
-                onClick={() => {
-                  setTerms(DEFAULT_TERMS);
-                  toast("初期の文面を入れました（保存で確定）");
-                }}
-              >
-                初期の文面に戻す
-              </button>
+              <ResetButton onReset={() => setTerms(DEFAULT_TERMS)} />
               <button onClick={() => setPreviewTerms(terms)}>プレビュー</button>
               <button className="primary" onClick={() => save({ terms }, "注意事項・プライバシーを保存しました")}>
                 保存
               </button>
             </div>
-            {previewTerms !== null && (
-              <div className="about" style={{ marginTop: 12 }}>
-                <div className="lbl">プレビュー</div>
-                <div dangerouslySetInnerHTML={{ __html: mdLite(previewTerms) }} />
-              </div>
-            )}
+            {previewTerms !== null && <Preview text={previewTerms} />}
           </div>
           <div className="box">
             <p>
@@ -179,14 +160,7 @@ export function AdminSettings() {
             <p style={{ marginTop: 8 }}>本文（書き方は「このアプリについて」と同じ）</p>
             <textarea style={{ minHeight: 200 }} value={operator} onChange={(e) => setOperator(e.target.value)} />
             <div className="btns">
-              <button
-                onClick={() => {
-                  setOperator(DEFAULT_OPERATOR);
-                  toast("初期の文面を入れました（保存で確定）");
-                }}
-              >
-                初期の文面に戻す
-              </button>
+              <ResetButton onReset={() => setOperator(DEFAULT_OPERATOR)} />
               <button className="primary" onClick={() => save({ operator_name: opName, operator_x: opX, operator }, "運営者情報を保存しました")}>
                 保存
               </button>
@@ -194,34 +168,46 @@ export function AdminSettings() {
           </div>
           <div className="box">
             <p>
-              <b style={{ color: "var(--text)" }}>このアプリについて</b>（ヘッダーの「ⓘ 概要」で表示）
+              <b style={{ color: "var(--text)" }}>このアプリについて</b>（右上のメニューの「概要」で表示）
               <br />
               「## 」で見出し、「- 」で箇条書き、「1. 」で番号付きリスト、**文字** で太字、空行で段落の区切りになります。
             </p>
             <textarea style={{ minHeight: 360 }} value={about} onChange={(e) => setAbout(e.target.value)} />
             <div className="btns">
-              <button
-                onClick={() => {
-                  setAbout(DEFAULT_ABOUT);
-                  toast("初期の文面を入れました（保存で確定）");
-                }}
-              >
-                初期の文面に戻す
-              </button>
+              <ResetButton onReset={() => setAbout(DEFAULT_ABOUT)} />
               <button onClick={() => setPreview(about)}>プレビュー</button>
               <button className="primary" onClick={() => save({ about }, "概要を保存しました")}>
                 保存
               </button>
             </div>
-            {preview !== null && (
-              <div className="about" style={{ marginTop: 12 }}>
-                <div className="lbl">プレビュー</div>
-                <div dangerouslySetInnerHTML={{ __html: mdLite(preview) }} />
-              </div>
-            )}
+            {preview !== null && <Preview text={preview} />}
           </div>
         </>
       )}
     </AdminLayout>
+  );
+}
+
+/** 文面を初期のものに戻す（保存するまでは確定しない） */
+function ResetButton({ onReset }: { onReset: () => void }) {
+  return (
+    <button
+      onClick={() => {
+        onReset();
+        toast("初期の文面を入れました（保存で確定）");
+      }}
+    >
+      初期の文面に戻す
+    </button>
+  );
+}
+
+/** 書いた文面のプレビュー */
+function Preview({ text }: { text: string }) {
+  return (
+    <div className="about" style={{ marginTop: 12 }}>
+      <div className="lbl">プレビュー</div>
+      <div dangerouslySetInnerHTML={{ __html: mdLite(text) }} />
+    </div>
   );
 }

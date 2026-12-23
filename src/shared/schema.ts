@@ -50,7 +50,6 @@ export const entryInputSchema = z.object({
   turnstileToken: z.string().max(4096).optional(),
   uploadTicket: z.string().max(64).optional(),
 });
-export type EntryInput = z.input<typeof entryInputSchema>;
 
 export const uploadRequestSchema = z.object({
   turnstileToken: z.string().max(4096).optional(),
@@ -64,7 +63,6 @@ export const uploadRequestSchema = z.object({
     .min(1)
     .max(LIMITS.timingsPerSubmission),
 });
-export type UploadRequest = z.infer<typeof uploadRequestSchema>;
 
 export const withdrawSchema = z.object({ deleteKey: z.string().min(1).max(128) });
 /** このブラウザで投稿したもの（受付番号と取り下げ用キー）。投稿者情報の変更申請・取り下げに使う */
