@@ -22,6 +22,8 @@ export function MenuButton() {
   const [open, setOpen] = useState(false);
   // 出ている間だけ描く（閉じるときは引っ込む動きのあとで消す）
   const [shown, setShown] = useState(false);
+  // 画面の外（閉じた位置）で一度描いてから、次のコマで開いた位置へ動かす（そうしないと出てくる動きが付かない）
+  const [slid, setSlid] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => {
     if (open) setShown(true);
@@ -29,6 +31,16 @@ export function MenuButton() {
       const id = setTimeout(() => setShown(false), 260);
       return () => clearTimeout(id);
     }
+  }, [open, shown]);
+  useEffect(() => {
+    if (!open || !shown) {
+      setSlid(false);
+      return;
+    }
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => setSlid(true));
+    });
+    return () => cancelAnimationFrame(id);
   }, [open, shown]);
   useEffect(() => {
     if (!open) return;
@@ -61,7 +73,7 @@ export function MenuButton() {
       </button>
       {shown &&
         createPortal(
-          <div className={`drawer ${open ? "on" : ""}`} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+          <div className={`drawer ${open && slid ? "on" : ""}`} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
             <nav className="dpanel" role="dialog" aria-label="メニュー">
               <div className="dhead">
                 <b>MENU</b>
