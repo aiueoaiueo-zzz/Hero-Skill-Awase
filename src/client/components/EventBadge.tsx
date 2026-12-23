@@ -24,7 +24,7 @@ export function EventBadge({ label, kind, title }: { label: string; kind: EventB
   return (
     <span className={`evb ${kind}`} title={title}>
       <span className="st">{"★".repeat(EVENT_TIER_STARS[kind])}</span>
-      {label}
+      <span className="lb">{label}</span>
     </span>
   );
 }
