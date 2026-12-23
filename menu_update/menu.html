@@ -6,12 +6,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;overflow:hidden}
-.card{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:"Zen Kaku Gothic New";font-weight:900;color:#000;background:#ff6a00 url(bgdeco.jpg) center top/1080px auto}
-.calm{position:absolute;inset:0;background:rgba(255,106,0,.55)}
-.rays{position:absolute;left:780px;top:760px;width:1800px;height:1800px;margin:-900px 0 0 -900px;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 6deg,transparent 6deg 16deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%)}
-.dots{position:absolute;inset:0;opacity:.6;background-image:radial-gradient(rgba(0,0,0,.16) 2.2px,transparent 2.6px);background-size:16px 16px;-webkit-mask-image:radial-gradient(ellipse at 40% 40%,#000 0,transparent 65%)}
-.wall{position:absolute;inset:-60px;z-index:1;mix-blend-mode:multiply;opacity:.42}
-.wall img{position:absolute;width:var(--s);height:var(--s);object-fit:cover;filter:grayscale(1) contrast(1.15);border:6px solid #fff}
+.card{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:"Zen Kaku Gothic New";font-weight:900;color:#000;background:url(bg.jpg) 0 0/1080px 1920px}
 .tag{position:absolute;left:40px;top:32px;z-index:6;background:#000;color:#fff;font-family:"Chakra Petch";font-weight:700;font-size:24px;letter-spacing:.1em;padding:3px 14px 1px}
 .title{position:absolute;left:44px;top:84px;z-index:6;font-family:"Dela Gothic One";font-weight:400;font-size:92px;line-height:1.2;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:8px 8px 0 #000}
 .title em{font-style:normal;color:#ff7a1a}
@@ -19,17 +14,14 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .sub .ham{display:inline-grid;vertical-align:-6px;width:54px;height:50px;margin:0 6px;background:#fff;border:4px solid #000;box-shadow:4px 4px 0 #000;place-items:center;-webkit-text-stroke:0;text-shadow:none}
 .sub .ham i{display:block;width:26px;height:4px;background:#000;box-shadow:0 -9px 0 #000,0 9px 0 #000}
 /* 左：これまで → これから（ヘッダーの右上） */
-.cmp{position:absolute;left:40px;top:430px;width:520px;z-index:5}
-.cmp .lb{display:inline-block;background:#000;color:#fff;font-size:26px;padding:4px 16px;margin-bottom:10px}
+.cmp{position:absolute;left:40px;top:500px;width:540px;z-index:5}
+.cmp .lb{display:inline-block;background:#000;color:#fff;font-size:32px;padding:6px 20px;margin-bottom:12px}
 .cmp .lb.now{background:#fff;color:#000;border:4px solid #000}
-.hdr{position:relative;width:520px;height:134px;border:5px solid #000;box-shadow:8px 8px 0 #000;background:#fbfbfb;overflow:hidden}
-.hdr img{position:absolute;width:520px;left:0;top:-2px}
+.hdr{position:relative;width:556px;height:156px;border:5px solid #000;box-shadow:8px 8px 0 #000;background:#fbfbfb;overflow:hidden}
+.hdr img{position:absolute;width:660px;left:-108px;top:-6px}
 .hdr.old{filter:grayscale(.6);opacity:.92}
 .hdr .ring{position:absolute;border:6px solid #ff2d55;border-radius:16px;box-shadow:0 0 0 4px #fff}
-.arr{font-family:"Dela Gothic One";font-weight:400;font-size:60px;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-align:center;width:520px;line-height:1;margin:14px 0 12px}
-.pt{margin-top:26px;width:520px}
-.pt div{background:#fff;border:5px solid #000;box-shadow:8px 8px 0 #000;font-size:28px;line-height:1.35;padding:12px 18px;margin-bottom:16px}
-.pt div em{font-style:normal;color:#e0560b}
+.arr{font-family:"Dela Gothic One";font-weight:400;font-size:80px;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-align:center;width:540px;line-height:1;margin:22px 0 18px}
 /* 右：メニューを開いた画面 */
 .phone{position:absolute;left:600px;top:410px;width:430px;z-index:4;transform:rotate(3deg);border:10px solid #000;border-radius:44px;background:#000;box-shadow:16px 16px 0 rgba(0,0,0,.35);overflow:hidden}
 .phone img{display:block;width:100%;border-radius:32px}
@@ -39,27 +31,21 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .foot{position:absolute;left:0;right:0;bottom:0;height:66px;background:#000;color:#fff;display:flex;align-items:center;gap:14px;padding:0 40px;z-index:7}
 .foot img{width:46px;height:46px}.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:30px;color:#ff6a00}.foot .url2{font-family:"Chakra Petch";font-weight:700;font-size:26px}.foot .c2{margin-left:auto;font-size:22px}
 </style></head><body><div class="card">
-<div class="calm"></div><div class="rays"></div><div class="wall" id="wall"></div><div class="dots"></div>
 <div class="tag">HIROAPP UPDATE</div>
 <div class="title">メニューが<br><em>新しく</em>なりました！</div>
-<div class="sub">右上の<span class="ham"><i></i></span>から、各ページへすぐ行ける</div>
+<div class="sub">右上の<span class="ham"><i></i></span>ボタンにまとめました</div>
 <div class="cmp">
   <div class="lb">これまで</div>
   <div class="hdr old"><img src="hdr_before.png"><div class="ring" id="r1"></div></div>
   <div class="arr">▼</div>
   <div class="lb now">これから</div>
   <div class="hdr"><img src="hdr_after.png"><div class="ring" id="r2"></div></div>
-  <div class="pt">
-    <div>押すと<em>右からメニュー</em>が出てきます</div>
-    <div><em>ランキング・投稿・審査状況</em>など<br>どの画面からでもひらけます</div>
-  </div>
 </div>
 <div class="tapc">タップすると <b>▼</b></div>
 <div class="phone"><img src="after_open_c.png"></div>
 <div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url2">hs-awase.cmps.workers.dev</span><span class="c2">#ヒロアプ #HS合わせ</span></div>
-</div><script>(()=>{const W=document.getElementById('wall');let k=0,seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const out=[];for(let y=0;y<1470;y+=230){for(let x=(y/230%2)*130;x<1200;x+=260){const s=220+r()*90;out.push(`<img src="ic/h${String(k%12).padStart(2,'0')}.jpg" style="--s:${s|0}px;left:${(x+r()*40-20)|0}px;top:${(y+r()*40-20)|0}px;transform:rotate(${((r()-.5)*24).toFixed(1)}deg)">`);k+=5;}}W.innerHTML=out.join('');
+</div><script>(()=>{let k=0,seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
 // 丸：ヘッダー画像（1170px 幅のスクショを 520px に縮小）の右上のボタンの位置に合わせる
-const s=520/1170;const ring=(id,x,y,w,h)=>Object.assign(document.getElementById(id).style,{left:(x*s-10)+'px',top:(y*s-12)+'px',width:(w*s+20)+'px',height:(h*s+20)+'px'});
+const s=660/1170;const ring=(id,x,y,w,h)=>Object.assign(document.getElementById(id).style,{left:(x*s-108-10)+'px',top:(y*s-6-12)+'px',width:(w*s+20)+'px',height:(h*s+20)+'px'});
 ring('r1',938,52,195,140);ring('r2',938,52,195,140);
 })();</script><script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);</script></body></html>
