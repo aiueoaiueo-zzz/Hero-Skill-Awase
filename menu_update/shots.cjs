@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});const p=await ctx.newPage();
+await p.goto('https://hs-awase.cmps.workers.dev/');await p.waitForLoadState('networkidle').catch(()=>{});await p.waitForTimeout(2500);
+await p.screenshot({path:'before.png'});
+await p.goto('https://hs-awase-staging.cmps.workers.dev/');await p.waitForLoadState('networkidle').catch(()=>{});await p.waitForTimeout(2500);
+await p.addStyleTag({content:'.stgbar,.staging-banner,[data-staging]{display:none!important}'});
+const bar=await p.evaluate(()=>{const e=[...document.querySelectorAll('body *')].find(x=>x.textContent.trim().startsWith('確認用サイト（')&&x.children.length===0);return e?e.className||e.tagName:null});console.log('bar',bar);
+await p.evaluate(()=>{const e=[...document.querySelectorAll('body *')].find(x=>x.textContent.trim().startsWith('確認用サイト（')&&x.children.length===0);if(e){let t=e;while(t.parentElement&&t.parentElement!==document.body&&t.parentElement.id!=='root'&&t.parentElement.textContent.trim()===e.textContent.trim())t=t.parentElement;t.style.display='none'}});
+await p.waitForTimeout(500);await p.screenshot({path:'after_closed.png'});
+await p.click('.hamb');await p.waitForTimeout(900);await p.screenshot({path:'after_open.png'});
+await b.close()})();
