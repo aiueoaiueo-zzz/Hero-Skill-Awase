@@ -1,0 +1,76 @@
+{
+ "attacker": {
+  "id": "01JHEROES00000000000000080",
+  "name": "うら",
+  "fullName": "鬼ヶ式 うら",
+  "slug": "hero-84",
+  "ngAttacks": [
+   "normal"
+  ],
+  "hsAttack": [
+   {
+    "label": "",
+    "sec": 5
+   }
+  ],
+  "hsAttackTime": 5,
+  "hsAttackLabel": "",
+  "hsDamageDuration": null,
+  "cardMuTime": 0.54,
+  "hsInvincible": [
+   {
+    "label": "",
+    "sec": 8
+   }
+  ],
+  "hsAttackKey": false,
+  "role": "tank",
+  "hsAttackImportance": 3,
+  "hsTargetImportance": 3,
+  "imageUrl": "/media/heroes/01JHEROES00000000000000080-fa2d14cef7a48fdc.jpg"
+ },
+ "target": {
+  "id": "01JHEROES00000000000000099",
+  "name": "エドワード",
+  "fullName": "エドワード・エルリック",
+  "slug": "hero-103",
+  "ngAttacks": [
+   "normal"
+  ],
+  "hsAttack": [
+   {
+    "label": "",
+    "sec": 2.85
+   }
+  ],
+  "hsAttackTime": 2.85,
+  "hsAttackLabel": "",
+  "hsDamageDuration": null,
+  "cardMuTime": 0.54,
+  "hsInvincible": [
+   {
+    "label": "",
+    "sec": 7
+   }
+  ],
+  "hsAttackKey": false,
+  "role": "tank",
+  "hsAttackImportance": 2,
+  "hsTargetImportance": 2,
+  "imageUrl": "/media/heroes/01JHEROES00000000000000099-1989bdfa5ff04b8c.jpg"
+ },
+ "timing": {
+  "id": "01M7ZHNEC3T3HZC778Z6VEVYRZ",
+  "attackType": "hs",
+  "cueType": "motion",
+  "timingText": "両腕を大きく広げた瞬間",
+  "note": null,
+  "videoUrl": "/media/public/01M7ZHNBNJKVN686857581R981.mp4",
+  "nickname": "_usqp",
+  "badge": "レジェンド",
+  "supportCode": "C-LaTK",
+  "reviewedAt": "2026-11-21T17:18:27.719Z",
+  "shareCode": "8a9xhp",
+  "uses": 0
+ }
+}

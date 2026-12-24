@@ -1,5 +1,5 @@
-const D={a:'うら',b:'アーチャー',atk:'⚔ ヒーロースキル',cue:'目印：動き',tx:'飛び上がってから3秒後',nt:'',
- st:[['5','秒','うらのダメージ発生'],['10','秒','アーチャーの無敵時間']],date:'2026.12.24'};
+const D={a:'うら',b:'エドワード',atk:'⚔ ヒーロースキル',cue:'目印：動き',tx:'両腕を大きく広げた瞬間',nt:'',
+ st:[['5','秒','うらのダメージ発生'],['7','秒','エドワードの無敵時間']],date:'2026.12.24'};
 function boxes(sh){return {
  vs:`<div class="vs"><div class="row"><div class="h"><small>自分</small><img src="a.jpg"><b>${D.a}</b></div><div class="ar">▶</div><div class="h"><small>相手</small><img src="b.jpg"><b>${D.b}</b></div></div><div class="cap">${D.b}のHS明けに合わせる</div></div>`,
  tm:`<div class="tm"><div class="chips"><span class="chip c1">${D.atk}</span><span class="chip c2">${D.cue}</span></div><div class="lb">合わせるタイミング</div><div class="tx">${sh&&D.txS?D.txS:D.tx}</div>${D.nt?`<div class="nt">${D.nt}</div>`:''}</div>`,
