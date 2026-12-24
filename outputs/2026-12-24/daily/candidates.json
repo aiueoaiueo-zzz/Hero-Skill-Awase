@@ -1,0 +1,225 @@
+[
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000080",
+   "name": "うら",
+   "fullName": "鬼ヶ式 うら",
+   "slug": "hero-84",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 5
+    }
+   ],
+   "hsAttackTime": 5,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 8
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000080-fa2d14cef7a48fdc.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000093",
+   "name": "アーチャー",
+   "fullName": "アーチャー",
+   "slug": "hero-97",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 6.5
+    }
+   ],
+   "hsAttackTime": 6.5,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 10
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000093-e64d0ef3438016ab.jpg"
+  },
+  "timing": {
+   "id": "01M7ZFGSTFFSHMKDWC4PXZAXHB",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "飛び上がってから3秒後",
+   "note": null,
+   "videoUrl": "/media/public/01M7ZFGQQKJXZJ8H82VYN7GZFN.mp4",
+   "nickname": "_usqp",
+   "badge": "レジェンド",
+   "supportCode": "C-LaTK",
+   "reviewedAt": "2026-11-21T17:17:09.716Z",
+   "shareCode": "7gs5a4",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000054",
+   "name": "ジョーカー",
+   "fullName": "ジョーカー",
+   "slug": "hero-58",
+   "ngAttacks": [
+    "hs",
+    "normal"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 7.34
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000054-f2d4812ebf443239.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000033",
+   "name": "モノクマ",
+   "fullName": "モノクマ",
+   "slug": "hero-33",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.3
+    }
+   ],
+   "hsAttackTime": 2.3,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "HS成功時",
+     "sec": 9.2
+    },
+    {
+     "label": "HS失敗時",
+     "sec": 7
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000033-e4338d7361c2496b.jpg"
+  },
+  "timing": {
+   "id": "01M851E0NCBA57PZQKNZAP43BY",
+   "attackType": "action",
+   "cueType": "time",
+   "timingText": "HS発動から9秒後",
+   "note": "モノクマがHSに成功した場合のDA合わせです。\n・味方のデス表示が出てから1秒後\n・モノクマが体勢を戻す前の大の字？のポーズになった瞬間\nでも可能です。",
+   "videoUrl": "/media/public/01M851DXA8G9Q0NB0FA97DTFCF.mp4",
+   "nickname": "maguro_taberuyo",
+   "badge": "レジェンド",
+   "supportCode": "C-dCPP",
+   "reviewedAt": "2026-11-24T04:05:43.449Z",
+   "shareCode": "raywmy",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000100",
+   "name": "タココ",
+   "fullName": "オクトバリ･ニャル･タココ",
+   "slug": "hero-104",
+   "ngAttacks": [],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.95
+    }
+   ],
+   "hsAttackTime": 2.95,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.67
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000100-facd6e3566a29ba9.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000062",
+   "name": "ラム",
+   "fullName": "ラム",
+   "slug": "hero-66",
+   "ngAttacks": [
+    "hs",
+    "normal"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 7.07
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000062-4970f2f22b5ab4e6.jpg"
+  },
+  "timing": {
+   "id": "01M7ZC70T7SK9H7V1VXAF1C429",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "右腕を振り上げる前",
+   "note": "タコ足2本目",
+   "videoUrl": "/media/public/01M7ZC6X83HGY7WYCGFT3E31HE.mp4",
+   "nickname": "cb_Mul78",
+   "badge": "レジェンド",
+   "supportCode": null,
+   "reviewedAt": "2026-11-21T16:54:57.738Z",
+   "shareCode": "z4mnyq",
+   "uses": 0
+  }
+ }
+]
