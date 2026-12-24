@@ -1,4 +1,4 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { adminEventRoutes } from "./admin-events";
 import { SETTING_KEYS } from "../../shared/constants";
 import { approveSchema, posterSchema, rejectSchema, settingsSchema, timingEditSchema } from "../../shared/schema";
@@ -17,6 +17,7 @@ import { serveR2 } from "../lib/serve";
 import { getSettings } from "../lib/settings";
 import { ensureShareCodes } from "../lib/share-code";
 import { deleteIfUnused, deleteMedia, getUsage, recordObject } from "../lib/storage";
+import { parseBody } from "../lib/body";
 
 // 管理者向け API（/api/admin/*）。Cloudflare Access で保護し、Worker でも JWT を検証する
 export const adminRoutes = new Hono<AppEnv>();
@@ -193,7 +194,7 @@ adminRoutes.post("/poster-changes/:id/approve", async (c) => {
 
 /** 投稿者情報の変更申請を却下（理由は投稿者の審査状況の画面に出る） */
 adminRoutes.post("/poster-changes/:id/reject", async (c) => {
-  const body = rejectSchema.safeParse(await c.req.json().catch(() => ({})));
+  const body = await parseBody(c, rejectSchema, {});
   if (!body.success) return c.json({ error: "invalid_request" }, 400);
   const r = await c.env.DB.prepare("UPDATE poster_changes SET status = 'rejected', reject_reason = ?, reviewed_at = ? WHERE id = ? AND status = 'pending'")
     .bind(body.data.reason, nowIso(), c.req.param("id"))
@@ -209,7 +210,7 @@ const getPending = (env: Env, id: string) =>
 
 /** 承認（edits があれば「編集して承認」） */
 adminRoutes.post("/timings/:id/approve", async (c) => {
-  const body = approveSchema.safeParse(await c.req.json().catch(() => ({})));
+  const body = await parseBody(c, approveSchema, {});
   if (!body.success) return c.json({ error: "invalid_request", issues: body.error.issues.map((i) => i.message) }, 400);
   const env = c.env;
   const t = await getPending(env, c.req.param("id"));
@@ -299,7 +300,7 @@ adminRoutes.post("/timings/:id/approve", async (c) => {
 
 /** 却下（理由は任意）。動画は削除する */
 adminRoutes.post("/timings/:id/reject", async (c) => {
-  const body = rejectSchema.safeParse(await c.req.json().catch(() => ({})));
+  const body = await parseBody(c, rejectSchema, {});
   if (!body.success) return c.json({ error: "invalid_request" }, 400);
   const t = await getPending(c.env, c.req.param("id"));
   if (!t || t.status !== "pending") return c.json({ error: "not_pending" }, 409);
@@ -359,13 +360,17 @@ adminRoutes.get("/published", async (c) => {
   return c.json({ items });
 });
 
-/** 非公開にする：一般向けから外し、動画も pending/ に移して /media から見えなくする */
-adminRoutes.post("/timings/:id/hide", async (c) => {
+/**
+ * 非公開にする（hide = true）：一般向けから外し、動画も pending/ に移して /media から見えなくする。
+ * 公開に戻す（hide = false）：動画を public/ に戻す
+ */
+async function setHidden(c: Context<AppEnv>, hide: boolean) {
   const env = c.env;
   const t = await env.DB.prepare("SELECT * FROM timings WHERE id = ? AND status = 'approved'").bind(c.req.param("id")).first<Row>();
   if (!t) return c.json({ error: "not_found" }, 404);
-  if (t.hidden) return c.json({ ok: true });
-  const to = t.video_key.startsWith("public/") ? "pending/" + t.video_key.slice("public/".length) : t.video_key;
+  if (!!t.hidden === hide) return c.json({ ok: true });
+  const [from, dest] = hide ? ["public/", "pending/"] : ["pending/", "public/"];
+  const to = t.video_key.startsWith(from) ? dest + t.video_key.slice(from.length) : t.video_key;
   if (to !== t.video_key) {
     try {
       await copyObject(env, t.video_key, to);
@@ -373,40 +378,20 @@ adminRoutes.post("/timings/:id/hide", async (c) => {
       return c.json({ error: "video_missing" }, 409);
     }
   }
-  const r = await env.DB.prepare("UPDATE timings SET hidden = 1, video_key = ?, updated_at = ? WHERE id = ? AND status = 'approved' AND hidden = 0")
-    .bind(to, nowIso(), t.id)
+  const r = await env.DB.prepare("UPDATE timings SET hidden = ?, video_key = ?, updated_at = ? WHERE id = ? AND status = 'approved' AND hidden = ?")
+    .bind(hide ? 1 : 0, to, nowIso(), t.id, hide ? 0 : 1)
     .run();
   if (!r.meta.changes) return c.json({ error: "conflict" }, 409);
   if (to !== t.video_key) await deleteIfUnused(env, [t.video_key]); // ほかの修正提案が同じ動画を使っていれば残る
   return c.json({ ok: true });
-});
-
-/** 公開に戻す */
-adminRoutes.post("/timings/:id/unhide", async (c) => {
-  const env = c.env;
-  const t = await env.DB.prepare("SELECT * FROM timings WHERE id = ? AND status = 'approved'").bind(c.req.param("id")).first<Row>();
-  if (!t) return c.json({ error: "not_found" }, 404);
-  if (!t.hidden) return c.json({ ok: true });
-  const to = t.video_key.startsWith("pending/") ? "public/" + t.video_key.slice("pending/".length) : t.video_key;
-  if (to !== t.video_key) {
-    try {
-      await copyObject(env, t.video_key, to);
-    } catch {
-      return c.json({ error: "video_missing" }, 409);
-    }
-  }
-  const r = await env.DB.prepare("UPDATE timings SET hidden = 0, video_key = ?, updated_at = ? WHERE id = ? AND status = 'approved' AND hidden = 1")
-    .bind(to, nowIso(), t.id)
-    .run();
-  if (!r.meta.changes) return c.json({ error: "conflict" }, 409);
-  if (to !== t.video_key) await deleteIfUnused(env, [t.video_key]);
-  return c.json({ ok: true });
-});
+}
+adminRoutes.post("/timings/:id/hide", (c) => setHidden(c, true));
+adminRoutes.post("/timings/:id/unhide", (c) => setHidden(c, false));
 
 /** 削除：タイミングと動画を消す（元に戻せない）。投稿にほかのタイミングが残っていなければ投稿ごと消す */
 /** 公開中（非公開を含む）のタイミングの内容を直す：攻撃方法・目印・タイミング・備考（動画はそのまま。docs/DECISIONS.md BD） */
 adminRoutes.post("/timings/:id/edit", async (c) => {
-  const body = timingEditSchema.safeParse(await c.req.json().catch(() => null));
+  const body = await parseBody(c, timingEditSchema);
   if (!body.success) return c.json({ error: "invalid_request", issues: body.error.issues.map((i) => i.message) }, 400);
   const t = await c.env.DB.prepare("SELECT attacker_id, target_id, attack_type FROM timings WHERE id = ? AND status = 'approved'")
     .bind(c.req.param("id"))
@@ -426,7 +411,7 @@ adminRoutes.post("/timings/:id/edit", async (c) => {
 
 /** 公開中のタイミングの投稿者（表示している投稿者）の X の ID を直す（打ち間違い・なりすましの対応） */
 adminRoutes.post("/timings/:id/poster", async (c) => {
-  const body = posterSchema.safeParse(await c.req.json().catch(() => null));
+  const body = await parseBody(c, posterSchema);
   if (!body.success) return c.json({ error: "invalid_request", issues: body.error.issues.map((i) => i.message) }, 400);
   const r = await c.env.DB.prepare(
     "UPDATE submissions SET nickname = ? WHERE id = (SELECT COALESCE(credit_submission_id, submission_id) FROM timings WHERE id = ?)",
@@ -490,7 +475,7 @@ adminRoutes.get("/stats", async (c) => {
 /** 設定（制作者の応援コード・注意事項・このアプリについて） */
 adminRoutes.get("/settings", async (c) => c.json(await getSettings(c.env)));
 adminRoutes.put("/settings", async (c) => {
-  const body = settingsSchema.safeParse(await c.req.json().catch(() => null));
+  const body = await parseBody(c, settingsSchema);
   if (!body.success) return c.json({ error: "invalid_request", issues: body.error.issues.map((i) => i.message) }, 400);
   const now = nowIso();
   const stmts = SETTING_KEYS.filter((k) => body.data[k] !== undefined).map((k) =>

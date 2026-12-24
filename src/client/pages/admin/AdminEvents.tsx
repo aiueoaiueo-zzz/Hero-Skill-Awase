@@ -3,7 +3,7 @@ import type { EventInfo, FeaturedHero } from "../../../shared/types";
 import { api, ApiError, useApi } from "../../lib/api";
 import { useData } from "../../lib/data";
 import { useBootFx } from "../../lib/fx";
-import { toast } from "../../lib/ui";
+import { toast, fmtMd } from "../../lib/ui";
 import { ArmedButton } from "./AdminHeroes";
 import { AdminLayout, adminErrorMessage, pendingTotal } from "./AdminLayout";
 
@@ -12,12 +12,6 @@ type Data = { events: EventInfo[]; featured: FeaturedHero[] };
 /** 日本時間の今日（YYYY-MM-DD） */
 const today = () => new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
 const addDays = (d: string, n: number) => new Date(Date.parse(d + "T00:00:00Z") + n * 86400_000).toISOString().slice(0, 10);
-const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
-/** 2026-11-21 → 11/21（土） */
-const md = (d: string) => {
-  const t = new Date(d + "T00:00:00Z");
-  return `${t.getUTCMonth() + 1}/${t.getUTCDate()}（${WEEK[t.getUTCDay()]}）`;
-};
 const stateOf = (s: string, e: string) => {
   const t = today();
   return t < s ? { label: "予定", cls: "plan" } : t > e ? { label: "終了", cls: "done" } : { label: "表示中", cls: "live" };
@@ -122,7 +116,7 @@ export function AdminEvents() {
                 <div className="evmain">
                   <b>{e.name}</b>
                   <span>
-                    {md(e.startsOn)} 〜 {md(e.endsOn)}
+                    {fmtMd(e.startsOn)} 〜 {fmtMd(e.endsOn)}
                     {e.goal ? `・目標 ${e.goal} タイミング` : ""}
                   </span>
                   <span>
@@ -208,7 +202,7 @@ export function AdminEvents() {
                 <div className="evmain">
                   <b>{heroName(f.heroId)}</b>
                   <span>
-                    {md(f.startsOn)} 〜 {md(f.endsOn)}
+                    {fmtMd(f.startsOn)} 〜 {fmtMd(f.endsOn)}
                   </span>
                 </div>
                 <ArmedButton className="sbtn danger" label="削除" armedLabel="確定" onConfirm={() => run(() => api<Data>(`/api/admin/events/featured/${f.id}`, { method: "DELETE" }), "削除しました")} />

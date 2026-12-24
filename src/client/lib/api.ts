@@ -74,3 +74,6 @@ export function useApi<T>(url: string | null, opts?: { cached?: boolean }) {
   if (state.url === url) return { data: state.data, error: state.error };
   return { data: cached ? cachedData<T>(url) : undefined, error: undefined };
 }
+
+/** 投稿者のページのデータの読み込み先（ランキングから先読みする） */
+export const userUrl = (xid: string) => `/api/users/${encodeURIComponent(xid)}`;

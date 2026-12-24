@@ -1,10 +1,13 @@
 import { useState, type ReactNode } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useData } from "../lib/data";
 import { isXId, normalizeXId } from "../../shared/ranking";
 import { CUE_LABEL, type CueType } from "../../shared/constants";
 import { formatCue } from "../../shared/text";
-import { fmtDate } from "../lib/ui";
+import { fmtDate, fmtYmd } from "../lib/ui";
+import { openShare } from "../lib/share";
+import { shortLink, timingLink, timingShareText } from "../../shared/share";
+import type { AttackType } from "../../shared/constants";
 import { SupportCodeButton } from "./SupportCode";
 import { PostVideo } from "./PostVideo";
 import { UseButton } from "./UseButton";
@@ -12,11 +15,31 @@ import { UseButton } from "./UseButton";
 /** 一般向けの画面の SNS 風カードで使うボタンの動き（docs/DECISIONS.md BZ） */
 export type CardSocial = { share: () => void; fix: () => void };
 
-/** 承認日を yyyy/mm/dd で（例：2026/12/05） */
-function ymd(s: string) {
-  const d = new Date(s);
-  const p = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())}`;
+/** 共有・修正の提案に使うキャラとタイミング */
+type SocialHero = { name: string; slug: string };
+type SocialTiming = { id: string; attackType: AttackType; cueType: CueType; timingText: string; nickname: string | null; supportCode: string | null; shareCode: string | null };
+
+/** 一般向けの画面のカードのボタンの動き（共有シートを開く・修正の提案へ）。詳細・試合モードで同じ */
+export function useTimingSocial() {
+  const nav = useNavigate();
+  const { publicAppUrl } = useData();
+  return (A: SocialHero, T: SocialHero, x: SocialTiming): CardSocial => ({
+    share: () =>
+      openShare({
+        title: `${A.name} → ${T.name}｜ヒロアプ`,
+        text: timingShareText({
+          attacker: A.name,
+          target: T.name,
+          attackType: x.attackType,
+          cueType: x.cueType,
+          timingText: x.timingText,
+          nickname: x.nickname,
+          supportCode: x.supportCode,
+        }),
+        url: x.shareCode ? shortLink(publicAppUrl, x.shareCode) : timingLink(publicAppUrl, A.slug, T.slug, x.id),
+      }),
+    fix: () => nav(`/submit?fix=${x.id}`),
+  });
 }
 
 /** 共有アイコン（□↑） */
@@ -114,7 +137,7 @@ export function TimingCard({ t, num, actions, social, id, flash, className, vide
         <span className="pnum">{num}</span>
         <span className="chip">目印：{CUE_LABEL[t.cueType] || "その他"}</span>
         {/* 一般向け：右上に承認日（yyyy/mm/dd） */}
-        {social && !shut && t.reviewedAt && <span className="sdate">{ymd(t.reviewedAt)}</span>}
+        {social && !shut && t.reviewedAt && <span className="sdate">{fmtYmd(t.reviewedAt)}</span>}
       </div>
       {/* 開いているときも場所はとっておく（開閉でタイミングの枠が動かないように） */}
       {videoFold && <div className="taphint" style={{ visibility: shut ? "visible" : "hidden" }}>タップで表示</div>}

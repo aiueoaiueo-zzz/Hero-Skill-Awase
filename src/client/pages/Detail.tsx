@@ -5,10 +5,9 @@ import type { PairResponse } from "../../shared/types";
 import { blockedAttacks } from "../../shared/hs";
 import { Header } from "../components/Header";
 import { PairView, tabMemory } from "../components/PairView";
-import { shortLink, timingLink, timingShareText } from "../../shared/share";
+import { useTimingSocial } from "../components/TimingCard";
 import { useApi } from "../lib/api";
 import { useData } from "../lib/data";
-import { openShare } from "../lib/share";
 import { PROG, useBootFx } from "../lib/fx";
 
 /** 3. タイミング詳細 */
@@ -21,7 +20,8 @@ export function Detail() {
   );
   const key = `${a}/${t}`;
   const [tab, setTab] = useState<AttackType | undefined>(tabMemory.get(key));
-  const { publicAppUrl, heroes } = useData();
+  const { heroes } = useData();
+  const social = useTimingSocial();
   const { hash } = useLocation();
   // 共有リンク（#t-<タイミングID>）で開いたとき：そのタイミングのタブを開いて、そこまで移動する
   const linkedId = hash.startsWith("#t-")
@@ -81,23 +81,7 @@ export function Detail() {
             知っている方はぜひ投稿してください！
           </>
         }
-        social={(x) => ({
-          share: () =>
-            openShare({
-                  title: `${A!.name} → ${T!.name}｜ヒロアプ`,
-                  text: timingShareText({
-                    attacker: A!.name,
-                    target: T!.name,
-                    attackType: x.attackType,
-                    cueType: x.cueType,
-                    timingText: x.timingText,
-                    nickname: x.nickname,
-                    supportCode: x.supportCode,
-                  }),
-                  url: x.shareCode ? shortLink(publicAppUrl, x.shareCode) : timingLink(publicAppUrl, A!.slug, T!.slug, x.id),
-                }),
-          fix: () => nav(`/submit?fix=${x.id}`),
-        })}
+        social={(x) => social(A!, T!, x)}
       />
       {data && (
         <button className="fab" onClick={() => nav(`/submit?a=${encodeURIComponent(a)}&t=${encodeURIComponent(t)}`)}>

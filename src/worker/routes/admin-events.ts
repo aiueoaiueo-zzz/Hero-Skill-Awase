@@ -5,6 +5,7 @@ import type { AppEnv } from "../env";
 import { finalizeEvent } from "../lib/event-badges";
 import { listEvents } from "../lib/events";
 import { nowIso, ulid } from "../lib/ids";
+import { parseBody } from "../lib/body";
 
 export const adminEventRoutes = new Hono<AppEnv>();
 const bad = (issues: { message: string }[]) => ({ error: "invalid_request", issues: issues.map((i) => i.message) });
@@ -12,7 +13,7 @@ const bad = (issues: { message: string }[]) => ({ error: "invalid_request", issu
 adminEventRoutes.get("/", async (c) => c.json(await listEvents(c.env)));
 
 adminEventRoutes.post("/", async (c) => {
-  const b = eventSchema.safeParse(await c.req.json().catch(() => null));
+  const b = await parseBody(c, eventSchema);
   if (!b.success) return c.json(bad(b.error.issues), 400);
   const v = b.data;
   await c.env.DB.prepare("INSERT INTO events (id, name, starts_on, ends_on, goal, badge_name, tier_low, tier_mid, tier_high, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
@@ -22,7 +23,7 @@ adminEventRoutes.post("/", async (c) => {
 });
 
 adminEventRoutes.put("/:id", async (c) => {
-  const b = eventSchema.safeParse(await c.req.json().catch(() => null));
+  const b = await parseBody(c, eventSchema);
   if (!b.success) return c.json(bad(b.error.issues), 400);
   const v = b.data;
   const r = await c.env.DB.prepare("UPDATE events SET name = ?, starts_on = ?, ends_on = ?, goal = ?, badge_name = ?, tier_low = ?, tier_mid = ?, tier_high = ? WHERE id = ?")
@@ -49,7 +50,7 @@ adminEventRoutes.delete("/:id", async (c) => {
 });
 
 adminEventRoutes.post("/featured", async (c) => {
-  const b = featuredSchema.safeParse(await c.req.json().catch(() => null));
+  const b = await parseBody(c, featuredSchema);
   if (!b.success) return c.json(bad(b.error.issues), 400);
   const v = b.data;
   const hero = await c.env.DB.prepare("SELECT id FROM heroes WHERE id = ?").bind(v.heroId).first();

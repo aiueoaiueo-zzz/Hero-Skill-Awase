@@ -20,6 +20,20 @@ export async function copyText(text: string, done = "コピーしました", fai
   }
 }
 
+const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
+/** 日付（YYYY-MM-DD）を「11/21（土）」に */
+export const fmtMd = (d: string) => {
+  const t = new Date(d + "T00:00:00Z");
+  return `${t.getUTCMonth() + 1}/${t.getUTCDate()}（${WEEK[t.getUTCDay()]}）`;
+};
+
+/** 日時を「2026/12/05」に（ブラウザの時刻で） */
+export const fmtYmd = (s: string) => {
+  const d = new Date(s);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())}`;
+};
+
 export const fmtDate = (s: string | null | undefined) => (s ? new Date(s).toLocaleDateString("ja-JP") : "");
 
 export const fmtSize = (b: number) =>

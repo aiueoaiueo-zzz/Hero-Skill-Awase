@@ -6,12 +6,13 @@ import type { AppEnv } from "../env";
 import { nowIso, ulid } from "../lib/ids";
 import { contactPayload, sendDiscord } from "../lib/notify";
 import { verifyTurnstile } from "../lib/turnstile";
+import { parseBody } from "../lib/body";
 
 /** お問い合わせの送信（ログイン不要。Turnstile 必須） */
 export const contactRoutes = new Hono<AppEnv>();
 
 contactRoutes.post("/contact", async (c) => {
-  const parsed = contactSchema.safeParse(await c.req.json().catch(() => null));
+  const parsed = await parseBody(c, contactSchema);
   if (!parsed.success) return c.json({ error: "invalid_request", issues: parsed.error.issues.map((i) => i.message) }, 400);
   const d = parsed.data;
   if (!(await verifyTurnstile(c.env, c.req.raw, d.turnstileToken))) return c.json({ error: "turnstile_failed" }, 403);
@@ -52,7 +53,7 @@ adminContactRoutes.get("/count", async (c) => {
   return c.json({ open: r?.n ?? 0 });
 });
 adminContactRoutes.put("/:id", async (c) => {
-  const parsed = contactStatusSchema.safeParse(await c.req.json().catch(() => null));
+  const parsed = await parseBody(c, contactStatusSchema);
   if (!parsed.success) return c.json({ error: "invalid_request" }, 400);
   const done = parsed.data.status === "done";
   const r = await c.env.DB.prepare("UPDATE contacts SET status = ?, done_at = ? WHERE id = ?")

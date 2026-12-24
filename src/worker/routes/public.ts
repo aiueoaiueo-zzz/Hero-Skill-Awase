@@ -4,11 +4,11 @@ import { Hono } from "hono";
 import { PRIVATE_SETTING_KEYS } from "../../shared/constants";
 import { badgeFor, eventBadgeKind, eventBadgeLabel, isXId, normalizeXId, type Tiers } from "../../shared/ranking";
 import type { Bootstrap, PairResponse, PublicTiming, RankingResponse, TargetsResponse, UserResponse, UserTiming } from "../../shared/types";
-import type { AppEnv } from "../env";
+import type { AppEnv, Env } from "../env";
 import { heroBySlug, listHeroes } from "../lib/heroes";
 import { mediaUrl } from "../lib/media";
 import { ensureShareCodes, SHARE_CODE_RE } from "../lib/share-code";
-import { computeScores, rankingSummary } from "../lib/ranking";
+import { cachedRankingSummary } from "../lib/ranking";
 import { getSettings } from "../lib/settings";
 
 // 一般向け API：承認済み（status = 'approved'）のタイミングしか返さない（仕様 7-2）
@@ -60,6 +60,12 @@ type TimingRow = {
   uses?: number;
 };
 
+/** 一般向けのタイミングの列（投稿者・👍の数つき）と、そのための結合 */
+const TIMING_COLS = `t.id, t.attack_type, t.cue_type, t.timing_text, t.note, t.video_key, t.reviewed_at, t.share_code,
+            s.nickname, s.support_code,
+            (SELECT COUNT(*) FROM timing_uses u WHERE u.timing_id = t.id) AS uses`;
+const TIMING_FROM = `FROM timings t JOIN submissions s ON s.id = COALESCE(t.credit_submission_id, t.submission_id)`;
+
 publicRoutes.get("/pairs/:attacker/:target", async (c) => {
   const [attacker, target] = await Promise.all([
     heroBySlug(c.env, c.req.param("attacker")),
@@ -67,34 +73,38 @@ publicRoutes.get("/pairs/:attacker/:target", async (c) => {
   ]);
   if (!attacker || !target) return c.json({ error: "not_found" }, 404);
   const { results } = await c.env.DB.prepare(
-    `SELECT t.id, t.attack_type, t.cue_type, t.timing_text, t.note, t.video_key, t.reviewed_at, t.share_code,
-            s.nickname, s.support_code,
-            (SELECT COUNT(*) FROM timing_uses u WHERE u.timing_id = t.id) AS uses
-       FROM timings t JOIN submissions s ON s.id = COALESCE(t.credit_submission_id, t.submission_id)
+    `SELECT ${TIMING_COLS} ${TIMING_FROM}
       WHERE t.attacker_id = ? AND t.target_id = ? AND t.status = 'approved' AND t.hidden = 0
       ORDER BY t.reviewed_at, t.position`,
   )
     .bind(attacker.id, target.id)
     .all<TimingRow>();
+  const timings = await toPublic(c.env, results);
+  return c.json<PairResponse>({ attacker, target, timings });
+});
+
+/** DB の行を一般向けのタイミングにする（共有コードの発行・投稿者のバッジ付き） */
+async function toPublic(env: Env, results: TimingRow[]): Promise<PublicTiming[]> {
   // 共有コードがまだないもの（この機能より前に承認されたもの）は、ここで発行する
   const missing = results.filter((r) => !r.share_code).map((r) => r.id);
   if (missing.length) {
-    const codes = await ensureShareCodes(c.env, missing);
+    const codes = await ensureShareCodes(env, missing);
     for (const r of results) if (!r.share_code) r.share_code = codes.get(r.id) ?? null;
   }
   // 投稿者のバッジ（ランキングの対象の X の ID のときだけ）
-  const { users } = results.some((r) => isXId(normalizeXId(r.nickname))) ? await computeScores(c.env) : { users: new Map() };
+  // バッジは累計のポイントで決まる（集計は 1 分のあいだ使い回す。docs/DECISIONS.md CC）
+  const { users } = results.some((r) => isXId(normalizeXId(r.nickname))) ? await cachedRankingSummary(env) : { users: new Map() };
   const badgeOf = (raw: string | null) => {
     const x = normalizeXId(raw);
     return isXId(x) ? badgeFor(users.get(x.toLowerCase())?.total ?? 0) : null;
   };
-  const timings: PublicTiming[] = results.map((r) => ({
+  return results.map((r) => ({
     id: r.id,
     attackType: r.attack_type,
     cueType: r.cue_type,
     timingText: r.timing_text,
     note: r.note,
-    videoUrl: mediaUrl(c.env, r.video_key)!,
+    videoUrl: mediaUrl(env, r.video_key)!,
     nickname: r.nickname || null,
     badge: badgeOf(r.nickname),
     supportCode: r.support_code || null,
@@ -102,8 +112,7 @@ publicRoutes.get("/pairs/:attacker/:target", async (c) => {
     shareCode: r.share_code,
     uses: r.uses ?? 0,
   }));
-  return c.json<PairResponse>({ attacker, target, timings });
-});
+}
 
 /**
  * 「使った」ボタン（docs/DECISIONS.md BZ）。body：{ client：ブラウザの ID, on：押した／取り消した }。
@@ -124,7 +133,7 @@ publicRoutes.post("/timings/:id/use", async (c) => {
 
 /** ランキング（累計・今月） */
 publicRoutes.get("/ranking", async (c) => {
-  const r = await rankingSummary(c.env);
+  const r = await cachedRankingSummary(c.env);
   return c.json<RankingResponse>(r.view);
 });
 
@@ -141,7 +150,7 @@ publicRoutes.get("/users/:xid", async (c) => {
   if (!isXId(xid)) return c.json({ error: "not_found" }, 404);
   const db = c.env.DB;
   const [r, posts, fixes, heroes, codes, eventBadges] = await Promise.all([
-    rankingSummary(c.env),
+    cachedRankingSummary(c.env),
     db
       .prepare(
         `SELECT t.id, t.attacker_id AS a, t.target_id AS tg, t.attack_type, t.cue_type, t.timing_text, t.reviewed_at AS at

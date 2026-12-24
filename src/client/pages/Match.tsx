@@ -1,16 +1,15 @@
 import { useLayoutEffect, useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router";
+import { Navigate, useParams } from "react-router";
 import type { AttackType } from "../../shared/constants";
 import { hsJudge } from "../../shared/hs";
 import type { Hero, PairResponse } from "../../shared/types";
-import { shortLink, timingLink, timingShareText } from "../../shared/share";
 import { Avatar } from "../components/Avatar";
 import { Header } from "../components/Header";
 import { PairView, tabMemory } from "../components/PairView";
+import { useTimingSocial } from "../components/TimingCard";
 import { useApi } from "../lib/api";
 import { useData } from "../lib/data";
-import { PROG, useBootFx } from "../lib/fx";
-import { openShare } from "../lib/share";
+import { PROG, useBootFx, useHeaderHeight } from "../lib/fx";
 
 /** 試合モードで選べる相手の数 */
 export const MATCH_MAX = 3;
@@ -53,17 +52,8 @@ export function Match() {
     .filter((h): h is Hero => !!h)
     .slice(0, MATCH_MAX);
   const [cur, setCur] = useState(0);
-  // タブはスクロールしてもヘッダーのすぐ下に固定する（ヘッダーの高さを測る）
-  const [top, setTop] = useState(0);
-  useLayoutEffect(() => {
-    const h = document.querySelector("header");
-    if (!h) return;
-    const f = () => setTop(h.getBoundingClientRect().height);
-    f();
-    const ro = new ResizeObserver(f);
-    ro.observe(h);
-    return () => ro.disconnect();
-  }, []);
+  // タブはスクロールしてもヘッダーのすぐ下に固定する
+  const top = useHeaderHeight();
   useBootFx(true);
   // 試合モードの画面を開いている＝試合モードは ON。URL の相手を選んだ状態にしておく
   // （直接開いた・読み込み直したときでも、← で戻ると ON のまま 3 キャラが選ばれている）
@@ -108,8 +98,7 @@ export function Match() {
 
 /** 1 組み合わせ分（中身はいつもの詳細画面と同じ） */
 function MatchPair({ A, T }: { A: Hero; T: Hero }) {
-  const nav = useNavigate();
-  const { publicAppUrl } = useData();
+  const social = useTimingSocial();
   const { data, error } = useApi<PairResponse>(`/api/pairs/${encodeURIComponent(A.slug)}/${encodeURIComponent(T.slug)}`, { cached: true });
   const key = `${A.slug}/${T.slug}`;
   const [tab, setTab] = useState<AttackType | undefined>(tabMemory.get(key));
@@ -135,15 +124,7 @@ function MatchPair({ A, T }: { A: Hero; T: Hero }) {
             知っている方はぜひ投稿してください！
           </>
         }
-        social={(x) => ({
-          share: () =>
-            openShare({
-                  title: `${A.name} → ${T.name}｜ヒロアプ`,
-                  text: timingShareText({ attacker: A.name, target: T.name, attackType: x.attackType, cueType: x.cueType, timingText: x.timingText, nickname: x.nickname, supportCode: x.supportCode }),
-                  url: x.shareCode ? shortLink(publicAppUrl, x.shareCode) : timingLink(publicAppUrl, A.slug, T.slug, x.id),
-                }),
-          fix: () => nav(`/submit?fix=${x.id}`),
-        })}
+        social={(x) => social(A, T, x)}
       />
     </>
   );

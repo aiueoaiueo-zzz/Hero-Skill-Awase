@@ -1,12 +1,7 @@
 import { useNavigate } from "react-router";
 import { useData } from "../lib/data";
 import { Avatar } from "./Avatar";
-
-const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
-const md = (d: string) => {
-  const t = new Date(d + "T00:00:00Z");
-  return `${t.getUTCMonth() + 1}/${t.getUTCDate()}（${WEEK[t.getUTCDay()]}）`;
-};
+import { fmtMd } from "../lib/ui";
 
 /** トップ：開催中のイベントと今週のキャラ（docs/DECISIONS.md AL）。どちらもなければ何も出さない */
 export function EventBox() {
@@ -24,7 +19,7 @@ export function EventBox() {
           <span className="evlive">開催中</span>
           <b className="evname">{event.name}</b>
           <span className="evdate">
-            {md(event.startsOn)}〜{md(event.endsOn)}
+            {fmtMd(event.startsOn)}〜{fmtMd(event.endsOn)}
           </span>
         </div>
       )}
@@ -58,7 +53,7 @@ export function EventBox() {
                 <span>
                   <b>{f.hero!.fullName || f.hero!.name}</b>
                   <small>
-                    {md(f.startsOn)}〜{md(f.endsOn)}
+                    {fmtMd(f.startsOn)}〜{fmtMd(f.endsOn)}
                   </small>
                 </span>
               </button>

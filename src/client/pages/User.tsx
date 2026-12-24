@@ -6,7 +6,7 @@ import type { Hero, UserResponse } from "../../shared/types";
 import { Avatar } from "../components/Avatar";
 import { EventBadge } from "../components/EventBadge";
 import { Header } from "../components/Header";
-import { useApi } from "../lib/api";
+import { useApi, userUrl } from "../lib/api";
 import { useData } from "../lib/data";
 import { PROG, useBootFx } from "../lib/fx";
 import { openShare } from "../lib/share";
@@ -15,7 +15,7 @@ import { copyText, fmtDate } from "../lib/ui";
 /** 投稿者のページ：名刺のようなプロフィールカード・バッジ・マイヒーローと、その人の公開中の合わせ（docs/DECISIONS.md BK） */
 export function User() {
   const { xid = "" } = useParams();
-  const { data, error } = useApi<UserResponse>(`/api/users/${encodeURIComponent(xid)}`);
+  const { data, error } = useApi<UserResponse>(userUrl(xid), { cached: true });
   const { publicAppUrl } = useData();
   useBootFx(!!data || !!error);
 

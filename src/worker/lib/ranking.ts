@@ -2,6 +2,7 @@ import { EVENT_TIER_LABEL, eventBadgeKind, FEATURED_BONUS, POINTS, RANKING_MIN_U
 import type { RankingResponse } from "../../shared/types";
 import type { Env } from "../env";
 import { currentEvent, todayJst } from "./events";
+import { memoize } from "./memo";
 import { getSettings } from "./settings";
 
 // ランキングの集計。投稿は多くないので、毎回データベースから数え直す（保存した集計とずれない）
@@ -152,3 +153,10 @@ export async function rankingSummary(env: Env, now = Date.now()) {
   };
   return { total, month, event: eventMode && event ? { info: event, rows: ev } : null, show, users, excluded, view };
 }
+
+/**
+ * 一般向けの画面で使う集計は、1 分のあいだ使い回す（ランキング・投稿者ページ・合わせのカードのバッジ。docs/DECISIONS.md CC）。
+ * 承認・却下してから一般向けの画面のポイント・バッジ・順位に出るまで、最大 1 分かかる。
+ * 取っておくのは Worker（hs-awase／hs-awase-staging）の中だけ
+ */
+export const cachedRankingSummary = memoize((env: Env) => rankingSummary(env), 60 * 1000);

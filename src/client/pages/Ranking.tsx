@@ -7,12 +7,7 @@ import { Header } from "../components/Header";
 import { NotYet, Podium } from "../components/RankBits";
 import { useApi } from "../lib/api";
 import { PROG, useBootFx } from "../lib/fx";
-
-const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
-const md = (d: string) => {
-  const t = new Date(d + "T00:00:00Z");
-  return `${t.getUTCMonth() + 1}/${t.getUTCDate()}（${WEEK[t.getUTCDay()]}）`;
-};
+import { fmtMd } from "../lib/ui";
 
 /** ▼でたためる枠（イベント期間中の累計ランキング・通常のバッジ。docs/DECISIONS.md BU） */
 function Fold({ title, open, rules, children }: { title: string; open: boolean; rules?: boolean; children: ReactNode }) {
@@ -27,7 +22,7 @@ function Fold({ title, open, rules, children }: { title: string; open: boolean; 
 /** ランキング（イベント期間中はイベントだけ。それ以外は公開にしたもの）と、参加の注意事項・バッジの種類（docs/DECISIONS.md AM） */
 export function Ranking() {
   const nav = useNavigate();
-  const { data, error } = useApi<RankingResponse>("/api/ranking");
+  const { data, error } = useApi<RankingResponse>("/api/ranking", { cached: true });
   // イベント期間中で合わせ賞の設定があるときの段階（下から）
   const ev = data?.mode === "event" ? data.event : null;
   const evTiers = ev?.badgeName ? (["low", "mid", "high"] as const).filter((k) => ev.tiers[k] != null).map((k) => ({ kind: k, min: ev.tiers[k]! })) : [];
@@ -43,7 +38,7 @@ export function Ranking() {
               <p className="bt">
                 {data.event.name} ランキング
                 <small className="rkperiod">
-                  {md(data.event.startsOn)}〜{md(data.event.endsOn)}
+                  {fmtMd(data.event.startsOn)}〜{fmtMd(data.event.endsOn)}
                 </small>
               </p>
               {data.event.rows ? <Podium rows={data.event.rows} /> : <NotYet />}

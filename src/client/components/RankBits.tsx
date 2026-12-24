@@ -4,6 +4,7 @@ import type { Hero, RankRow } from "../../shared/types";
 import { useData } from "../lib/data";
 import { Avatar } from "./Avatar";
 import { EventBadge } from "./EventBadge";
+import { prefetch, userUrl } from "../lib/api";
 
 /** ランキングの一覧（順位・キャラのアイコン・@ID・バッジ・合わせポイント）。アイコンは表彰台と同じ（docs/DECISIONS.md AY・BF） */
 export function RankList({ rows }: { rows: RankRow[] }) {
@@ -14,7 +15,7 @@ export function RankList({ rows }: { rows: RankRow[] }) {
         <li key={r.xId} className={r.rank <= 3 ? `top${r.rank}` : ""}>
           <span className="no">{r.rank}</span>
           <RankIcon xId={r.xId} hero={r.hero ? heroes.find((x) => x.id === r.hero) : undefined} />
-          <Link className="who" to={`/u/${r.xId}`} onClick={(e) => e.stopPropagation()}>
+          <Link className="who" to={`/u/${r.xId}`} onPointerDown={() => prefetch(userUrl(r.xId)).catch(() => {})} onClick={(e) => e.stopPropagation()}>
             @{r.xId}
           </Link>
           {r.badge && (r.badgeKind ? <EventBadge label={r.badge} kind={r.badgeKind} /> : <span className="badge">{r.badge}</span>)}
@@ -39,7 +40,7 @@ export function Podium({ rows }: { rows: RankRow[] }) {
     if (!r) return <div className={`pd pd${k}`} />;
     const h = r.hero ? heroes.find((x) => x.id === r.hero) : undefined;
     return (
-      <Link className={`pd pd${k}`} to={`/u/${r.xId}`}>
+      <Link className={`pd pd${k}`} to={`/u/${r.xId}`} onPointerDown={() => prefetch(userUrl(r.xId)).catch(() => {})}>
         <span className="crown">{k === 1 ? "👑" : ""}</span>
         <span className="pav">{h ? <Avatar hero={h} /> : <b>{r.xId[0]?.toUpperCase()}</b>}</span>
         <span className="pid">@{r.xId}</span>
@@ -69,7 +70,7 @@ export function MiniPodium({ rows }: { rows: RankRow[] }) {
       {rows.slice(0, 3).map((r) => {
         const h = r.hero ? heroes.find((x) => x.id === r.hero) : undefined;
         return (
-          <Link key={r.xId} className={`tr tr${r.rank}`} to={`/u/${r.xId}`} onClick={(e) => e.stopPropagation()}>
+          <Link key={r.xId} className={`tr tr${r.rank}`} to={`/u/${r.xId}`} onPointerDown={() => prefetch(userUrl(r.xId)).catch(() => {})} onClick={(e) => e.stopPropagation()}>
             <span className="trno">{r.rank === 1 ? "👑 1" : r.rank}</span>
             <span className="pav">{h ? <Avatar hero={h} /> : <b>{r.xId[0]?.toUpperCase()}</b>}</span>
             <span className="trtx">

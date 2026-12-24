@@ -294,7 +294,7 @@ header{background:linear-gradient(rgba(251,251,251,.97) 82%,rgba(251,251,251,0))
 
 /* ===== 画面に入ったときの起動演出 ===== */
 .boot{animation:boot .5s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes boot{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-8px)}40%{opacity:1}70%{clip-path:inset(0 0 0 0)}85%{transform:none;filter:brightness(1.6) saturate(0)}100%{filter:none}}
+@keyframes boot{0%{opacity:0;clip-path:inset(-10px 100% -10px -10px);transform:translateX(-8px)}40%{opacity:1}70%{clip-path:inset(-10px -10px -10px -10px)}85%{transform:none;filter:brightness(1.6) saturate(0)}100%{filter:none}}
 header.boot::after{animation:wipe .6s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes wipe{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
 header.boot h1{animation:glitch .5s steps(2) .1s backwards}
@@ -311,7 +311,7 @@ header.boot h1{animation:glitch .5s steps(2) .1s backwards}
 
 /* 固定ボタンの光の走査 */
 .fab{overflow:hidden}
-.fab::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 3.5s ease-in-out 1s infinite}
+.fab::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;z-index:-1;background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 80%);animation:sheen 3.5s ease-in-out 1s infinite}
 @keyframes sheen{0%{left:-60%}35%,100%{left:130%}}
 
 /* 選択中のタブ・種類が切り替わったとき */
@@ -391,7 +391,7 @@ div.av{background:#e9e9e9!important;background-image:none!important;box-shadow:n
 .card div.av{border-bottom:none}
 .vs .side.atk .av{outline:1px dashed var(--void)}
 /* 画面表示の演出：最後に明るさが変わらないように */
-@keyframes boot{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-8px)}40%{opacity:1}70%{clip-path:inset(0 0 0 0)}100%{transform:none}}
+@keyframes boot{0%{opacity:0;clip-path:inset(-10px 100% -10px -10px);transform:translateX(-8px)}40%{opacity:1}70%{clip-path:inset(-10px -10px -10px -10px)}100%{transform:none}}
 .chip.atk{background:#fff4ea}
 /* ===== 調整4：影と枠を中間の濃さに ===== */
 :root{--sh:rgba(0,0,0,.38);--sh-strong:rgba(0,0,0,.45)}
@@ -994,3 +994,39 @@ body:has(.mtabs) header{background:#fbfbfb}
 @keyframes shup{from{transform:translateY(100%)}}
 @keyframes shdown{to{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.sharemodal,.sharemodal .sheet{animation:none!important}}
+
+/* 右上のハンバーガーメニュー（右からスライド） */
+.hamb{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;padding:0}
+.hamb i{display:block;width:20px;height:2.5px;background:#000}
+.drawer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,0);transition:background .25s}
+.drawer.on{background:rgba(0,0,0,.45)}
+.dpanel{position:absolute;top:0;right:0;bottom:0;width:min(82vw,320px);background:#fff;border-left:3px solid #000;box-shadow:-6px 0 0 var(--accent);display:flex;flex-direction:column;overflow-y:auto;transform:translateX(calc(100% + 10px));transition:transform .26s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+.drawer.on .dpanel{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 12px 18px;border-bottom:2px solid #000}
+.dhead b{font-size:15px;letter-spacing:.12em}
+.dpanel a{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid #eee;color:#000;text-decoration:none;font-size:14.5px;font-weight:700}
+.dpanel a.cur{background:#fff4ea;color:#c94f00}
+.dpanel a:active{background:#fff4ea}
+.dpanel .di{width:22px;text-align:center;font-size:16px;flex:none}
+.dpanel .dar{margin-left:auto;color:#999;font-weight:400}
+.dpanel .dfoot{margin-top:auto;padding:16px 18px;font-size:11.5px;color:var(--sub)}
+.dpanel .dfoot a{display:inline;padding:0;border:none;font-size:inherit;font-weight:400;color:var(--accent-t);text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.drawer,.dpanel{transition:none}}
+
+/* 幅の狭いスマホ（320px など）：名前が切れないようにする */
+@media (max-width:359px){
+  /* ランキングの行：合わせ賞は★だけにして、名前の場所を空ける */
+  .ranklist .evb .lb{display:none}
+  .ranklist .evb .st{margin-right:0}
+  .ranklist .badge{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ranklist .who{flex:1 1 auto;min-width:4em}
+  /* トップのランキング 1 位：アイコンの下に名前とポイント */
+  .toprank .tr1{flex-direction:column;gap:3px;padding:16px 4px 6px}
+  .toprank .tr1 .trtx{align-items:center}
+  .toprank .tr1 .pav{width:38px;height:38px}
+  .toprank .tr1 .ppt{font-size:15px}
+}
+
+/* 起動演出：角を切ったボタン（自分の clip-path を持つもの）は、切り抜きで現れる動きを使わない（途中で角が四角になって見えるため） */
+.atabs button.on.boot,.btns .primary.boot,.links button.boot{animation-name:bootcut}
+@keyframes bootcut{0%{opacity:0;transform:translateX(-8px)}40%{opacity:1}100%{transform:none}}
