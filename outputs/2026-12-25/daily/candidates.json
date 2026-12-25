@@ -1,0 +1,222 @@
+[
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000018",
+   "name": "リュウ",
+   "fullName": "リュウ",
+   "slug": "hero-18",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.2
+    }
+   ],
+   "hsAttackTime": 2.2,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 3.5
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000018-b6f3b8dca16d7bf9.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000048",
+   "name": "忠信",
+   "fullName": "佐藤四郎兵衛忠信",
+   "slug": "hero-48",
+   "ngAttacks": [
+    "hs",
+    "normal",
+    "action"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 8.4
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000048-7f89b744160ea5ab.jpg"
+  },
+  "timing": {
+   "id": "01M7JARREXJWKNTYZDDVQYSAK5",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "首を回し始めた瞬間",
+   "note": "中距離当て",
+   "videoUrl": "/media/public/01M7JARJT2AY8HB8E5B9SVGAQE.mp4",
+   "nickname": "noppo_pan34",
+   "badge": "レジェンド",
+   "supportCode": "C-GPnz",
+   "reviewedAt": "2026-11-16T15:56:31.581Z",
+   "shareCode": "8zjdb6",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000100",
+   "name": "タココ",
+   "fullName": "オクトバリ･ニャル･タココ",
+   "slug": "hero-104",
+   "ngAttacks": [],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.95
+    }
+   ],
+   "hsAttackTime": 2.95,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.67
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000100-facd6e3566a29ba9.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000092",
+   "name": "セイバー",
+   "fullName": "セイバー",
+   "slug": "hero-96",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 7.36
+    }
+   ],
+   "hsAttackTime": 7.36,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 10
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 1,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000092-02e60bf72897df30.jpg"
+  },
+  "timing": {
+   "id": "01M957ABD3D1A2N9YK15X8DBS9",
+   "attackType": "hs",
+   "cueType": "time",
+   "timingText": "HS発動から5秒後",
+   "note": "8本目合わせ(最長)",
+   "videoUrl": "/media/public/01M957A62H4VARAGASDG7M9RN7.mp4",
+   "nickname": "COFFEESan17",
+   "badge": "レジェンド",
+   "supportCode": null,
+   "reviewedAt": "2026-12-07T05:37:35.134Z",
+   "shareCode": "3v4mt3",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000078",
+   "name": "シノン",
+   "fullName": "シノン",
+   "slug": "hero-82",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 1.43
+    }
+   ],
+   "hsAttackTime": 1.43,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "gunner",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000078-f045deec6887e694.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000022",
+   "name": "13",
+   "fullName": "13 † サーティーン †",
+   "slug": "hero-22",
+   "ngAttacks": [
+    "hs",
+    "normal"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 5.5
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "gunner",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000022-31577105c6111cec.jpg"
+  },
+  "timing": {
+   "id": "01M9R58XM3YZHFMJ3VQVCM7TQ5",
+   "attackType": "hs",
+   "cueType": "voice",
+   "timingText": "HS発動時のボイスを言い切ったタイミング",
+   "note": "動画だとちょっとギリギリなので合わせだけをするなら言い切る前でも持続があるので大丈夫なのかなと思います",
+   "videoUrl": "/media/public/01M9R58T8Y68EPRAGHT15X6DYP.mp4",
+   "nickname": null,
+   "badge": null,
+   "supportCode": "C-Vqve",
+   "reviewedAt": "2026-12-14T17:31:17.508Z",
+   "shareCode": "758dys",
+   "uses": 0
+  }
+ }
+]
