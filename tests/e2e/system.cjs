@@ -48,6 +48,7 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
   console.log("■ トップ");
   await go("/");
   ok((await p.$$(".hgrid a, .hgrid button, .grid a, .hcard").then((x) => x.length)) > 0 || (await p.$$eval("input.search", (e) => e.length)) === 1, "キャラ一覧と検索欄がある");
+  ok((await p.$$(".tlbox")).length === 0, "HSタイムラインの枠はない");
   ok((await p.$$(".infob")).length === 0 && (await p.$$(".hamb")).length === 1, "右上はメニューボタンだけ");
   const ev = await p.$$eval(".evdate", (e) => e.map((x) => x.textContent));
   ok(ev.every((t) => t.split("〜").every((d) => MD.test(d))), `イベントの日付の形 ${ev.join(" ") || "（イベントなし）"}`);
@@ -57,7 +58,7 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
   await p.click(".hamb");
   await p.waitForTimeout(400);
   const items = await p.$$eval(".dpanel a", (e) => e.map((a) => [a.getAttribute("href"), a.textContent.trim(), a.className]));
-  ok(items.map((x) => x[0]).join(" ") === "/ /ranking /submit /about /status /operator /terms /contact https://yagitools.cloudfree.jp/compas-deck/", "項目と順番");
+  ok(items.map((x) => x[0]).join(" ") === "/ /timeline /ranking /submit /about /status /operator /terms /contact https://yagitools.cloudfree.jp/compas-deck/", "項目と順番");
   ok(items[0][2].includes("cur"), "今いるページ（ホーム）の色が変わる");
   ok(await p.evaluate(() => document.body.style.overflow === "hidden"), "開いている間は後ろをスクロールしない");
   await p.mouse.click(20, 400); // 暗いところ
@@ -69,7 +70,7 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
   await p.click('.dhead button[aria-label="閉じる"]');
   await p.waitForTimeout(450);
   ok((await p.$$(".drawer")).length === 0, "✕で閉じる");
-  for (const [to, sel] of [["/about", ".about, .box"], ["/status", "main, .box, .empty, input"], ["/operator", ".about, .box"], ["/terms", ".about, .box"], ["/contact", "textarea, form, .box"], ["/ranking", ".box, .empty"], ["/submit", "form, .box, .pick, input, select"]]) {
+  for (const [to, sel] of [["/about", ".about, .box"], ["/status", "main, .box, .empty, input"], ["/operator", ".about, .box"], ["/terms", ".about, .box"], ["/contact", "textarea, form, .box"], ["/ranking", ".box, .empty"], ["/submit", "form, .box, .pick, input, select"], ["/timeline", ".tlcard, .empty"]]) {
     await p.click(".hamb");
     await p.waitForTimeout(300);
     await p.click(`.dpanel a[href="${to}"]`);
@@ -78,13 +79,12 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
   }
   await p.click(".hamb");
   await p.waitForTimeout(300);
-  ok((await p.$eval(".dpanel a.cur", (a) => a.getAttribute("href"))) === "/submit", "投稿画面では「投稿する」の色が変わる");
-  ok((await p.$$('.dpanel a[href="/timeline"]')).length === 0, "HSタイムラインはまだメニューに無い");
+  ok((await p.$eval(".dpanel a.cur", (a) => a.getAttribute("href"))) === "/timeline", "タイムラインでは「HSタイムライン」の色が変わる");
   await p.keyboard.press("Escape");
   await p.waitForTimeout(450);
   ok((await p.$$(".drawer")).length === 0, "Esc で閉じる");
 
-  console.log("■ 先読み（メニューを開いた時点で、ランキングを読み始める）");
+  console.log("■ 先読み（メニューを開いた時点で、ランキングと HSタイムラインを読み始める）");
   {
     const p2 = await ctx.newPage();
     await p2.goto(BASE + "/about");
@@ -93,8 +93,15 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
     p2.on("request", (r) => r.url().includes("/api/") && seen.push(new URL(r.url()).pathname + new URL(r.url()).search));
     await p2.click(".hamb");
     await p2.waitForTimeout(1500);
-    ok(seen.includes("/api/ranking"), `メニューを開くと読み始める ${JSON.stringify(seen)}`);
+    ok(seen.includes("/api/ranking") && seen.includes("/api/timeline?n=8&order=random"), `メニューを開くと読み始める ${JSON.stringify(seen)}`);
     seen.length = 0;
+    await p2.click('.dpanel a[href="/timeline"]');
+    await p2.waitForSelector(".tlcard");
+    await p2.waitForTimeout(500);
+    ok(!seen.some((u) => u.startsWith("/api/timeline?")), `タイムラインを開いても読み直さない ${JSON.stringify(seen)}`);
+    seen.length = 0;
+    await p2.click(".hamb");
+    await p2.waitForTimeout(300);
     await p2.click('.dpanel a[href="/ranking"]');
     await p2.waitForSelector(".box, .empty");
     await p2.waitForTimeout(500);
@@ -133,11 +140,11 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
   ok(/^\/submit$/.test(path()) && /fix=/.test(p.url()), "「修正を提案」で投稿画面へ（fix=）");
 
   console.log("■ 共有用の短いリンク");
-  const pt = (await (await p.request.get(`${BASE}/api/pairs/${A}/${T[0]}`)).json()).timings.at(-1);
-  if (pt?.shareCode) {
-    await go(`/s/${pt.shareCode}`);
+  const tl = await (await p.request.get(BASE + "/api/timeline?n=1")).json();
+  if (tl.items[0]?.shareCode) {
+    await go(`/s/${tl.items[0].shareCode}`);
     await p.waitForTimeout(1500);
-    ok(p.url().includes(`#t-${pt.id}`) && (await p.$$(`#t-${pt.id}`)).length === 1, "/s/<コード> でそのタイミングが開く");
+    ok(p.url().includes(`#t-${tl.items[0].id}`) && (await p.$$(`#t-${tl.items[0].id}`)).length === 1, "/s/<コード> でそのタイミングが開く");
   }
 
   console.log("■ 試合モード");
@@ -155,21 +162,88 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
     }
   }
 
-  console.log("■ 下に固定するボタン");
+  console.log("■ HSタイムライン");
+  await go("/timeline");
+  await p.waitForSelector(".tlcard");
+  ok((await p.$eval(".tltabs .on", (e) => e.textContent)) === "おすすめ", "最初はおすすめ");
+  for (const y of [0, 900, 2500]) {
+    await p.evaluate((y) => window.scrollTo(0, y), y);
+    await p.waitForTimeout(400);
+    const g = await geo(".tltabs");
+    ok(Math.abs(g.tt - g.hb) <= 1.5, `スクロール ${y}：タブがヘッダーのすぐ下（${g.tt.toFixed(1)} / ${g.hb.toFixed(1)}）`);
+  }
+  ok(await p.evaluate(() => getComputedStyle(document.querySelector(".tltabs")).backgroundColor !== "rgba(0, 0, 0, 0)"), "タブの後ろは透けない");
+  ok((await p.$$(".tlcard .pnum")).length === 0, "カードに番号は出さない");
   const fabPos = async () =>
     p.evaluate(() => {
       const r = document.querySelector(".fab").getBoundingClientRect();
-      return { right: Math.round(window.innerWidth - r.right), bottom: Math.round(window.innerHeight - r.bottom), left: Math.round(r.left) };
+      const col = document.getElementById("root").getBoundingClientRect();
+      return { right: Math.round(window.innerWidth - r.right), colRight: Math.round(window.innerWidth - col.right), bottom: Math.round(window.innerHeight - r.bottom), left: Math.round(r.left), vw: window.innerWidth };
     });
-  await go(`/h/${A}/${T[0]}`);
   const fp = await fabPos();
-  ok(Math.abs(fp.left - fp.right) <= 1 && fp.bottom >= 14 && fp.bottom <= 30, `「＋ この組み合わせを投稿」は下の真ん中（左 ${fp.left}px・右 ${fp.right}px・下から ${fp.bottom}px）`);
+  ok(Math.abs(fp.left - fp.right) <= 1 && fp.bottom >= 14 && fp.bottom <= 30, `「＋ 投稿する」は下の真ん中（左 ${fp.left}px・右 ${fp.right}px・下から ${fp.bottom}px）`);
+
+  const ids = await (await p.request.get(BASE + "/api/timeline")).json();
+  const n0 = (await p.$$(".tlcard")).length;
+  for (let i = 0; i < 6; i++) {
+    await p.mouse.wheel(0, 5000);
+    await p.waitForTimeout(900);
+  }
+  const n1 = (await p.$$(".tlcard")).length;
+  ok(ids.ids.length <= 8 ? n1 === n0 : n1 > n0, `下までスクロールすると続きを読む（${n0} → ${n1}／全 ${ids.ids.length} 件）`);
+  await go("/timeline");
+  await p.click(".tltabs button:nth-child(2)");
+  await p.waitForTimeout(1500);
+  const firstNew = await p.$eval(".tlcard .tlpair", (a) => a.getAttribute("href"));
+  ok(firstNew.endsWith(`#t-${ids.ids[0]}`), "新着の先頭は、いちばん新しく承認されたもの");
+  const dates = await p.$$eval(".tlcard .sdate", (e) => e.map((x) => x.textContent));
+  ok(dates.every((d, i) => i === 0 || d <= dates[i - 1]), "新着は新しい順");
+  // 少し下まで見てから詳細へ行き、戻ると同じタブ・同じ位置
+  // （押すキャラ部分は画面の中に入れておく。見えていないものを押すと、ブラウザがそこまでスクロールしてしまう）
+  const link = await p.evaluateHandle(() => [...document.querySelectorAll(".tlcard .tlpair")].find((a) => a.getBoundingClientRect().top + window.scrollY > 1200));
+  await link.evaluate((a) => a.scrollIntoView({ block: "center" }));
+  await p.waitForTimeout(500);
+  const y0 = await p.evaluate(() => window.scrollY);
+  ok(y0 > 500, `少し下までスクロールした（${y0}）`);
+  await link.click();
+  await p.waitForTimeout(1500);
+  ok(path().startsWith("/h/") && (await p.$$(".entry")).length > 0, "キャラ部分を押すと詳細へ");
+  await p.goBack();
+  await p.waitForTimeout(1500);
+  const y1 = await p.evaluate(() => window.scrollY);
+  ok((await p.$eval(".tltabs .on", (e) => e.textContent)) === "新着", "戻ると新着のタブのまま");
+  ok(Math.abs(y1 - y0) < 40, `戻ると同じ位置（${y0} → ${y1}）`);
+  // タブを切り替えて戻ると、それぞれのタブの位置に戻る
+  await p.click(".tltabs button:nth-child(1)");
+  await p.waitForTimeout(1500);
+  ok((await p.evaluate(() => window.scrollY)) < 5, "おすすめに切り替えると先頭から");
+  await p.evaluate(() => window.scrollTo(0, 700));
+  await p.waitForTimeout(500);
+  await p.click(".tltabs button:nth-child(2)");
+  await p.waitForTimeout(800);
+  const y2 = await p.evaluate(() => window.scrollY);
+  ok(Math.abs(y2 - y1) < 40, `新着に戻すと新着の位置（${y1} → ${y2}）`);
+  await p.click(".tltabs button:nth-child(1)");
+  await p.waitForTimeout(800);
+  const y3 = await p.evaluate(() => window.scrollY);
+  ok(Math.abs(y3 - 700) < 40, `おすすめに戻すとおすすめの位置（700 → ${y3}）`);
+  // おすすめをもう一度押すと先頭へ
+  await p.click(".tltabs button:nth-child(1)");
+  await p.waitForTimeout(1200);
+  await p.evaluate(() => window.scrollTo(0, 800));
+  await p.click(".tltabs button:nth-child(1)");
+  await p.waitForTimeout(1200);
+  ok((await p.evaluate(() => window.scrollY)) < 5 && (await p.$$(".tlcard")).length > 0, "おすすめをもう一度押すと先頭から（混ぜ直し）");
 
   console.log("■ パソコンの幅");
   await p.setViewportSize({ width: 1280, height: 900 });
-  await go(`/h/${A}/${T[0]}`);
+  await go("/timeline");
+  await p.evaluate(() => window.scrollTo(0, 900));
+  await p.waitForTimeout(400);
+  const gd = await geo(".tltabs");
+  ok(Math.abs(gd.tt - gd.hb) <= 1.5, "タブがヘッダーのすぐ下");
   const fd = await fabPos();
-  ok(Math.abs(fd.left - fd.right) <= 1, `「＋ この組み合わせを投稿」は下の真ん中（左 ${fd.left}px・右 ${fd.right}px）`);
+  ok(Math.abs(fd.left - fd.right) <= 1, `「＋ 投稿する」は下の真ん中（左 ${fd.left}px・右 ${fd.right}px）`);
   await p.click(".hamb");
   await p.waitForTimeout(400);
   const pw = await p.$eval(".dpanel", (e) => e.getBoundingClientRect());
@@ -213,11 +287,9 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
     ok(dated.length > 0 && dated.every((t) => t.split("〜").map((s) => s.replace(/・.*/, "").trim()).every((d) => MD.test(d))), `イベント：日付の形 ${dated.join(" / ") || "（イベントなし）"}`);
     if (expectEv) ok(dated.some((t) => t.startsWith(expectEv.replace("〜", " 〜 "))), "イベント：作ったイベントの日付が正しい");
     // 非公開にする → 公開に戻す
-    const ta = A,
-      tt = T[0];
-    const pairIds = async () => (await (await p.request.get(`${BASE}/api/pairs/${ta}/${tt}`)).json()).timings.map((x) => x.id);
-    const t = (await (await p.request.get(`${BASE}/api/pairs/${ta}/${tt}`)).json()).timings.at(-1);
-    const order0 = await pairIds();
+    const t = (await (await p.request.get(BASE + "/api/timeline?n=1")).json()).items[0];
+    const ta = slug[t.attackerId],
+      tt = slug[t.targetId];
     const TYPES = ["hs", "normal", "action", "card", "other"];
     const openEdit = async () => {
       await go(`/admin/published/h/${ta}/${tt}`);
@@ -229,12 +301,14 @@ const MD = /^\d{1,2}\/\d{1,2}（[日月火水木金土]）$/;
     await p.waitForTimeout(500);
     await p.click("button:has-text('非公開にする')");
     await p.waitForTimeout(1500);
-    ok(!(await pairIds()).includes(t.id), "公開中：「非公開にする」で一般向けから消える");
+    let pub = await (await p.request.get(BASE + "/api/timeline")).json();
+    ok(!pub.ids.includes(t.id), "公開中：「非公開にする」で一般向けから消える");
     await openEdit();
     await p.waitForTimeout(500);
     await p.click("button:has-text('公開に戻す')");
     await p.waitForTimeout(1500);
-    ok((await pairIds()).join() === order0.join(), "公開中：「公開に戻す」で元の場所に戻る");
+    pub = await (await p.request.get(BASE + "/api/timeline")).json();
+    ok(pub.ids[0] === t.id, "公開中：「公開に戻す」で元の場所に戻る");
   }
 
   ok(errs.length === 0, `画面のエラーなし ${errs.length ? JSON.stringify(errs) : ""}`);

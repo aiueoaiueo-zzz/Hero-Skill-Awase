@@ -1,0 +1,183 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { ATTACK_LABEL } from "../../shared/constants";
+import { blockedAttacks } from "../../shared/hs";
+import type { Hero, TimelineItem, TimelineResponse } from "../../shared/types";
+import { Avatar } from "../components/Avatar";
+import { Header } from "../components/Header";
+import { TimingCard, useTimingSocial } from "../components/TimingCard";
+import { api, prefetch } from "../lib/api";
+import { useData } from "../lib/data";
+import { PROG, useBootFx, useHeaderHeight } from "../lib/fx";
+import { firstUrl, fresh, memory, PAGE, type Feed, type Tab } from "../lib/timeline";
+
+const TABS: [Tab, string][] = [
+  ["random", "おすすめ"],
+  ["new", "新着"],
+];
+
+/** HS タイムライン：公開中の合わせを、おすすめ（ランダム）と新着（承認の新しい順）で流す */
+export function Timeline() {
+  const nav = useNavigate();
+  const { heroes } = useData();
+  const social = useTimingSocial();
+  const [tab, setTab] = useState<Tab>(memory.tab);
+  const [feed, setFeed] = useState<Feed | undefined>(() => fresh(memory.tab));
+  const [error, setError] = useState(false);
+  // おすすめのタブをもう一度押したとき、混ぜ直すための番号
+  const [round, setRound] = useState(0);
+  const busy = useRef(false);
+  // タブはスクロールしてもヘッダーのすぐ下に固定する
+  const top = useHeaderHeight();
+  const feedRef = useRef(feed);
+  feedRef.current = feed;
+
+  // 最初の読み込み（id の一覧と先頭の何件か）
+  useEffect(() => {
+    memory.tab = tab;
+    const kept = fresh(tab);
+    if (kept) {
+      setFeed(kept);
+      return;
+    }
+    setFeed(undefined);
+    let alive = true;
+    // 先読みしたものがあれば使う。おすすめの混ぜ直し（もう一度押した）は、先読みを使わずに読み直す
+    const load = round > 0 && tab === "random" ? api<TimelineResponse>(`${firstUrl(tab)}&r=${round}`) : (prefetch(firstUrl(tab)) as Promise<TimelineResponse>);
+    load.then(
+      (r) => {
+        if (!alive) return;
+        const f: Feed = { at: Date.now(), order: r.ids, items: r.items, scroll: 0 };
+        memory.feeds[tab] = f;
+        setFeed(f);
+      },
+      () => alive && setError(true),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [tab, round]);
+
+  // 続きを読む（下の端が見えたら）
+  const more = useCallback(async () => {
+    const f = feedRef.current;
+    if (!f || busy.current) return;
+    const loaded = new Set(f.items.map((x) => x.id));
+    // 読み込んだ件数（非公開になって返ってこなかったものも含める）の続きから
+    const start = f.order.findIndex((id, i) => i >= f.items.length && !loaded.has(id));
+    const next = start < 0 ? [] : f.order.slice(start, start + PAGE);
+    if (!next.length) return;
+    busy.current = true;
+    try {
+      const { items } = await api<{ items: TimelineItem[] }>(`/api/timeline/items?ids=${next.join(",")}`);
+      // 返ってこなかったもの（非公開になったなど）は一覧から外す
+      const got = new Set(items.map((x) => x.id));
+      const order = f.order.filter((id) => !next.includes(id) || got.has(id));
+      const nf = { ...f, order, items: [...f.items, ...items] };
+      if (memory.feeds[tab] === f) memory.feeds[tab] = nf;
+      setFeed(nf);
+    } catch {
+      setError(true);
+    } finally {
+      busy.current = false;
+    }
+  }, [tab]);
+
+  const end = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = end.current;
+    if (!el) return;
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && more(), { rootMargin: "800px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [more, feed]);
+
+  // 戻ってきたときは前の位置へ（画面の切り替えで先頭に戻されたあとに動かす）
+  const restored = useRef(false);
+  // 位置を戻し終わるまでは、スクロールの位置を覚えない（先頭に戻されたときの 0 で上書きしない）
+  const hold = useRef(true);
+  useEffect(() => {
+    if (restored.current || !feed) return;
+    restored.current = true;
+    const y = feed.scroll;
+    requestAnimationFrame(() => {
+      if (y > 0) window.scrollTo(0, y);
+      hold.current = false;
+    });
+  }, [feed]);
+  // 位置はスクロールのたびに覚える（画面を閉じるときに読むと、次の画面がすぐ出たときに、動いたあとの位置を覚えてしまう）
+  useEffect(() => {
+    const save = () => {
+      if (hold.current) return;
+      const f = memory.feeds[memory.tab];
+      if (f) f.scroll = window.scrollY;
+    };
+    window.addEventListener("scroll", save, { passive: true });
+    return () => window.removeEventListener("scroll", save);
+  }, []);
+
+  useBootFx(!!feed || error);
+  const byId = new Map(heroes.map((h) => [h.id, h]));
+  const rows = (feed?.items ?? [])
+    .map((x) => ({ x, A: byId.get(x.attackerId), T: byId.get(x.targetId) }))
+    .filter((r): r is { x: TimelineItem; A: Hero; T: Hero } => !!r.A && !!r.T && !blockedAttacks(r.A, r.T).has(r.x.attackType));
+  const left = feed ? feed.order.length > feed.items.length : false;
+
+  const pick = (t: Tab) => {
+    if (t === tab) {
+      // 同じタブをもう一度押したら、先頭へ（おすすめは混ぜ直す）
+      window.scrollTo(0, 0);
+      if (t === "random") {
+        delete memory.feeds.random;
+        setRound((n) => n + 1);
+      }
+      return;
+    }
+    const cur = memory.feeds[tab];
+    if (cur) cur.scroll = window.scrollY;
+    hold.current = true;
+    restored.current = false;
+    setTab(t);
+    window.scrollTo(0, 0);
+  };
+
+  return (
+    <>
+      <Header title="HSタイムライン" sub="みんなが投稿した合わせ" back="/" prog={PROG.other} />
+      <div className="tabs tltabs" style={{ top }}>
+        {TABS.map(([k, l]) => (
+          <button key={k} className={k === tab ? "on" : ""} onClick={() => pick(k)}>
+            {l}
+          </button>
+        ))}
+      </div>
+      {error && !feed && <div className="empty">読み込みに失敗しました</div>}
+      {feed && !rows.length && !left && <div className="empty">まだ公開中の合わせはありません</div>}
+      {rows.map(({ x, A, T }) => (
+        <TimingCard
+          key={x.id}
+          t={x}
+          num={0}
+          className="tlcard"
+          head={
+            <Link className="tlpair" to={`/h/${A.slug}/${T.slug}#t-${x.id}`} onPointerDown={() => prefetch(`/api/pairs/${encodeURIComponent(A.slug)}/${encodeURIComponent(T.slug)}`).catch(() => {})}>
+              <Avatar hero={A} />
+              <b>{A.name}</b>
+              <span className="ar">▶</span>
+              <Avatar hero={T} />
+              <b>{T.name}</b>
+              <span className="atk">{ATTACK_LABEL[x.attackType]}</span>
+            </Link>
+          }
+          social={social(A, T, x)}
+        />
+      ))}
+      <div ref={end} className="tlend">
+        {feed && left ? "読み込み中…" : feed && rows.length ? "すべて表示しました" : ""}
+      </div>
+      <button className="fab" onClick={() => nav("/submit")}>
+        ＋ 投稿する
+      </button>
+    </>
+  );
+}

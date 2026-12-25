@@ -995,6 +995,16 @@ body:has(.mtabs) header{background:#fbfbfb}
 @keyframes shdown{to{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.sharemodal,.sharemodal .sheet{animation:none!important}}
 
+/* HS タイムライン（/timeline のページ） */
+.tltabs{position:sticky;z-index:4;padding:4px 0 8px;margin:0 0 8px;background:#fbfbfb}
+body:has(.tltabs) header{background:#fbfbfb}
+.tlcard .tlpair{display:flex;align-items:center;gap:6px;margin:-2px 0 8px;padding-bottom:8px;border-bottom:1px dashed var(--line);font-size:13.5px;color:inherit;text-decoration:none}
+.tlcard .tlpair .av{width:32px;height:32px;border:1px solid #000;flex:none;font-size:9px}
+.tlcard .tlpair b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tlcard .tlpair .ar{color:#ff6a00;font-size:11px;margin:0 2px;flex:none}
+.tlcard .tlpair .atk{margin-left:auto;flex:none;font-size:10.5px;padding:2px 6px;border:1px solid #000;background:#fff4ea;white-space:nowrap}
+.tlend{padding:18px 0 90px;text-align:center;font-size:12px;color:var(--sub)}
+
 /* 右上のハンバーガーメニュー（右からスライド） */
 .hamb{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;padding:0}
 .hamb i{display:block;width:20px;height:2.5px;background:#000}
@@ -1014,6 +1024,8 @@ body:has(.mtabs) header{background:#fbfbfb}
 @media (prefers-reduced-motion:reduce){.drawer,.dpanel{transition:none}}
 
 /* 幅の狭いスマホ（320px など）：名前が切れないようにする */
+/* HSタイムラインのキャラ：入りきらないときは攻撃方法を次の行へ */
+.tlcard .tlpair{flex-wrap:wrap;row-gap:6px}
 @media (max-width:359px){
   /* ランキングの行：合わせ賞は★だけにして、名前の場所を空ける */
   .ranklist .evb .lb{display:none}
