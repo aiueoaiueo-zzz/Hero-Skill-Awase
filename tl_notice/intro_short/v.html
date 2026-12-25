@@ -1,0 +1,73 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/dela-gothic-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/chakra-petch/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#st{position:absolute;inset:0;background:url(bg.jpg) center/cover;font-family:"Zen Kaku Gothic New";font-weight:900;overflow:hidden}
+#win{position:absolute;left:0;right:0;top:500px;bottom:120px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 40px);mask-image:linear-gradient(transparent 0,#000 40px)}
+#win{perspective:2400px;z-index:1}
+#phone{position:absolute;left:0;top:0;width:421px;height:934px;transform-origin:0 0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:62px;backface-visibility:hidden}
+.front{transform:translateZ(.5px);background:#0c0c0e;padding:14px;box-shadow:inset 0 0 0 4px #56636e,inset 0 0 0 6px #1a1f24}
+.back{background:linear-gradient(160deg,#4d6a74,#2c3f47)!important;transform:translateZ(-46.7px) rotateY(180deg);background:linear-gradient(135deg,#3b3b42,#1b1b20);box-shadow:inset 0 0 0 3px #55555c;display:flex;align-items:center;justify-content:center}
+.back img{width:150px;opacity:.9}
+.back .cam{position:absolute;right:34px;top:34px;width:96px;height:178px;border-radius:48px;background:#3e5761;box-shadow:inset 0 0 0 2px #6d8791}
+.back .cam i{position:absolute;left:12px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#0e1a22 32%,#000 55%,#56636e 60%,#20282e 72%)}
+.back .cam i:nth-child(1){top:12px}.back .cam i:nth-child(2){top:94px}
+.sl{position:absolute;inset:0;border-radius:62px;background:#2f3a44;box-shadow:inset 0 0 0 2px #56636e}
+.pu{position:absolute;background:#f2f2f2;z-index:6;opacity:0}
+.pr{position:absolute;z-index:6;background-size:393px 852px;opacity:0}
+.scr{position:relative;width:393px;height:906px;border-radius:50px;overflow:hidden;background:#fff}
+.sbar{position:absolute;left:0;top:0;width:393px;height:54px;background:#fbfbfb;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 52px;font-family:-apple-system,"Helvetica Neue",sans-serif;font-weight:600;font-size:17px}
+.island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;background:#000;border-radius:20px;z-index:5}
+.web{position:absolute;left:0;top:54px;width:393px;height:852px}
+.web img{position:absolute;left:0;top:0;width:393px;height:852px}
+.tap{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.5);border:5px solid #ff6a00;z-index:8;opacity:0}
+.fs{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(7px);z-index:9;opacity:0}
+.hl{position:absolute;border:6px solid #ff2d55;border-radius:12px;box-shadow:0 0 0 3px #fff;z-index:7;opacity:0}
+.cap{position:absolute;left:0;right:0;text-align:center;z-index:20;opacity:0}
+.stepno{display:inline-block;font-family:"Dela Gothic One";font-weight:400;font-size:46px;background:#ffe14a;border:5px solid #000;box-shadow:6px 6px 0 #000;padding:2px 24px;transform:rotate(-3deg)}
+.head{display:inline-block;margin-top:20px;background:#fff;border:6px solid #000;box-shadow:10px 10px 0 #000;font-size:64px;padding:10px 34px}
+.head b{color:#ff6a00}
+.sub{display:inline-block;margin-top:20px;font-size:38px;color:#fff;background:#000;padding:6px 24px}
+.big{font-family:"Dela Gothic One";font-weight:400;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:12px 12px 0 #000;font-size:190px;line-height:1.1}
+.tag{display:inline-block;background:#000;color:#ff6a00;font-family:"Chakra Petch";font-weight:700;font-size:40px;letter-spacing:.12em;padding:6px 24px}
+.band{display:inline-block;background:#000;color:#fff;font-size:52px;padding:10px 34px}.band b{font-family:"Chakra Petch";color:#ffe14a;font-size:64px;margin:0 4px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:120px;background:#000;display:flex;align-items:center;gap:20px;padding:0 44px;z-index:30;color:#fff}
+.foot img{width:76px;height:76px}.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:44px;color:#ff6a00}.foot .url{font-family:"Chakra Petch";font-weight:700;font-size:34px}
+</style></head><body><div id="st">
+<div id="win"><div id="phone"><div class="sl" style="transform:translateZ(-2.1px)"></div><div class="sl" style="transform:translateZ(-4.2px)"></div><div class="sl" style="transform:translateZ(-6.3px)"></div><div class="sl" style="transform:translateZ(-8.4px)"></div><div class="sl" style="transform:translateZ(-10.5px)"></div><div class="sl" style="transform:translateZ(-12.6px)"></div><div class="sl" style="transform:translateZ(-14.7px)"></div><div class="sl" style="transform:translateZ(-16.8px)"></div><div class="sl" style="transform:translateZ(-18.9px)"></div><div class="sl" style="transform:translateZ(-21.0px)"></div><div class="sl" style="transform:translateZ(-23.1px)"></div><div class="sl" style="transform:translateZ(-25.2px)"></div><div class="sl" style="transform:translateZ(-27.3px)"></div><div class="sl" style="transform:translateZ(-29.4px)"></div><div class="sl" style="transform:translateZ(-31.5px)"></div><div class="sl" style="transform:translateZ(-33.6px)"></div><div class="sl" style="transform:translateZ(-35.7px)"></div><div class="sl" style="transform:translateZ(-37.8px)"></div><div class="sl" style="transform:translateZ(-39.9px)"></div><div class="sl" style="transform:translateZ(-42.0px)"></div><div class="sl" style="transform:translateZ(-44.1px)"></div><div class="sl" style="transform:translateZ(-46.2px)"></div><div class="face front"><div class="scr"><div class="sbar"><span>17:00</span><span>●●● ▮</span></div><div class="island"></div><div class="web"><img id="scr" src="s/home.png"><div id="scl" style="position:absolute;left:0;top:0;width:393px;height:852px;overflow:hidden;opacity:0;background:#fff"><img id="body" src="s/tl_body.png" style="position:absolute;left:0;top:127px;width:393px;height:4200px"><img src="s/tl_top.png" style="position:absolute;left:0;top:0;width:393px;height:127px"></div><div class="pu" id="pu"></div><div class="pr" id="pr"></div><div class="hl" id="hl"></div><div class="tap" id="tap"></div><div class="fs" id="fs"></div></div></div><div class="face back"><div class="cam"><i></i><i></i></div><img src="icon-512.png"></div></div></div>
+</div>
+<div class="cap" id="c0" style="top:200px"><div class="tag">NEW FEATURE</div><div class="big" style="margin-top:18px;font-size:132px;white-space:nowrap">HSタイムライン</div><div class="sub" style="font-size:44px;margin-top:24px">みんなが投稿した合わせを、どんどん見られる！</div></div>
+<div class="cap" id="c1" style="top:150px"><div class="stepno">POINT 1</div><br><div class="head">右上の <b>≡</b> からひらく</div><br><div class="sub">メニューの「HSタイムライン」をタップ</div></div>
+<div class="cap" id="c2" style="top:150px"><div class="stepno">POINT 2</div><br><div class="head">合わせが<b>次々</b>流れてくる</div><br><div class="sub">下にスクロールするだけ</div></div>
+<div class="cap" id="c3" style="top:150px"><div class="stepno">POINT 3</div><br><div class="head"><b>おすすめ</b>と<b>新着</b>を切り替え</div><br><div class="sub">新しく承認された合わせは「新着」で</div></div>
+<div class="cap" id="c4" style="top:150px"><div class="stepno">POINT 4</div><br><div class="head">気になったら、そのまま詳しく</div><br><div class="sub">キャラ → キャラ を押すと、その合わせの画面へ</div></div>
+<div class="cap" id="c6" style="top:200px"><div class="big" style="font-size:132px;white-space:nowrap">HSタイムライン</div><div class="band" style="margin-top:26px"><b>12/26</b>（土）<b>17:00</b> 公開！</div><br><div class="sub" style="margin-top:24px;font-size:42px">みんなの合わせを、どんどん見よう♪</div></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url">hs-awase.cmps.workers.dev</span></div>
+</div><script>
+const M={"hamb": {"x": 333, "y": 17.5, "w": 44, "h": 44}, "tlrow": {"x": 76, "y": 127, "w": 317, "h": 55}, "tabNew": {"x": 210.5, "y": 81, "w": 166.5, "h": 38}, "tabRec": {"x": 16, "y": 81, "w": 190.5, "h": 38}, "topH": 127, "full": 11930, "cards": [{"y": 135, "h": 656.609375}, {"y": 805.609375, "h": 746.03125}, {"y": 1565.640625, "h": 683.0625}, {"y": 2262.703125, "h": 682.015625}, {"y": 2958.71875, "h": 655.34375}, {"y": 3628.0625, "h": 683.0625}], "pair": {"x": 34, "y": 148, "w": 328, "h": 41}, "href": "https://hs-awase-staging.cmps.workers.dev/h/hero-104/hero-13#t-01MAHAW84R7BN8Q3K3VP5TFHBR", "detailUrl": "https://hs-awase-staging.cmps.workers.dev/h/hero-104/hero-13#t-01MAHAW84R7BN8Q3K3VP5TFHBR"};
+const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const K=[[0, 1.3, 196, 453, 540, 2300, 35, -540, -25], [2.0, 1.15, 196, 453, 540, 830, 0, 0, 0], [2.6, 2.1, 196, 200, 540, 620, 0, 0, 0], [6.4, 2.1, 196, 200, 540, 620, 0, 0, 0], [7.0, 1.7, 196, 440, 540, 1000, 0, 0, 0], [12.2, 1.7, 196, 440, 540, 1000, 0, 0, 0], [12.7, 2.4, 196, 110, 540, 640, 0, 0, 0], [15.8, 2.4, 196, 110, 540, 640, 0, 0, 0], [16.3, 2.0, 196, 330, 540, 700, 0, 0, 0], [19.0, 2.0, 196, 330, 540, 700, 0, 0, 0], [19.5, 1.4, 196, 453, 540, 880, 0, 0, 0], [21.5, 1.4, 196, 453, 540, 880, 0, 0, 0]];
+function cam(t){let i=0;while(i<K.length-1&&K[i+1][0]<=t)i++;const a=K[i],b=K[Math.min(i+1,K.length-1)];if(a===b||t<=a[0])return a;const u=(a[0]===0?(t=>1-Math.pow(1-t,3)):E)((t-a[0])/(b[0]-a[0]));return a.map((v,j)=>v+(b[j]-v)*u);}
+const SCR=[[0,'home'],[4.15,'menu'],[5.55,'tl'],[14.15,'tl_new'],[17.65,'detail']];
+const c=b=>({x:b.x+b.w/2,y:b.y+b.h/2});
+const BX={};
+const TAPS=[[4.0,c(M.hamb),M.hamb],[5.4,c(M.tlrow),M.tlrow],[14.0,c(M.tabNew),M.tabNew],[17.5,c(M.pair),M.pair]];
+const HLS=[[3.0,4.0,M.hamb],[4.5,5.4,M.tlrow],[13.0,14.0,{x:16,y:81,w:361,h:38}],[16.5,17.5,M.pair]];
+const CAP=[['c0',0.2,2.0],['c1',2.5,6.4],['c2',6.9,12.2],['c3',12.6,15.8],['c4',16.2,19.0],['c6',19.5,21.6]];
+const fade=(t,a,b,d=.25)=>t<a-d||t>b+d?0:t<a?(t-(a-d))/d:t>b?1-(t-b)/d:1;const $=i=>document.getElementById(i);let cur='';
+const SC0=7.5,SC1=12.0,DIST=2950;window.render=t=>{const sl=$('scl');const on=t>=5.55&&t<12.35;sl.style.opacity=on?1:0;const u=Math.min(1,Math.max(0,(t-SC0)/(SC1-SC0)));$('body').style.transform=`translateY(${-DIST*E(u)}px)`;const [_,s,fx,fy,cx,cy,rx,ry,rz]=cam(t);$('phone').style.transform=`translate3d(${cx}px,${cy}px,0) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${ry}deg) scale(${s}) translate(${-(fx+14)}px,${-(fy+14+54)}px)`;
+ let n='m1';for(const [a,k] of SCR)if(t>=a)n=k;if(n!==cur){$('scr').src='s/'+n+'.png';cur=n;}
+ const tp=$('tap'),fs=$('fs');tp.style.opacity=0;fs.style.opacity=0;
+ const pr=$('pr'),pu=$('pu');pr.style.opacity=0;pu.style.opacity=0;
+ for(const [a,pt,bx] of TAPS){
+  const d=t<a-0.04||t>a+0.26?0:t<a?(t-(a-0.04))/0.04:t<a+0.12?1:1-(t-a-0.12)/0.14;
+  if(d>0&&bx){pr.style.backgroundImage=`url(${$('scr').src})`;pr.style.backgroundPosition=`${-bx.x}px ${-bx.y}px`;for(const e of [pr,pu]){e.style.left=bx.x+'px';e.style.top=bx.y+'px';e.style.width=bx.w+'px';e.style.height=bx.h+'px';}pu.style.opacity=1;pr.style.opacity=1;pr.style.transform=`translate(${3*d}px,${3*d}px) scale(${1-0.04*d})`;pr.style.filter=`brightness(${1-0.12*d})`;}const u=(t-a)/0.45;if(u>=0&&u<1){tp.style.left=pt.x+'px';tp.style.top=pt.y+'px';tp.style.opacity=.85*(1-u);tp.style.transform=`scale(${.5+u})`;}
+  if(t>=a-.15&&t<=a+.3){const o=t<a?(t-(a-.15))/.15:t<a+.12?1:1-(t-a-.12)/.18;fs.style.left=(pt.x+4)+'px';fs.style.top=(pt.y+6)+'px';fs.style.opacity=.8*o;}}
+ const hl=$('hl');hl.style.opacity=0;for(const [a,b,r] of HLS){const o=fade(t,a,b,.2);if(o>0){hl.style.left=(r.x-6)+'px';hl.style.top=(r.y-6)+'px';hl.style.width=(r.w+12)+'px';hl.style.height=(r.h+12)+'px';hl.style.opacity=o*(.75+.25*Math.sin(t*12));}}
+ for(const [id,a,b] of CAP){const o=fade(t,a,b,.25);const e=$(id);e.style.opacity=o;e.style.transform=`translateY(${-30*(1-o)}px)`;}};
+render(0);document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);
+</script></body></html>
