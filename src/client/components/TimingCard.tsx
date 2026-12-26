@@ -19,7 +19,7 @@ export type CardSocial = { share: () => void; fix: () => void };
 type SocialHero = { name: string; slug: string };
 type SocialTiming = { id: string; attackType: AttackType; cueType: CueType; timingText: string; nickname: string | null; supportCode: string | null; shareCode: string | null };
 
-/** 一般向けの画面のカードのボタンの動き（共有シートを開く・修正の提案へ）。詳細・試合モードで同じ */
+/** 一般向けの画面のカードのボタンの動き（共有シートを開く・修正の提案へ）。詳細・試合モード・HS タイムラインで同じ */
 export function useTimingSocial() {
   const nav = useNavigate();
   const { publicAppUrl } = useData();
@@ -109,7 +109,7 @@ export function Who({ nickname, supportCode, badge }: { nickname: string | null;
 }
 
 /** 詳細画面のタイミングカード（試作版 pointCard を移植） */
-export function TimingCard({ t, num, actions, social, id, flash, className, videoFold }: { t: TimingCardData; num: number; actions?: ReactNode; social?: CardSocial; id?: string; flash?: boolean; className?: string; videoFold?: boolean }) {
+export function TimingCard({ t, num, actions, social, id, flash, className, videoFold, head }: { t: TimingCardData; num: number; actions?: ReactNode; social?: CardSocial; id?: string; flash?: boolean; className?: string; videoFold?: boolean; /** カードのいちばん上に出すもの（HS タイムラインのキャラの組み合わせ） */ head?: ReactNode }) {
   // 試合モード：目印・タイミング・備考だけを出し、カードのタップで動画・投稿者・ボタンを開閉する（三角は出さない。docs/DECISIONS.md BV）
   const [open, setOpen] = useState(false);
   const shut = videoFold && !open;
@@ -133,8 +133,10 @@ export function TimingCard({ t, num, actions, social, id, flash, className, vide
           : undefined
       }
     >
+      {head}
       <div className="thead">
-        <span className="pnum">{num}</span>
+        {/* 番号（0 のときは出さない：HS タイムライン） */}
+        {num > 0 && <span className="pnum">{num}</span>}
         <span className="chip">目印：{CUE_LABEL[t.cueType] || "その他"}</span>
         {/* 一般向け：右上に承認日（yyyy/mm/dd） */}
         {social && !shut && t.reviewedAt && <span className="sdate">{fmtYmd(t.reviewedAt)}</span>}
