@@ -1,0 +1,235 @@
+[
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000080",
+   "name": "うら",
+   "fullName": "鬼ヶ式 うら",
+   "slug": "hero-84",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 5
+    }
+   ],
+   "hsAttackTime": 5,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 8
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000080-fa2d14cef7a48fdc.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000033",
+   "name": "モノクマ",
+   "fullName": "モノクマ",
+   "slug": "hero-33",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.3
+    }
+   ],
+   "hsAttackTime": 2.3,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "HS成功時",
+     "sec": 9.2
+    },
+    {
+     "label": "HS失敗時",
+     "sec": 7
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000033-e4338d7361c2496b.jpg"
+  },
+  "timing": {
+   "id": "01M7JN8AFQ81HZRBAYRAPMCZ6E",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "ロケットの拘束具を投げる瞬間",
+   "note": "おしおき失敗時",
+   "videoUrl": "/media/public/01M7JN868GXKF0CP5Y5GVV5N5K.mp4",
+   "nickname": "noppo_pan34",
+   "badge": "レジェンド",
+   "supportCode": "C-GPnz",
+   "reviewedAt": "2026-11-16T17:23:53.882Z",
+   "shareCode": "vbf8m4",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000081",
+   "name": "コラプス",
+   "fullName": "コラプス",
+   "slug": "hero-85",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 4.66
+    }
+   ],
+   "hsAttackTime": 4.66,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.66
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "attacker",
+   "hsAttackImportance": 2,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000081-ceaac05441e0b795.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000045",
+   "name": "ギルガメッシュ",
+   "fullName": "ギルガメッシュ",
+   "slug": "hero-45",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 8.55
+    }
+   ],
+   "hsAttackTime": 8.55,
+   "hsAttackLabel": "",
+   "hsDamageDuration": 1.88,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 10
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "gunner",
+   "hsAttackImportance": 2,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000045-571f29eef243e867.jpg"
+  },
+  "timing": {
+   "id": "01M8RZR2K51R417M06CX5JRW4E",
+   "attackType": "card",
+   "cueType": "motion",
+   "timingText": "右腕を下ろしきった瞬間",
+   "note": null,
+   "videoUrl": "/media/public/01M8RZQZ1XNTMQJWWNW3C0VHZP.mp4",
+   "nickname": null,
+   "badge": null,
+   "supportCode": null,
+   "reviewedAt": "2026-12-01T16:57:40.214Z",
+   "shareCode": "ysxper",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000050",
+   "name": "芥川",
+   "fullName": "芥川 龍之介",
+   "slug": "hero-54",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.7
+    }
+   ],
+   "hsAttackTime": 2.7,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.57,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 5.73
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "gunner",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000050-6924bc5b8412ccaa.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000100",
+   "name": "タココ",
+   "fullName": "オクトバリ･ニャル･タココ",
+   "slug": "hero-104",
+   "ngAttacks": [],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.95
+    }
+   ],
+   "hsAttackTime": 2.95,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.67
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000100-facd6e3566a29ba9.jpg"
+  },
+  "timing": {
+   "id": "01M8C6YSXKNFKY3G189X304XZC",
+   "attackType": "hs",
+   "cueType": "voice",
+   "timingText": "逃げるご準備は宜しくて？(約1.5秒後)",
+   "note": null,
+   "videoUrl": "/media/public/01M8C6YAF98GY4B7ZCX42FHY16.mp4",
+   "nickname": "nemu0203_",
+   "badge": "レジェンド",
+   "supportCode": "C-qvOu",
+   "reviewedAt": "2026-11-26T15:25:35.464Z",
+   "shareCode": "9z59wb",
+   "uses": 0
+  }
+ }
+]
