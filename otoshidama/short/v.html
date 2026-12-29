@@ -1,0 +1,133 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/dela-gothic-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/chakra-petch/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Zen Kaku Gothic New";font-weight:900;color:#000;background:linear-gradient(160deg,#ff8a2e 0%,#ff7a1e 45%,#ff6d12 100%)}
+#dots{position:absolute;inset:-40px;background:radial-gradient(rgba(255,255,255,.22) 3.5px,transparent 4.5px) 0 0/40px 40px}
+.deco{position:absolute;border-radius:50%;border:12px solid rgba(255,255,255,.16)}
+.cf{position:absolute;width:16px;height:30px;border-radius:3px;opacity:.85;z-index:3}
+.e{position:absolute;z-index:6;opacity:0;will-change:transform}
+.tag{left:50%;top:300px;background:#111;color:#ffe033;font-family:"Chakra Petch";font-weight:700;font-size:44px;letter-spacing:.12em;padding:8px 30px 4px;white-space:nowrap}
+.ttl{left:50%;top:420px;text-align:center;font-family:"Dela Gothic One";font-weight:400;font-size:150px;line-height:1.12;white-space:nowrap;color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill;text-shadow:2px 2px 0 #111,4px 4px 0 #111,6px 6px 0 #111,8px 8px 0 #111,10px 10px 0 #111,12px 12px 0 #111,14px 14px 0 #111}
+.env{width:420px;filter:drop-shadow(12px 12px 0 #111)}
+.envw{left:50%;top:860px}
+.band{left:50%;background:#111;color:#fff;font-size:56px;padding:16px 44px;white-space:nowrap;box-shadow:10px 10px 0 rgba(0,0,0,.25)}
+.band em{font-style:normal;color:#ffd23a}
+.box{left:50%;background:#fff;border:8px solid #111;box-shadow:18px 18px 0 #111;text-align:center;white-space:nowrap}
+.date{top:760px;padding:40px 50px 46px}
+.date .a{font-size:52px;color:#555}
+.date .d{font-family:"Chakra Petch";font-weight:700;font-size:150px;line-height:1.05;color:#e0262d}
+.date .d span{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:60px;color:#111}
+.date .w{font-style:normal;color:#111;font-size:70px;display:block;line-height:1}
+.yen{top:720px;padding:40px 70px 30px}
+.yen .a{font-size:58px;line-height:1.3}
+.yen .a small{display:block;font-size:44px;color:#555}
+.yen .n{font-family:"Chakra Petch";font-weight:700;font-size:330px;line-height:.95;color:#e0262d}
+.yen .n span{font-family:"Zen Kaku Gothic New";font-size:130px}
+.chip{left:50%;width:840px;background:#111;color:#fff;border:6px solid #111;box-shadow:14px 14px 0 rgba(0,0,0,.3);text-align:center;padding:18px 0 24px}
+.chip .a{font-size:46px;color:#ffd23a}
+.chip .b{font-size:96px;line-height:1.1}
+.chip .b span{font-family:"Chakra Petch";font-weight:700;font-size:118px}
+.rule{top:720px;width:920px;text-align:left;padding:40px 54px 44px}
+.rule h3{display:inline-block;background:#ff6a00;color:#fff;font-size:48px;padding:4px 24px;border:4px solid #111;margin-bottom:20px}
+.rule li{list-style:none;font-size:56px;line-height:1.7;padding-left:70px;position:relative;opacity:0}
+.rule li:before{content:"✓";position:absolute;left:0;color:#ff6a00}
+.gift{top:760px;padding:46px 60px 50px}
+.gift .a{font-size:52px;line-height:1.5}
+.gift .b{font-size:84px;margin-top:14px}
+.gift .b em{font-style:normal;color:#e0262d}
+.bonus{left:50%;top:800px;width:940px;background:#d9262c;color:#fff;border:8px solid #111;box-shadow:18px 18px 0 #111;text-align:center;padding:70px 30px 50px}
+.bonus .a{font-size:54px}
+.bonus .b{font-size:84px;margin-top:10px;line-height:1.25}
+.bonus .b em{font-style:normal;color:#ffe033}
+.bonus .b span{font-family:"Chakra Petch";font-weight:700;font-size:100px}
+.k{left:50%;background:#ffe033;color:#111;border:7px solid #111;font-family:"Dela Gothic One";font-weight:400;font-size:84px;padding:10px 34px;box-shadow:10px 10px 0 #111;z-index:9}
+.foot{position:absolute;left:0;right:0;bottom:0;height:140px;background:#111;color:#fff;display:flex;align-items:center;gap:20px;white-space:nowrap;padding:0 40px;z-index:7}
+.foot img{width:84px;height:84px;border-radius:12px;border:4px solid #fff}
+.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:52px;color:#ff6a00}
+.foot .url2{font-family:"Chakra Petch";font-weight:700;font-size:36px}
+.spk{position:absolute;z-index:9;filter:drop-shadow(0 0 10px rgba(255,255,255,.9)) drop-shadow(0 0 22px rgba(255,220,80,.8))}
+.stp{left:50%;top:560px;font-family:"Chakra Petch";font-weight:700;font-size:44px;color:#fff;background:#111;padding:6px 26px;letter-spacing:.1em}
+#s1,#s2,#s3,#s4,#s5,#b1,#date,#yen,#c1,#c2,#c3,#rule,#gift,#k,#bonus{margin-top:110px}
+#b1{margin-top:0}
+</style></head><body><div id="c">
+<div id="dots"></div>
+<div class="deco" style="left:640px;top:140px;width:520px;height:520px"></div>
+<div class="deco" style="left:-200px;top:1400px;width:520px;height:520px"></div>
+<div id="cfs"></div>
+<!-- S0 -->
+<div class="e tag" id="tag">NEW YEAR CHALLENGE</div>
+<div class="e ttl" id="ttl">お年玉<br>チャレンジ</div>
+<div class="e envw" id="env"><svg class="env" viewBox="0 0 200 280"><defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset="1" stop-color="#c3141c"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".4" stop-color="#ffd23a"/><stop offset=".7" stop-color="#e9a00c"/><stop offset="1" stop-color="#fff0a0"/></linearGradient></defs>
+<rect x="6" y="6" width="188" height="268" rx="14" fill="url(#r)" stroke="#111" stroke-width="8"/>
+<path d="M6 70 L100 128 L194 70" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M6 20 Q6 6 20 6 L180 6 Q194 6 194 20 L194 70 L100 128 L6 70Z" fill="#e0262d" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="100" cy="122" r="22" fill="url(#gd)" stroke="#111" stroke-width="6"/>
+<text x="100" y="208" text-anchor="middle" font-family="Dela Gothic One" font-size="44" fill="url(#gd)" stroke="#111" stroke-width="3" paint-order="stroke">お年玉</text>
+<path d="M30 238 h140" stroke="url(#gd)" stroke-width="6"/></svg></div>
+<div class="e band" id="b0" style="top:1400px">合わせを投稿して、<em>お年玉</em>をもらおう！</div>
+<!-- S1 date -->
+<div class="e stp" id="s1">PERIOD</div>
+<div class="e band" id="b1" style="top:1480px">期間は<em>1週間</em>だけ！</div>
+<div class="e box date" id="date"><div class="a">開催期間</div><div class="d">1/1<span>（金）</span></div><i class="w">〜</i><div class="d">1/7<span>（木）</span></div></div>
+<!-- S2 yen -->
+<div class="e stp" id="s2">REWARD</div>
+<div class="e box yen" id="yen"><div class="a"><small>審査を通った合わせ</small>1件につき</div><div class="n"><b id="yn">10</b><span>円</span></div></div>
+<!-- S3 chips -->
+<div class="e stp" id="s3">RULE</div>
+<div class="e chip" id="c1" style="top:680px"><div class="a">1人</div><div class="b">最大<span>500</span>円</div></div>
+<div class="e chip" id="c2" style="top:960px"><div class="a">企画全体で</div><div class="b"><span>3</span>万円まで</div></div>
+<div class="e chip" id="c3" style="top:1240px"><div class="a">なくなり次第終了</div><div class="b">早い者勝ち！</div></div>
+<!-- S4 rule -->
+<div class="e stp" id="s4">HOW TO JOIN</div>
+<div class="e box rule" id="rule"><h3>参加の条件</h3><ul><li id="l1">合わせの投稿に<br>XID をのせる</li><li id="l2">のせた XID が<br>有効であること</li></ul></div>
+<!-- S5 gift -->
+<div class="e stp" id="s5">GIFT</div>
+<div class="e box gift" id="gift"><div class="a">企画終了後、<br>投稿にのせた XID へ</div><div class="b"><em>giftee</em> でお届け！</div></div>
+<!-- S6 bonus -->
+<div class="e k" id="k" style="top:640px">さらに！</div>
+<div class="e bonus" id="bonus"><div class="a">このポストを<br>フォロー＆リポストで</div><div class="b">抽選<span>3</span>名に<br><em>giftee <span>500</span>円分</em></div></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url2">hs-awase.cmps.workers.dev</span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+// confetti
+const cols=["#fff","#fff3a0","#ffd23a","#d9262c","#111"];let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+const CF=[];for(let i=0;i<34;i++){const d=document.createElement('div');d.className='cf';d.style.background=cols[i%5];$('cfs').appendChild(d);CF.push({d,x:rnd()*1080,y:rnd()*2000,v:120+rnd()*160,s:rnd()*6,w:40+rnd()*60,rot:rnd()*360})}
+const E=x=>1-Math.pow(1-x,3), B=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const cl=x=>Math.max(0,Math.min(1,x));
+// [id, in, out, type, extra]
+const S=[
+ ['tag',0.2,4.0,'down'],['ttl',0.4,4.0,'pop'],['env',0.9,4.0,'drop'],['b0',1.6,4.0,'up'],
+ ['s1',4.2,7.4,'down'],['b1',4.3,7.4,'up'],['date',4.6,7.4,'pop'],
+ ['s2',7.6,10.6,'down'],['yen',7.8,10.6,'pop'],
+ ['s3',10.8,14.2,'down'],['c1',11.0,14.2,'left'],['c2',11.7,14.2,'right'],['c3',12.4,14.2,'left'],
+ ['s4',14.4,17.4,'down'],['rule',14.6,17.4,'pop'],
+ ['s5',17.6,19.6,'down'],['gift',17.8,19.6,'pop'],
+ ['k',19.8,99,'pop',-8],['bonus',19.9,99,'up'],
+];
+function render(t){
+ $('dots').style.transform=`translate(${(t*20)%40}px,${(t*20)%40}px)`;
+ for(const c of CF){const y=((c.y+t*c.v)%2100)-100;c.d.style.transform=`translate(${c.x+Math.sin(t*1.5+c.s)*c.w/2}px,${y}px) rotate(${c.rot+t*140}deg)`}
+ for(const [id,a,b,ty,rz] of S){const el=$(id);const p=cl((t-a)/0.4),q=cl((t-(b-0.3))/0.3);
+  if(t<a||t>b){el.style.opacity=0;continue}
+  let tx='-50%',ty2=0,sc=1,o=Math.min(p*1.5,1)*(1-q),rot=rz||0;
+  if(ty=='pop'){sc=0.4+0.6*B(p)} else if(ty=='down'){ty2=-60*(1-E(p))} else if(ty=='up'){ty2=80*(1-E(p))}
+  else if(ty=='drop'){ty2=-500*(1-B(p));rot=-8+Math.sin(t*2.2)*4}
+  else if(ty=='left'){tx=`calc(-50% - ${700*(1-E(p))}px)`} else if(ty=='right'){tx=`calc(-50% + ${700*(1-E(p))}px)`}
+  sc*=1-0.06*q;
+  el.style.opacity=o;el.style.transform=`translate(${tx},${ty2}px) scale(${sc}) rotate(${rot}deg)`;
+ }
+ // yen count
+ const yp=cl((t-8.0)/0.6);$('yn').textContent=Math.round(10*E(yp));
+ const yb=t>8.6&&t<10.6?1+0.05*Math.sin((t-8.6)*8)*Math.exp(-(t-8.6)*2):1;$('yn').style.display='inline-block';$('yn').style.transform=`scale(${yb})`;
+ $('l1').style.opacity=cl((t-15.1)/0.3);$('l2').style.opacity=cl((t-15.8)/0.3);
+ // bonus pulse
+ if(t>20.6){const s=1+0.03*Math.sin((t-20.6)*6);$('bonus').style.transform=`translate(-50%,0) scale(${s})`}
+}
+document.fonts.ready.then(()=>{render(0);document.body.dataset.ready=1});
+</script></body></html>
