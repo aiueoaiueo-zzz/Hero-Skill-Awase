@@ -1,0 +1,69 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/dela-gothic-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/chakra-petch/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1536px;height:2048px;overflow:hidden}
+.card{position:relative;width:1536px;height:2048px;overflow:hidden;font-family:"Zen Kaku Gothic New";font-weight:900;color:#000;
+ background:radial-gradient(rgba(255,255,255,.22) 3.5px,transparent 4.5px) 0 0/40px 40px,linear-gradient(160deg,#ff8a2e 0%,#ff7a1e 45%,#ff6d12 100%)}
+.deco{position:absolute;border-radius:50%;border:12px solid rgba(255,255,255,.16)}
+.tag{position:absolute;left:56px;top:56px;z-index:6;background:#111;color:#ffe033;font-family:"Chakra Petch";font-weight:700;font-size:50px;letter-spacing:.12em;padding:8px 34px 4px}
+.title{position:absolute;left:0;right:12px;top:150px;z-index:6;text-align:center;font-family:"Dela Gothic One";font-weight:400;font-size:176px;line-height:1.15;white-space:nowrap;color:#fff;-webkit-text-stroke:18px #111;paint-order:stroke fill;text-shadow:2px 2px 0 #111,4px 4px 0 #111,6px 6px 0 #111,8px 8px 0 #111,10px 10px 0 #111,12px 12px 0 #111,14px 14px 0 #111,16px 16px 0 #111;transform:scaleY(1.05);transform-origin:50% 0}
+.sub{position:absolute;left:50%;top:420px;transform:translateX(-50%);z-index:8;background:#111;color:#fff;font-size:54px;padding:14px 44px;white-space:nowrap;box-shadow:10px 10px 0 rgba(0,0,0,.25)}
+.sub em{font-style:normal;color:#ffd23a}
+.main{position:absolute;left:96px;right:96px;top:566px;height:340px;z-index:6;background:#fff;border:8px solid #111;box-shadow:18px 18px 0 #111;display:flex;align-items:center;padding-left:390px}
+.env{position:absolute;left:50px;top:-40px;width:270px;transform:rotate(-8deg);filter:drop-shadow(10px 10px 0 #111)}
+.main .l{font-size:64px;line-height:1.1}
+.main .l small{display:block;font-size:46px;color:#555;margin-bottom:6px}
+.main .n{font-family:"Chakra Petch";font-weight:700;font-size:260px;line-height:.9;color:#e0262d;margin-left:20px;letter-spacing:-.02em}
+.main .u{font-size:110px;color:#e0262d;align-self:flex-end;margin-bottom:76px}
+.chips{position:absolute;left:96px;right:96px;top:946px;z-index:6;display:flex;gap:30px}
+.chip{flex:1;background:#111;color:#fff;border:6px solid #111;box-shadow:12px 12px 0 rgba(0,0,0,.3);text-align:center;padding:14px 0 18px}
+.chip .a{font-size:40px;color:#ffd23a}
+.chip .b{font-size:72px;line-height:1.15}
+.chip .b span{font-family:"Chakra Petch";font-weight:700;font-size:86px}
+.rule{position:absolute;left:96px;right:96px;top:1172px;z-index:6;background:#fff;border:7px solid #111;box-shadow:16px 16px 0 #111;padding:22px 50px 22px}
+.rule h3{display:inline-block;background:#ff6a00;color:#fff;font-size:42px;padding:4px 22px;border:4px solid #111;margin-bottom:14px}
+.rule li{list-style:none;font-size:48px;line-height:1.42;padding-left:56px;position:relative}
+.rule li:before{content:"✓";position:absolute;left:0;color:#ff6a00}
+.rule .g{margin-top:16px;padding-top:16px;border-top:4px dashed #bbb;font-size:42px;line-height:1.45}
+.rule .g b{color:#e0262d}
+.bonus{position:absolute;left:96px;right:96px;top:1652px;z-index:8;background:#d9262c;color:#fff;border:7px solid #111;box-shadow:16px 16px 0 #111;padding:22px 40px 20px;text-align:center}
+.bonus .k{position:absolute;left:-30px;top:-52px;transform:rotate(-8deg);background:#ffe033;color:#111;border:6px solid #111;font-family:"Dela Gothic One";font-weight:400;font-size:62px;padding:10px 22px;box-shadow:8px 8px 0 #111}
+.bonus .a{font-size:46px}
+.bonus .b{font-size:60px;margin-top:4px;white-space:nowrap}
+.bonus .b em{font-style:normal;color:#ffe033}
+.bonus .b span{font-family:"Chakra Petch";font-weight:700;font-size:72px}
+.spk{position:absolute;z-index:9;filter:drop-shadow(0 0 10px rgba(255,255,255,.9)) drop-shadow(0 0 22px rgba(255,220,80,.8))}
+.cf{position:absolute;z-index:3;width:18px;height:34px;border-radius:3px;opacity:.85}
+.foot{position:absolute;left:0;right:0;bottom:0;height:150px;background:#111;color:#fff;display:flex;align-items:center;gap:24px;white-space:nowrap;padding:0 56px;z-index:7}
+.foot img{width:94px;height:94px;border-radius:14px;border:4px solid #fff}
+.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:62px;color:#ff6a00}
+.foot .url2{font-family:"Chakra Petch";font-weight:700;font-size:46px}
+.foot .c2{margin-left:auto;font-size:42px}
+</style></head><body><div class="card">
+<div class="deco" style="left:900px;top:120px;width:560px;height:560px"></div>
+<div class="deco" style="left:-220px;top:1560px;width:560px;height:560px"></div>
+<div class="cf" style="left:683px;top:868px;background:#d9262c;transform:rotate(166deg)"></div><div class="cf" style="left:118px;top:708px;background:#111;transform:rotate(24deg)"></div><div class="cf" style="left:768px;top:678px;background:#111;transform:rotate(54deg)"></div><div class="cf" style="left:96px;top:736px;background:#d9262c;transform:rotate(107deg)"></div><div class="cf" style="left:163px;top:1052px;background:#fff;transform:rotate(141deg)"></div><div class="cf" style="left:889px;top:681px;background:#111;transform:rotate(31deg)"></div><div class="cf" style="left:477px;top:686px;background:#111;transform:rotate(149deg)"></div><div class="cf" style="left:832px;top:661px;background:#fff3a0;transform:rotate(11deg)"></div><div class="cf" style="left:1160px;top:832px;background:#ffd23a;transform:rotate(107deg)"></div><div class="cf" style="left:315px;top:1667px;background:#fff;transform:rotate(146deg)"></div><div class="cf" style="left:651px;top:930px;background:#fff;transform:rotate(148deg)"></div><div class="cf" style="left:1189px;top:944px;background:#ffd23a;transform:rotate(24deg)"></div><div class="cf" style="left:1141px;top:688px;background:#111;transform:rotate(15deg)"></div><div class="cf" style="left:1287px;top:981px;background:#d9262c;transform:rotate(174deg)"></div><div class="cf" style="left:1108px;top:1435px;background:#ffd23a;transform:rotate(119deg)"></div><div class="cf" style="left:1219px;top:1488px;background:#ffd23a;transform:rotate(76deg)"></div><div class="cf" style="left:528px;top:928px;background:#fff3a0;transform:rotate(20deg)"></div><div class="cf" style="left:1196px;top:1174px;background:#111;transform:rotate(126deg)"></div><div class="cf" style="left:723px;top:1479px;background:#ffd23a;transform:rotate(155deg)"></div><div class="cf" style="left:169px;top:801px;background:#111;transform:rotate(107deg)"></div><div class="cf" style="left:357px;top:1260px;background:#fff3a0;transform:rotate(125deg)"></div><div class="cf" style="left:883px;top:640px;background:#fff;transform:rotate(142deg)"></div><svg class="spk" style="left:110px;top:640px;width:60px" viewBox="0 0 40 40"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg><svg class="spk" style="left:1400px;top:600px;width:70px" viewBox="0 0 40 40"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg><svg class="spk" style="left:1450px;top:1080px;width:46px" viewBox="0 0 40 40"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg><svg class="spk" style="left:70px;top:1180px;width:50px" viewBox="0 0 40 40"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg><svg class="spk" style="left:1360px;top:1500px;width:56px" viewBox="0 0 40 40"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg>
+<div class="tag">NEW YEAR CHALLENGE</div>
+<div class="title">お年玉チャレンジ</div>
+<div class="sub">合わせを投稿して、<em>お年玉</em>をもらおう！</div>
+<div class="main"><svg class="env" viewBox="0 0 200 280"><defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset="1" stop-color="#c3141c"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".4" stop-color="#ffd23a"/><stop offset=".7" stop-color="#e9a00c"/><stop offset="1" stop-color="#fff0a0"/></linearGradient></defs>
+<rect x="6" y="6" width="188" height="268" rx="14" fill="url(#r)" stroke="#111" stroke-width="8"/>
+<path d="M6 70 L100 128 L194 70" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M6 20 Q6 6 20 6 L180 6 Q194 6 194 20 L194 70 L100 128 L6 70Z" fill="#e0262d" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="100" cy="122" r="22" fill="url(#gd)" stroke="#111" stroke-width="6"/>
+<text x="100" y="208" text-anchor="middle" font-family="Dela Gothic One" font-size="44" fill="url(#gd)" stroke="#111" stroke-width="3" paint-order="stroke">お年玉</text>
+<path d="M30 238 h140" stroke="url(#gd)" stroke-width="6"/></svg><div class="l"><small>投稿した合わせ</small>1件につき</div><span class="n">10</span><span class="u">円</span></div>
+<div class="chips">
+ <div class="chip"><div class="a">1人</div><div class="b">最大<span>500</span>円</div></div>
+ <div class="chip"><div class="a">企画全体で</div><div class="b"><span>3</span>万円まで</div></div>
+ <div class="chip"><div class="a">なくなり次第終了</div><div class="b">早い者勝ち</div></div>
+</div>
+<div class="rule"><h3>参加の条件</h3><ul><li>合わせの投稿に XID をのせる</li><li>のせた XID が有効であること</li></ul>
+<div class="g">企画終了後、投稿にのせた XID へ<br><b>giftee（ギフティ）</b>でお届けします</div></div>
+<div class="bonus"><div class="k">さらに！</div><div class="a">このポストをフォロー＆リポストで</div><div class="b">抽選<span>3</span>名に <em>giftee <span>500</span>円分</em></div></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url2">hs-awase.cmps.workers.dev</span><span class="c2">#ヒロアプ で検索！</span></div>
+</div><script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>document.body.dataset.ready=1);</script></body></html>
