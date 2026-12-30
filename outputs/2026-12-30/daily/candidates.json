@@ -1,0 +1,232 @@
+[
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000091",
+   "name": "メルーニャ",
+   "fullName": "メルーニャ・ランチェルナ",
+   "slug": "hero-95",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "精霊5体召喚時",
+     "sec": 4.9
+    }
+   ],
+   "hsAttackTime": 4.9,
+   "hsAttackLabel": "精霊5体召喚時",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.45,
+   "hsInvincible": [
+    {
+     "label": "精霊1-5体目",
+     "sec": 1.3
+    },
+    {
+     "label": "精霊5体召喚時",
+     "sec": 8.9
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "gunner",
+   "hsAttackImportance": 1,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000091-3e44bd26bcdb2f1d.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000020",
+   "name": "マリア",
+   "fullName": "マリア=S=レオンブルク",
+   "slug": "hero-20",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 3
+    }
+   ],
+   "hsAttackTime": 3,
+   "hsAttackLabel": "",
+   "hsDamageDuration": 6.85,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 8.9
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "attacker",
+   "hsAttackImportance": 1,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000020-d965d5b5a0c70c48.jpg"
+  },
+  "timing": {
+   "id": "01M8A3GD3ARAF82RDSV9XJ24YP",
+   "attackType": "hs",
+   "cueType": "time",
+   "timingText": "3~3.5秒待って撃つ",
+   "note": "9秒ちょっきりなので覚えやすい部類のはずです、焦らず行きましょう",
+   "videoUrl": "/media/public/01M8A3GB2TAV64QTGMKC38AGKG.mp4",
+   "nickname": "kurousag_5116",
+   "badge": "合わせ見習い",
+   "supportCode": "C-rtDA",
+   "reviewedAt": "2026-11-26T00:12:50.976Z",
+   "shareCode": "ajq6h3",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000030",
+   "name": "イスタカ",
+   "fullName": "イスタカ",
+   "slug": "hero-30",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 4.2
+    }
+   ],
+   "hsAttackTime": 4.2,
+   "hsAttackLabel": "",
+   "hsDamageDuration": 2,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 4
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "gunner",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000030-397e5b9e355edde2.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000055",
+   "name": "イグニス",
+   "fullName": "イグニス=ウィル=ウィスプ",
+   "slug": "hero-59",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.4
+    }
+   ],
+   "hsAttackTime": 2.4,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.72
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000055-4cd9238c94abc3c7.jpg"
+  },
+  "timing": {
+   "id": "01M8H1GMYRW5TQ2K1YXAG58V4K",
+   "attackType": "hs",
+   "cueType": "voice",
+   "timingText": "なめやがって「う」おおおおおお",
+   "note": "動画は少し早めに合わせて持続で倒してます",
+   "videoUrl": "/media/public/01M8H1GJFRT72KCQZP1C4HBJ75.mp4",
+   "nickname": "ARUSEUSFON",
+   "badge": "合わせ職人",
+   "supportCode": null,
+   "reviewedAt": "2026-11-28T14:28:22.222Z",
+   "shareCode": "kkrehu",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000080",
+   "name": "うら",
+   "fullName": "鬼ヶ式 うら",
+   "slug": "hero-84",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 5
+    }
+   ],
+   "hsAttackTime": 5,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 8
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000080-fa2d14cef7a48fdc.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000064",
+   "name": "ラヴィ",
+   "fullName": "ラヴィ・シュシュマルシュ",
+   "slug": "hero-68",
+   "ngAttacks": [
+    "hs",
+    "normal",
+    "action"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.6
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000064-ae060f8f0c355daf.jpg"
+  },
+  "timing": {
+   "id": "01M808FYTRN33D73PSAPGTEZVC",
+   "attackType": "action",
+   "cueType": "motion",
+   "timingText": "両腕を上げた瞬間",
+   "note": null,
+   "videoUrl": "/media/public/01M808FWSBZG3JMWJHYRY21CAA.mp4",
+   "nickname": "_usqp",
+   "badge": "レジェンド",
+   "supportCode": "C-LaTK",
+   "reviewedAt": "2026-11-22T08:48:38.871Z",
+   "shareCode": "y6am87",
+   "uses": 0
+  }
+ }
+]
