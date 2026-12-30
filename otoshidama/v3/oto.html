@@ -1,0 +1,88 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/dela-gothic-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/chakra-petch/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1536px;height:2048px;overflow:hidden}
+.card{position:relative;width:1536px;height:2048px;overflow:hidden;font-family:"Zen Kaku Gothic New";font-weight:900;color:#000;
+ background:radial-gradient(rgba(255,255,255,.22) 3.5px,transparent 4.5px) 0 0/40px 40px,linear-gradient(160deg,#ff8a2e 0%,#ff7a1e 45%,#ff6d12 100%)}
+.deco{position:absolute;border-radius:50%;border:12px solid rgba(255,255,255,.16)}
+.cf{position:absolute;z-index:3;width:18px;height:34px;border-radius:3px;opacity:.85}
+.spk{position:absolute;z-index:9;filter:drop-shadow(0 0 10px rgba(255,255,255,.9)) drop-shadow(0 0 22px rgba(255,220,80,.8))}
+.tag{position:absolute;left:64px;top:60px;z-index:6;background:#111;color:#ffe033;font-family:"Chakra Petch";font-weight:700;font-size:46px;letter-spacing:.12em;padding:8px 30px 4px}
+.sou{position:absolute;left:64px;top:150px;z-index:7;background:#d9262c;border:7px solid #111;box-shadow:10px 10px 0 #111;padding:2px 34px 8px;transform:rotate(-3deg);transform-origin:0 50%;font-family:"Dela Gothic One";font-weight:400;font-size:74px;color:#fff;white-space:nowrap}
+.sou em{font-style:normal;color:#ffe033;font-size:92px}
+.title{position:absolute;left:52px;top:282px;z-index:6;font-family:"Dela Gothic One";font-weight:400;font-size:152px;line-height:1.08;white-space:nowrap;color:#fff;-webkit-text-stroke:18px #111;paint-order:stroke fill;text-shadow:2px 2px 0 #111,4px 4px 0 #111,6px 6px 0 #111,8px 8px 0 #111,10px 10px 0 #111,12px 12px 0 #111,14px 14px 0 #111,16px 16px 0 #111;transform:scaleY(1.05);transform-origin:0 0}
+.bag{position:absolute;left:1010px;top:96px;width:380px;z-index:6;transform:rotate(9deg);filter:drop-shadow(14px 14px 0 #111) drop-shadow(0 0 40px rgba(255,240,170,.8))}
+.per{position:absolute;left:50%;top:636px;transform:translateX(-50%);z-index:8;background:#111;color:#fff;font-size:52px;padding:12px 48px;white-space:nowrap;box-shadow:10px 10px 0 rgba(0,0,0,.25)}
+.per em{font-style:normal;color:#ffd23a;font-family:"Chakra Petch";font-weight:700;font-size:64px}
+.main{position:absolute;left:80px;right:80px;top:770px;z-index:6;background:#fff;border:8px solid #111;box-shadow:18px 18px 0 #111;text-align:center;padding:10px 0 16px}
+.main .r{display:flex;align-items:baseline;justify-content:center;gap:16px;white-space:nowrap}
+.main .a{font-size:58px}
+.main .n{font-family:"Chakra Petch";font-weight:700;font-size:150px;line-height:1;color:#e0262d}
+.main .u{font-size:74px;color:#e0262d}
+.main .p{font-size:58px}
+.main .note{font-size:38px;color:#555;margin-top:-6px}
+.box{position:absolute;left:80px;right:80px;z-index:6;background:#fff;border:7px solid #111;box-shadow:14px 14px 0 #111;padding:16px 44px 18px}
+.box h3{display:inline-block;color:#fff;font-size:40px;padding:2px 22px;border:4px solid #111;margin-bottom:8px}
+.cond{top:1040px}.cond h3{background:#ff6a00}
+.note2{top:1352px}.note2 h3{background:#111}
+.box li{list-style:none;font-size:37px;line-height:1.45;padding-left:52px;position:relative}
+.cond li .m{position:absolute;left:0;top:0;color:#ff6a00}
+.note2 li:before{content:"・";position:absolute;left:4px;color:#ff6a00}
+.box li b{color:#e0262d}
+.box .sm{font-size:31px;color:#555;margin-top:6px;line-height:1.4}
+.bonus{position:absolute;left:80px;right:80px;top:1728px;z-index:8;background:#d9262c;color:#fff;border:7px solid #111;box-shadow:14px 14px 0 #111;padding:8px 30px 10px 300px;white-space:nowrap}
+.bonus .k{position:absolute;left:-18px;top:50%;transform:translateY(-50%) rotate(-7deg);background:#ffe033;color:#111;border:6px solid #111;font-family:"Dela Gothic One";font-weight:400;font-size:60px;padding:8px 22px;box-shadow:8px 8px 0 #111}
+.bonus .a{font-size:34px}
+.bonus .b{font-size:48px}
+.bonus .b em{font-style:normal;color:#ffe033}
+.bonus .b span{font-family:"Chakra Petch";font-weight:700;font-size:60px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:150px;background:#111;color:#fff;display:flex;align-items:center;gap:24px;white-space:nowrap;padding:0 56px;z-index:7}
+.foot img{width:94px;height:94px;border-radius:14px;border:4px solid #fff}
+.foot .app{font-family:"Dela Gothic One";font-weight:400;font-size:62px;color:#ff6a00}
+.foot .url2{font-family:"Chakra Petch";font-weight:700;font-size:46px}
+.foot .c2{margin-left:auto;font-size:42px}
+</style></head><body><div class="card">
+<div class="deco" style="left:880px;top:40px;width:640px;height:640px"></div>
+<div class="deco" style="left:-220px;top:1500px;width:560px;height:560px"></div>
+<div class="cf" style="left:507px;top:1293px;background:#111;transform:rotate(33deg)"></div><div class="cf" style="left:777px;top:1316px;background:#d9262c;transform:rotate(160deg)"></div><div class="cf" style="left:1209px;top:214px;background:#111;transform:rotate(3deg)"></div><div class="cf" style="left:980px;top:611px;background:#111;transform:rotate(59deg)"></div><div class="cf" style="left:412px;top:1548px;background:#d9262c;transform:rotate(138deg)"></div><div class="cf" style="left:1145px;top:1055px;background:#d9262c;transform:rotate(163deg)"></div><div class="cf" style="left:328px;top:554px;background:#fff3a0;transform:rotate(133deg)"></div><div class="cf" style="left:818px;top:1598px;background:#fff;transform:rotate(171deg)"></div><div class="cf" style="left:151px;top:406px;background:#111;transform:rotate(10deg)"></div><div class="cf" style="left:636px;top:1677px;background:#fff;transform:rotate(68deg)"></div><div class="cf" style="left:988px;top:1298px;background:#d9262c;transform:rotate(109deg)"></div><div class="cf" style="left:828px;top:1571px;background:#111;transform:rotate(113deg)"></div><div class="cf" style="left:294px;top:1879px;background:#ffd23a;transform:rotate(24deg)"></div><div class="cf" style="left:93px;top:358px;background:#d9262c;transform:rotate(55deg)"></div><div class="cf" style="left:548px;top:1456px;background:#d9262c;transform:rotate(160deg)"></div><div class="cf" style="left:636px;top:942px;background:#111;transform:rotate(98deg)"></div><div class="cf" style="left:1195px;top:798px;background:#111;transform:rotate(149deg)"></div><div class="cf" style="left:854px;top:1276px;background:#fff3a0;transform:rotate(86deg)"></div><div class="cf" style="left:1416px;top:138px;background:#ffd23a;transform:rotate(155deg)"></div><div class="cf" style="left:1394px;top:1504px;background:#fff3a0;transform:rotate(178deg)"></div><div class="cf" style="left:688px;top:1189px;background:#111;transform:rotate(145deg)"></div><div class="cf" style="left:233px;top:1541px;background:#fff3a0;transform:rotate(162deg)"></div><div class="cf" style="left:1194px;top:626px;background:#ffd23a;transform:rotate(31deg)"></div><div class="cf" style="left:149px;top:1067px;background:#d9262c;transform:rotate(22deg)"></div><div class="cf" style="left:724px;top:1719px;background:#fff;transform:rotate(105deg)"></div><div class="cf" style="left:328px;top:121px;background:#ffd23a;transform:rotate(109deg)"></div><svg class="spk" style="left:930px;top:140px;width:64px" viewBox="0 0 40 40"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg><svg class="spk" style="left:1440px;top:560px;width:54px" viewBox="0 0 40 40"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg><svg class="spk" style="left:900px;top:610px;width:40px" viewBox="0 0 40 40"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg><svg class="spk" style="left:60px;top:1060px;width:44px" viewBox="0 0 40 40"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg><svg class="spk" style="left:1450px;top:1430px;width:50px" viewBox="0 0 40 40"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg>
+<div class="tag">NEW YEAR CHALLENGE</div>
+<div class="sou">総額<em>3万円</em>争奪！</div>
+<div class="title">お年玉<br>チャレンジ</div>
+<svg class="bag" viewBox="0 0 320 480"><defs>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".35" stop-color="#ffd23a"/><stop offset=".6" stop-color="#e9a00c"/><stop offset=".8" stop-color="#fff0a0"/><stop offset="1" stop-color="#d38f00"/></linearGradient>
+<linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0353c"/><stop offset="1" stop-color="#c3141c"/></linearGradient>
+<pattern id="sei" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 20 A20 20 0 0 1 40 20 M8 20 A12 12 0 0 1 32 20 M16 20 A4 4 0 0 1 24 20" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="3"/></pattern>
+<clipPath id="cl"><circle cx="160" cy="250" r="66"/></clipPath></defs>
+<rect x="8" y="8" width="304" height="464" rx="18" fill="url(#rd)" stroke="#111" stroke-width="9"/>
+<rect x="8" y="300" width="304" height="172" rx="0" fill="url(#sei)"/>
+<rect x="24" y="24" width="272" height="432" rx="10" fill="none" stroke="url(#gd)" stroke-width="5"/>
+<path d="M8 26 Q8 8 26 8 L294 8 Q312 8 312 26 L312 96 L160 150 L8 96Z" fill="#a80f16" stroke="#111" stroke-width="8" stroke-linejoin="round"/>
+<path d="M8 96 L160 150 L312 96" fill="none" stroke="url(#gd)" stroke-width="5" transform="translate(0,-14)"/>
+<circle cx="62.0" cy="46.0" r="9.9" fill="#fff"/><circle cx="77.2" cy="57.1" r="9.9" fill="#fff"/><circle cx="71.4" cy="74.9" r="9.9" fill="#fff"/><circle cx="52.6" cy="74.9" r="9.9" fill="#fff"/><circle cx="46.8" cy="57.1" r="9.9" fill="#fff"/><circle cx="62" cy="62" r="6.1" fill="#ffd23a"/><circle cx="262.0" cy="38.0" r="7.4" fill="#ffc2cf"/><circle cx="273.4" cy="46.3" r="7.4" fill="#ffc2cf"/><circle cx="269.1" cy="59.7" r="7.4" fill="#ffc2cf"/><circle cx="254.9" cy="59.7" r="7.4" fill="#ffc2cf"/><circle cx="250.6" cy="46.3" r="7.4" fill="#ffc2cf"/><circle cx="262" cy="50" r="4.6" fill="#ffd23a"/><circle cx="56.0" cy="406.0" r="8.7" fill="#ffc2cf"/><circle cx="69.3" cy="415.7" r="8.7" fill="#ffc2cf"/><circle cx="64.2" cy="431.3" r="8.7" fill="#ffc2cf"/><circle cx="47.8" cy="431.3" r="8.7" fill="#ffc2cf"/><circle cx="42.7" cy="415.7" r="8.7" fill="#ffc2cf"/><circle cx="56" cy="420" r="5.3" fill="#ffd23a"/><circle cx="268.0" cy="386.0" r="11.2" fill="#fff"/><circle cx="285.1" cy="398.4" r="11.2" fill="#fff"/><circle cx="278.6" cy="418.6" r="11.2" fill="#fff"/><circle cx="257.4" cy="418.6" r="11.2" fill="#fff"/><circle cx="250.9" cy="398.4" r="11.2" fill="#fff"/><circle cx="268" cy="404" r="6.8" fill="#ffd23a"/>
+<rect x="8" y="232" width="304" height="36" fill="url(#gd)" stroke="#111" stroke-width="5"/>
+<path d="M160 250 C120 200 92 214 104 240 C112 258 140 254 160 250 C180 254 208 258 216 240 C228 214 200 200 160 250Z" fill="#fff" stroke="#111" stroke-width="5"/>
+<circle cx="160" cy="250" r="74" fill="#fff" stroke="#111" stroke-width="7"/>
+<circle cx="160" cy="250" r="66" fill="none" stroke="url(#gd)" stroke-width="5"/>
+<image href="icon-512.png" x="104" y="194" width="112" height="112" clip-path="url(#cl)"/>
+<path d="M160 324 L130 372 M160 324 L190 372" stroke="url(#gd)" stroke-width="9" stroke-linecap="round"/>
+<path d="M160 324 L130 372 M160 324 L190 372" stroke="#111" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<text x="160" y="436" text-anchor="middle" font-family="Dela Gothic One" font-size="50" fill="url(#gd)" stroke="#111" stroke-width="7" paint-order="stroke">お年玉</text>
+</svg>
+<div class="per">開催期間 <em>2027/1/1</em>（金）〜 <em>1/7</em>（木）</div>
+<div class="main"><div class="r"><span class="a">合わせ投稿 1件につき</span><span class="n">10</span><span class="u">円</span><span class="p">プレゼント！</span></div><div class="note">※承認された合わせのみ対象です</div></div>
+<div class="box cond"><h3>参加条件</h3><ul>
+<li><span class="m">①</span>投稿に、<b>X のID</b>を掲載すること</li>
+<li><span class="m">②</span>掲載した X のIDが有効で、<b>DMを受け取れる状態</b>であること</li></ul>
+<div class="sm">※こちらから送金する時点で条件を満たしていない場合は、対象外となります</div></div>
+<div class="box note2"><h3>注意事項</h3><ul>
+<li>期間中に承認された投稿すべてが対象です</li>
+<li>お一人さま <b>最大1,000円</b> まで</li>
+<li>総額30,000円に達した時点で終了します</li>
+<li>送金は <b>PayPay</b> で、<b>1/8（金）〜1/10（日）</b>に行います</li></ul></div>
+<div class="bonus"><div class="k">さらに！</div><div class="a">フォロー＆このポストをリポストで</div><div class="b">抽選で<span>3</span>名様に <em>PayPay <span>500</span>円分</em>！</div></div>
+<div class="foot"><img src="icon-512.png"><span class="app">ヒロアプ</span><span class="url2">hs-awase.cmps.workers.dev</span><span class="c2">#ヒロアプ で検索！</span></div>
+</div><script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>new Promise(r=>setTimeout(r,300))).then(()=>document.body.dataset.ready=1);</script></body></html>
