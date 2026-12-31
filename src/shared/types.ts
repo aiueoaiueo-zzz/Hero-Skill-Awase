@@ -130,6 +130,8 @@ export type RankingResponse = {
     tiers: { low: number | null; mid: number | null; high: number | null };
     /** お金のイベント（rows の points は円。docs/DECISIONS.md CD） */
     reward: { perTiming: number; capUser: number | null; capTotal: number | null } | null;
+    /** 開始の時刻（HH:MM。なければ null。docs/DECISIONS.md CE） */
+    startsTime: string | null;
     paid: number | null;
   } | null;
 };

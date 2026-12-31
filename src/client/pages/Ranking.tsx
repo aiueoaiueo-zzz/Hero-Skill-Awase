@@ -39,7 +39,9 @@ export function Ranking() {
               <p className="bt">
                 {data.event.name} ランキング
                 <small className="rkperiod">
-                  {fmtMd(data.event.startsOn)}〜{fmtMd(data.event.endsOn)}
+                  {fmtMd(data.event.startsOn)}
+                  {data.event.startsTime && ` ${data.event.startsTime}`}〜{fmtMd(data.event.endsOn)}
+                  {data.event.startsTime && " 23:59"}
                 </small>
               </p>
               {data.event.reward && <p className="rkyen">もらえる金額のランキング（合わせ1件 {fmtYen(data.event.reward.perTiming)}円）</p>}
