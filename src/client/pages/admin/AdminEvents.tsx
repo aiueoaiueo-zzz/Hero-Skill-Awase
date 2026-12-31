@@ -53,6 +53,10 @@ export function AdminEvents() {
   const [tl, setTl] = useState("");
   const [tm, setTm] = useState("");
   const [th, setTh] = useState("");
+  // お金のイベント（docs/DECISIONS.md CD）
+  const [ry, setRy] = useState("");
+  const [rcu, setRcu] = useState("");
+  const [rct, setRct] = useState("");
   // 編集中のイベント（null なら追加）
   const [editId, setEditId] = useState<string | null>(null);
   const num = (s: string) => (s.trim() ? Number(s) : null);
@@ -66,10 +70,13 @@ export function AdminEvents() {
     setTl(e.tiers.low != null ? String(e.tiers.low) : "");
     setTm(e.tiers.mid != null ? String(e.tiers.mid) : "");
     setTh(e.tiers.high != null ? String(e.tiers.high) : "");
+    setRy(e.reward ? String(e.reward.perTiming) : "");
+    setRcu(e.reward?.capUser != null ? String(e.reward.capUser) : "");
+    setRct(e.reward?.capTotal != null ? String(e.reward.capTotal) : "");
     setTimeout(() => document.getElementById("ev-form")?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
   };
   const saveEvent = async () => {
-    const body = JSON.stringify({ name, startsOn: es, endsOn: ee, goal: num(goal), badgeName: bn.trim() || null, tierLow: num(tl), tierMid: num(tm), tierHigh: num(th) });
+    const body = JSON.stringify({ name, startsOn: es, endsOn: ee, goal: num(goal), badgeName: bn.trim() || null, tierLow: num(tl), tierMid: num(tm), tierHigh: num(th), rewardYen: num(ry), rewardCapUser: num(rcu), rewardCapTotal: num(rct) });
     const ok = editId
       ? await run(() => api<Data>(`/api/admin/events/${editId}`, { method: "PUT", body }), "保存しました")
       : await run(() => api<Data>("/api/admin/events", { method: "POST", body }), "イベントを追加しました");
@@ -125,6 +132,11 @@ export function AdminEvents() {
                       : "バッジなし"}
                     {e.finalizedAt && `・確定済み（${e.badgeCount}人）`}
                   </span>
+                  {e.reward && (
+                    <span>
+                      お金のイベント：1件 {e.reward.perTiming}円・1人 最大{e.reward.capUser ?? "なし"}{e.reward.capUser != null ? "円" : ""}・全体 {e.reward.capTotal ?? "上限なし"}{e.reward.capTotal != null ? "円" : ""}
+                    </span>
+                  )}
                 </div>
                 {st.cls === "done" && e.badgeName && (
                   <ArmedButton
@@ -181,6 +193,23 @@ export function AdminEvents() {
                 <label key={id}>
                   {lb}（pt 以上）
                   <input className="inp" id={id} type="number" inputMode="decimal" min={0.5} step={0.5} value={v} onChange={(e) => set(e.target.value)} />
+                </label>
+              ))}
+            </div>
+            <p className="evnote">
+              お金のイベント（任意。お年玉チャレンジなど）：1件の金額を入れると、イベント期間中に承認された合わせ1件ごとに、承認された順（早い者勝ち）でその金額を数えます。ランキングは金額で並び、トップの枠に「達成済み・残り」の金額が出ます。空なら今までどおりポイントのイベントです。
+            </p>
+            <div className="evdates ev3">
+              {(
+                [
+                  ["1件の金額（円）", ry, setRy, "ev-ry"],
+                  ["1人の上限（円）", rcu, setRcu, "ev-rcu"],
+                  ["全体の上限（円）", rct, setRct, "ev-rct"],
+                ] as const
+              ).map(([lb, v, set, id]) => (
+                <label key={id}>
+                  {lb}
+                  <input className="inp" id={id} type="number" inputMode="numeric" min={1} step={1} value={v} onChange={(e) => set(e.target.value)} />
                 </label>
               ))}
             </div>

@@ -1,6 +1,7 @@
 // イベント（キャンペーン）と「今週のキャラ」（docs/DECISIONS.md AL）
 import type { EventInfo, FeaturedHero, PublicEvent } from "../../shared/types";
 import type { Env } from "../env";
+import { rewardFor } from "./reward";
 
 /** 日本時間の今日（YYYY-MM-DD） */
 export const todayJst = (now = Date.now()) => new Date(now + 9 * 3600_000).toISOString().slice(0, 10);
@@ -8,9 +9,10 @@ export const todayJst = (now = Date.now()) => new Date(now + 9 * 3600_000).toISO
 type EventRow = {
   id: string; name: string; starts_on: string; ends_on: string; goal: number | null;
   badge_name: string | null; tier_low: number | null; tier_mid: number | null; tier_high: number | null; finalized_at: string | null; badge_count?: number;
+  reward_yen: number | null; reward_cap_user: number | null; reward_cap_total: number | null;
 };
 /** events の読み出しに使う列 */
-export const EVENT_COLS = "id, name, starts_on, ends_on, goal, badge_name, tier_low, tier_mid, tier_high, finalized_at";
+export const EVENT_COLS = "id, name, starts_on, ends_on, goal, badge_name, tier_low, tier_mid, tier_high, finalized_at, reward_yen, reward_cap_user, reward_cap_total";
 type FeaturedRow = { id: string; hero_id: string; starts_on: string; ends_on: string };
 export const toEvent = (r: EventRow): EventInfo => ({
   id: r.id,
@@ -22,6 +24,7 @@ export const toEvent = (r: EventRow): EventInfo => ({
   tiers: { low: r.tier_low, mid: r.tier_mid, high: r.tier_high },
   finalizedAt: r.finalized_at,
   badgeCount: r.badge_count ?? 0,
+  reward: r.reward_yen ? { perTiming: r.reward_yen, capUser: r.reward_cap_user, capTotal: r.reward_cap_total } : null,
 });
 export type { EventRow };
 const toFeatured = (r: FeaturedRow): FeaturedHero => ({ id: r.id, heroId: r.hero_id, startsOn: r.starts_on, endsOn: r.ends_on });
@@ -50,8 +53,11 @@ export async function currentEvent(env: Env, today = todayJst()): Promise<{ even
     const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM timings WHERE status = 'approved' AND hidden = 0 AND reviewed_at >= ? AND reviewed_at < ?").bind(from, to).first<{ n: number }>();
     filled = r?.n ?? 0;
   }
+  const info = ev ? toEvent(ev) : null;
+  // お金のイベントは、今までに配った金額の合計も（docs/DECISIONS.md CD）
+  const paid = info?.reward ? (await rewardFor(env, info.startsOn, info.endsOn, info.reward)).paid : null;
   return {
-    event: ev ? { ...toEvent(ev), filled } : null,
+    event: info ? { ...info, filled, paid } : null,
     featured: (f.results as FeaturedRow[]).map(toFeatured).map(({ heroId, startsOn, endsOn }) => ({ heroId, startsOn, endsOn })),
   };
 }

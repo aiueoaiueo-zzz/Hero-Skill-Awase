@@ -198,6 +198,10 @@ export const eventSchema = z
     tierLow: tierSchema,
     tierMid: tierSchema,
     tierHigh: tierSchema,
+    // お金のイベント（docs/DECISIONS.md CD）。1 件の金額が空なら今までどおりポイントのイベント
+    rewardYen: z.number().int().min(1).max(100000).nullable().optional(),
+    rewardCapUser: z.number().int().min(1).max(10000000).nullable().optional(),
+    rewardCapTotal: z.number().int().min(1).max(100000000).nullable().optional(),
   })
   .refine((v) => v.endsOn >= v.startsOn, { message: "終了日は開始日以降にしてください" })
   .refine(

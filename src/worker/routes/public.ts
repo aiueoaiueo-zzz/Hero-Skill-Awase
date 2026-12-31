@@ -262,7 +262,7 @@ publicRoutes.get("/users/:xid", async (c) => {
     rankTotal: r.view.total ? (r.total.find((x) => x.xId.toLowerCase() === k)?.rank ?? null) : null,
     rankMonth: r.view.month ? (r.month.find((x) => x.xId.toLowerCase() === k)?.rank ?? null) : null,
     rankingActive: active,
-    event: r.event ? { name: r.event.info.name, badgeName: r.event.info.badgeName, tiers: r.event.info.tiers, points: u?.event ?? 0, rank: evRank, badge: nowBadge(r.event.info, u?.event ?? 0, excluded ? null : (r.event.rows.find((x) => x.xId.toLowerCase() === k)?.rank ?? null)) } : null,
+    event: r.event ? { name: r.event.info.name, badgeName: r.event.info.badgeName, tiers: r.event.info.tiers, points: u?.event ?? 0, rank: evRank, yen: r.event.reward ? (r.event.reward.users.get(k)?.yen ?? 0) : null, yenCount: r.event.reward?.users.get(k)?.count ?? 0, badge: nowBadge(r.event.info, u?.event ?? 0, excluded ? null : (r.event.rows.find((x) => x.xId.toLowerCase() === k)?.rank ?? null)) } : null,
     // 開催中のイベントの合わせ賞は、達成したらすぐ「獲得したイベントバッジ」に出す（順位のバッジは終了後に確定）
     eventBadges: [
       ...(() => {

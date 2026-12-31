@@ -83,12 +83,15 @@ export type EventInfo = {
   /** バッジを確定した時刻（未確定は null）と、確定したバッジの数 */
   finalizedAt: string | null;
   badgeCount: number;
+  /** お金のイベント（1 件の金額と、1 人・全体の上限。円。docs/DECISIONS.md CD）。null なら今までどおりポイントのイベント */
+  reward: { perTiming: number; capUser: number | null; capTotal: number | null } | null;
 };
 /** 確定したイベントのバッジ（投稿者ページ） */
 export type EventBadge = { label: string; kind: EventBadgeKind; eventName: string; endsOn: string };
 export type EventBadgeKind = "rank1" | "rank2" | "rank3" | "high" | "mid" | "low";
 /** 一般向け：開催中のイベントと進み具合（filled：イベント期間中に承認されたタイミングの数。docs/DECISIONS.md AZ） */
-export type PublicEvent = EventInfo & { filled: number };
+/** paid：お金のイベントで、今までに配った金額の合計（円）。お金のイベントでなければ null */
+export type PublicEvent = EventInfo & { filled: number; paid: number | null };
 /** 今週のキャラのスケジュール 1 行 */
 export type FeaturedHero = { id: string; heroId: string; startsOn: string; endsOn: string };
 
@@ -120,6 +123,9 @@ export type RankingResponse = {
     /** 合わせ賞（バッジの種類の説明用。バッジの名前がないイベントは null） */
     badgeName: string | null;
     tiers: { low: number | null; mid: number | null; high: number | null };
+    /** お金のイベント（rows の points は円。docs/DECISIONS.md CD） */
+    reward: { perTiming: number; capUser: number | null; capTotal: number | null } | null;
+    paid: number | null;
   } | null;
 };
 export type UserTiming = {
@@ -149,6 +155,9 @@ export type UserResponse = {
     /** 合わせ賞の段階（投稿者ページのゲージ用。docs/DECISIONS.md BN） */
     badgeName: string | null;
     tiers: { low: number | null; mid: number | null; high: number | null };
+    /** お金のイベントのときだけ：もらえる金額（円）と件数。お金のイベントでなければ null */
+    yen: number | null;
+    yenCount: number;
   } | null;
   /** 確定したイベントのバッジ（新しい順） */
   eventBadges: EventBadge[];

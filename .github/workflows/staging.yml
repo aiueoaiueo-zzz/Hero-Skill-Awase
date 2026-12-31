@@ -84,6 +84,13 @@ jobs:
         if: steps.check.outputs.ready == 'true'
         run: npx wrangler d1 migrations apply DB --remote
 
+      - name: 確認用だけ：お年玉チャレンジのイベントを入れる（本番にまだないとき。docs/DECISIONS.md CD）
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          npx wrangler d1 execute DB --remote -y --command "INSERT INTO events (id, name, starts_on, ends_on, goal, reward_yen, reward_cap_user, reward_cap_total, created_at)
+            SELECT 'staging-otoshidama', 'お年玉チャレンジ', min(date('now', '+9 hours'), '2027-01-01'), '2027-01-07', NULL, 10, 1000, 30000, datetime('now')
+            WHERE NOT EXISTS (SELECT 1 FROM events WHERE reward_yen IS NOT NULL)"
+
       - name: 一般向けの Worker をデプロイ（hs-awase-staging）
         if: steps.check.outputs.ready == 'true'
         run: npm run build && npx wrangler deploy

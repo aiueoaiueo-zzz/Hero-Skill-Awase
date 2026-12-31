@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import type { PairResponse, TimelineItem, TimelineResponse } from "../../src/shared/types";
+import type { EventInfo, PairResponse, TimelineItem, TimelineResponse } from "../../src/shared/types";
 
 const BASE = (process.env.IT_BASE_URL || "http://127.0.0.1:8787").replace(/\/+$/, "");
 if (!/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error("結合テストはデータを書き換えるので、ローカルの Worker にだけつなぐ");
@@ -311,5 +311,35 @@ describe("管理：設定の保存と読み込み", () => {
   });
   it("形のおかしい値は 400", async () => {
     expect((await req("PUT", "/api/admin/settings", { operator_name: "x".repeat(41) })).status).toBe(400);
+  });
+});
+
+describe("お金のイベント（お年玉チャレンジなど。docs/DECISIONS.md CD）", () => {
+  const day = (n: number) => new Date(Date.now() + 9 * 3600_000 + n * 86400_000).toISOString().slice(0, 10);
+  let evId = "";
+  it("1件の金額・上限つきで追加 → 管理の一覧とトップに金額の設定が出る", async () => {
+    const r = await post("/api/admin/events", { name: "結合テストのお年玉", startsOn: day(-1), endsOn: day(5), goal: null, badgeName: null, tierLow: null, tierMid: null, tierHigh: null, rewardYen: 10, rewardCapUser: 1000, rewardCapTotal: 30000 });
+    expect(r.status).toBe(200);
+    const ev = (r.json.events as EventInfo[]).find((e) => e.name === "結合テストのお年玉")!;
+    evId = ev.id;
+    expect(ev.reward).toEqual({ perTiming: 10, capUser: 1000, capTotal: 30000 });
+    const b = await get("/api/bootstrap");
+    expect(b.json.event.reward).toEqual({ perTiming: 10, capUser: 1000, capTotal: 30000 });
+    expect(typeof b.json.event.paid).toBe("number");
+    expect(b.json.event.paid).toBeLessThanOrEqual(30000);
+  });
+  it("1件の金額を空にすると、ふつうのイベントに戻る（上限も消える）", async () => {
+    const r = await req("PUT", `/api/admin/events/${evId}`, { name: "結合テストのお年玉", startsOn: day(-1), endsOn: day(5), goal: null, badgeName: null, tierLow: null, tierMid: null, tierHigh: null, rewardYen: null, rewardCapUser: 1000, rewardCapTotal: 30000 });
+    expect(r.status).toBe(200);
+    expect((r.json.events as EventInfo[]).find((e) => e.id === evId)!.reward).toBeNull();
+  });
+  it("金額が 0 や小数は受け付けない", async () => {
+    const r = await post("/api/admin/events", { name: "x", startsOn: day(0), endsOn: day(1), rewardYen: 0 });
+    expect(r.status).toBe(400);
+    const r2 = await post("/api/admin/events", { name: "x", startsOn: day(0), endsOn: day(1), rewardYen: 10.5 });
+    expect(r2.status).toBe(400);
+  });
+  it("後片付け", async () => {
+    expect((await req("DELETE", `/api/admin/events/${evId}`)).status).toBe(200);
   });
 });

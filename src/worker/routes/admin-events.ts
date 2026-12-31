@@ -16,8 +16,8 @@ adminEventRoutes.post("/", async (c) => {
   const b = await parseBody(c, eventSchema);
   if (!b.success) return c.json(bad(b.error.issues), 400);
   const v = b.data;
-  await c.env.DB.prepare("INSERT INTO events (id, name, starts_on, ends_on, goal, badge_name, tier_low, tier_mid, tier_high, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(ulid(), v.name, v.startsOn, v.endsOn, v.goal ?? null, v.badgeName || null, v.tierLow ?? null, v.tierMid ?? null, v.tierHigh ?? null, nowIso())
+  await c.env.DB.prepare("INSERT INTO events (id, name, starts_on, ends_on, goal, badge_name, tier_low, tier_mid, tier_high, reward_yen, reward_cap_user, reward_cap_total, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(ulid(), v.name, v.startsOn, v.endsOn, v.goal ?? null, v.badgeName || null, v.tierLow ?? null, v.tierMid ?? null, v.tierHigh ?? null, v.rewardYen ?? null, v.rewardYen ? (v.rewardCapUser ?? null) : null, v.rewardYen ? (v.rewardCapTotal ?? null) : null, nowIso())
     .run();
   return c.json(await listEvents(c.env));
 });
@@ -26,8 +26,8 @@ adminEventRoutes.put("/:id", async (c) => {
   const b = await parseBody(c, eventSchema);
   if (!b.success) return c.json(bad(b.error.issues), 400);
   const v = b.data;
-  const r = await c.env.DB.prepare("UPDATE events SET name = ?, starts_on = ?, ends_on = ?, goal = ?, badge_name = ?, tier_low = ?, tier_mid = ?, tier_high = ? WHERE id = ?")
-    .bind(v.name, v.startsOn, v.endsOn, v.goal ?? null, v.badgeName || null, v.tierLow ?? null, v.tierMid ?? null, v.tierHigh ?? null, c.req.param("id"))
+  const r = await c.env.DB.prepare("UPDATE events SET name = ?, starts_on = ?, ends_on = ?, goal = ?, badge_name = ?, tier_low = ?, tier_mid = ?, tier_high = ?, reward_yen = ?, reward_cap_user = ?, reward_cap_total = ? WHERE id = ?")
+    .bind(v.name, v.startsOn, v.endsOn, v.goal ?? null, v.badgeName || null, v.tierLow ?? null, v.tierMid ?? null, v.tierHigh ?? null, v.rewardYen ?? null, v.rewardYen ? (v.rewardCapUser ?? null) : null, v.rewardYen ? (v.rewardCapTotal ?? null) : null, c.req.param("id"))
     .run();
   if (!r.meta.changes) return c.json({ error: "not_found" }, 404);
   return c.json(await listEvents(c.env));

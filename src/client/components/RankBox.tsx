@@ -9,7 +9,7 @@ export function RankBox() {
   const { data } = useApi<RankingResponse>("/api/ranking", { cached: true });
   if (!data) return null;
   const [rows, label] = data.event
-    ? [data.event.rows, "イベントランキング"] // イベント名は上のイベントの枠に出ているので、ここは短く
+    ? [data.event.rows, data.event.reward ? "獲得金額ランキング" : "イベントランキング"] // イベント名は上のイベントの枠に出ているので、ここは短く
     : data.show.total
       ? [data.total, "累計ランキング"]
       : data.show.month
@@ -25,7 +25,7 @@ export function RankBox() {
           すべて見る ›
         </Link>
       </div>
-      {rows ? <MiniPodium rows={rows.slice(0, 3)} /> : <NotYet />}
+      {rows ? <MiniPodium rows={rows.slice(0, 3)} yen={!!data.event?.reward} /> : <NotYet />}
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { NotYet, Podium } from "../components/RankBits";
 import { useApi } from "../lib/api";
 import { PROG, useBootFx } from "../lib/fx";
 import { fmtMd } from "../lib/ui";
+import { fmtYen } from "../../shared/reward";
 
 /** ▼でたためる枠（イベント期間中の累計ランキング・通常のバッジ。docs/DECISIONS.md BU） */
 function Fold({ title, open, rules, children }: { title: string; open: boolean; rules?: boolean; children: ReactNode }) {
@@ -41,7 +42,8 @@ export function Ranking() {
                   {fmtMd(data.event.startsOn)}〜{fmtMd(data.event.endsOn)}
                 </small>
               </p>
-              {data.event.rows ? <Podium rows={data.event.rows} /> : <NotYet />}
+              {data.event.reward && <p className="rkyen">もらえる金額のランキング（合わせ1件 {fmtYen(data.event.reward.perTiming)}円）</p>}
+              {data.event.rows ? <Podium rows={data.event.rows} yen={!!data.event.reward} /> : data.event.reward ? <p className="notyet">まだ対象の合わせがありません</p> : <NotYet />}
             </div>
           )}
           {/* イベントのバッジ（合わせ賞）の説明はイベントランキングのすぐ下（docs/DECISIONS.md BU） */}
@@ -95,7 +97,15 @@ export function Ranking() {
               {data.mode === "event" && data.event && (
                 <li>イベントの対象は、最終日（{Number(data.event.endsOn.slice(5, 7))}/{Number(data.event.endsOn.slice(8))}）までに承認された合わせです</li>
               )}
-              {data.mode === "event" && <li>イベント期間中は、今週のキャラが関わる合わせ（その週に投稿したもの）が承認されると、イベントのポイントが {FEATURED_BONUS}pt 増えます</li>}
+              {data.mode === "event" && !data.event?.reward && <li>イベント期間中は、今週のキャラが関わる合わせ（その週に投稿したもの）が承認されると、イベントのポイントが {FEATURED_BONUS}pt 増えます</li>}
+              {data.event?.reward && (
+                <>
+                  <li>イベント期間中に承認された合わせ1件につき {fmtYen(data.event.reward.perTiming)}円。承認された順に数えます（早い者勝ち）</li>
+                  {data.event.reward.capUser != null && <li>お一人さま最大 {fmtYen(data.event.reward.capUser)}円までです</li>}
+                  {data.event.reward.capTotal != null && <li>総額 {fmtYen(data.event.reward.capTotal)}円に達した時点で終了します</li>}
+                  <li>投稿に X の ID を載せた合わせが対象です。載せた X の ID が有効で、DM を受け取れる状態であることが条件です（送金時点で満たしていない場合は対象外となります）</li>
+                </>
+              )}
               <li>投稿する動画は、ご自身で撮影したもの、または撮影者（友人・知人）の許可を得たもののみにしてください</li>
             </ul>
           </div>

@@ -2,7 +2,9 @@ import { EVENT_TIER_LABEL, eventBadgeKind, FEATURED_BONUS, POINTS, RANKING_MIN_U
 import type { RankingResponse } from "../../shared/types";
 import type { Env } from "../env";
 import { currentEvent, todayJst } from "./events";
+import { excludedIds } from "./excluded";
 import { memoize } from "./memo";
+import { rewardFor } from "./reward";
 import { getSettings } from "./settings";
 
 // ランキングの集計。投稿は多くないので、毎回データベースから数え直す（保存した集計とずれない）
@@ -18,17 +20,6 @@ export const eventWindow = (startsOn: string, endsOn: string): Window => ({
   start: Date.parse(startsOn + "T00:00:00Z") - JST,
   end: Date.parse(endsOn + "T00:00:00Z") - JST + 86400_000,
 });
-
-/** 対象外にする X の ID（管理画面の設定。1 行に 1 つ、小文字で比べる） */
-async function excludedIds(env: Env) {
-  const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'ranking_excluded'").first<{ value: string }>();
-  return new Set(
-    String(r?.value ?? "")
-      .split(/[\s,、]+/)
-      .map((s) => s.trim().replace(/^[@＠]+/, "").toLowerCase())
-      .filter(Boolean),
-  );
-}
 
 /** 全員のポイント（対象外の ID も含む。バッジは全員に付け、ランキングでだけ対象外の ID を除く） */
 export async function computeScores(env: Env, now = Date.now(), win: Window | null = null) {
@@ -141,6 +132,16 @@ export async function rankingSummary(env: Env, now = Date.now()) {
     const kind = eventBadgeKind(null, r.points, event.tiers);
     return kind === "high" || kind === "mid" || kind === "low" ? { ...r, badge: EVENT_TIER_LABEL[kind], badgeKind: kind } : { ...r, badge: null };
   });
+  // お金のイベント：金額の多い順（同じ金額なら先に届いた人が上）。人数が少なくても、上限なしで全員出す（docs/DECISIONS.md CD）
+  const reward = event?.reward ? await rewardFor(env, event.startsOn, event.endsOn, event.reward) : null;
+  const yenRows: RankRow[] | null = reward
+    ? [...reward.users.values()]
+        .sort((a, b) => b.yen - a.yen || a.at.localeCompare(b.at))
+        .map((r, i) => {
+          const u = users.get(r.xId.toLowerCase());
+          return { rank: i + 1, xId: r.xId, points: r.yen, badge: null, hero: u ? iconHero(u, "event") : null };
+        })
+    : null;
   const top = (rows: RankRow[]) => (rows.length >= RANKING_MIN_USERS ? rows.slice(0, RANKING_TOP) : null);
   const view: RankingResponse = {
     minUsers: RANKING_MIN_USERS,
@@ -149,9 +150,11 @@ export async function rankingSummary(env: Env, now = Date.now()) {
     // 累計はイベント期間中も出す（ランキング画面では下にたたんで出す。docs/DECISIONS.md BU）
     total: show.total ? top(total) : null,
     month: !eventMode && show.month ? top(month) : null,
-    event: eventMode && event ? { name: event.name, startsOn: event.startsOn, endsOn: event.endsOn, rows: top(ev), badgeName: event.badgeName, tiers: event.tiers } : null,
+    event: eventMode && event
+      ? { name: event.name, startsOn: event.startsOn, endsOn: event.endsOn, rows: yenRows ? (yenRows.length ? yenRows : null) : top(ev), badgeName: event.badgeName, tiers: event.tiers, reward: event.reward, paid: reward?.paid ?? null }
+      : null,
   };
-  return { total, month, event: eventMode && event ? { info: event, rows: ev } : null, show, users, excluded, view };
+  return { total, month, event: eventMode && event ? { info: event, rows: yenRows ?? ev, reward } : null, show, users, excluded, view };
 }
 
 /**
