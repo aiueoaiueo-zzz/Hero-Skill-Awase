@@ -149,7 +149,7 @@ export async function rankingSummary(env: Env, now = Date.now()) {
     total: show.total ? top(total) : null,
     month: !eventMode && show.month ? top(month) : null,
     event: eventMode && event
-      ? { name: event.name, startsOn: event.startsOn, endsOn: event.endsOn, rows: yenRows ? (yenRows.length ? yenRows : null) : top(ev), badgeName: event.badgeName, tiers: event.tiers, reward: event.reward, paid: reward?.paid ?? null }
+      ? { name: event.name, startsOn: event.startsOn, endsOn: event.endsOn, rows: yenRows ? (yenRows.length ? yenRows : null) : top(ev), badgeName: event.badgeName, tiers: event.tiers, reward: event.reward, paid: reward?.paid ?? null, startsTime: event.startsTime ?? null }
       : null,
   };
   return { total, month, event: eventMode && event ? { info: event, rows: yenRows ?? ev, reward } : null, show, users, excluded, view };
