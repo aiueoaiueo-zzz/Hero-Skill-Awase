@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import type { PairResponse, TimelineItem, TimelineResponse } from "../../src/shared/types";
+import type { EventInfo, PairResponse, TimelineItem, TimelineResponse } from "../../src/shared/types";
 
 const BASE = (process.env.IT_BASE_URL || "http://127.0.0.1:8787").replace(/\/+$/, "");
 if (!/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error("結合テストはデータを書き換えるので、ローカルの Worker にだけつなぐ");
@@ -311,5 +311,61 @@ describe("管理：設定の保存と読み込み", () => {
   });
   it("形のおかしい値は 400", async () => {
     expect((await req("PUT", "/api/admin/settings", { operator_name: "x".repeat(41) })).status).toBe(400);
+  });
+});
+
+describe("お金のイベント（お年玉チャレンジなど。docs/DECISIONS.md CD）", () => {
+  const day = (n: number) => new Date(Date.now() + 9 * 3600_000 + n * 86400_000).toISOString().slice(0, 10);
+  let evId = "";
+  it("1件の金額・上限つきで追加 → 管理の一覧とトップに金額の設定が出る", async () => {
+    const r = await post("/api/admin/events", { name: "結合テストのお年玉", startsOn: day(-1), endsOn: day(5), goal: null, badgeName: null, tierLow: null, tierMid: null, tierHigh: null, rewardYen: 10, rewardCapUser: 1000, rewardCapTotal: 30000 });
+    expect(r.status).toBe(200);
+    const ev = (r.json.events as EventInfo[]).find((e) => e.name === "結合テストのお年玉")!;
+    evId = ev.id;
+    expect(ev.reward).toEqual({ perTiming: 10, capUser: 1000, capTotal: 30000 });
+    const b = await get("/api/bootstrap");
+    expect(b.json.event.reward).toEqual({ perTiming: 10, capUser: 1000, capTotal: 30000 });
+    expect(typeof b.json.event.paid).toBe("number");
+    expect(b.json.event.paid).toBeLessThanOrEqual(30000);
+  });
+  it("送金リスト：誰に何円か（合計は配った金額と同じ。docs/DECISIONS.md CF）", async () => {
+    const r = await get(`/api/admin/events/${evId}/reward`);
+    expect(r.status).toBe(200);
+    expect(Array.isArray(r.json.rows)).toBe(true);
+    expect(r.json.rows.reduce((n: number, x: { yen: number }) => n + x.yen, 0)).toBe(r.json.paid);
+    expect(r.json.people).toBe(r.json.rows.length);
+    for (const x of r.json.rows) expect(x.yen).toBeLessThanOrEqual(1000);
+    expect((await get("/api/admin/events/nope/reward")).status).toBe(404);
+  });
+  it("1件の金額を空にすると、ふつうのイベントに戻る（上限も消える）", async () => {
+    const r = await req("PUT", `/api/admin/events/${evId}`, { name: "結合テストのお年玉", startsOn: day(-1), endsOn: day(5), goal: null, badgeName: null, tierLow: null, tierMid: null, tierHigh: null, rewardYen: null, rewardCapUser: 1000, rewardCapTotal: 30000 });
+    expect(r.status).toBe(200);
+    expect((r.json.events as EventInfo[]).find((e) => e.id === evId)!.reward).toBeNull();
+  });
+  it("お金のイベントでなければ送金リストは 409", async () => {
+    expect((await get(`/api/admin/events/${evId}/reward`)).status).toBe(409);
+  });
+  it("金額が 0 や小数は受け付けない", async () => {
+    const r = await post("/api/admin/events", { name: "x", startsOn: day(0), endsOn: day(1), rewardYen: 0 });
+    expect(r.status).toBe(400);
+    const r2 = await post("/api/admin/events", { name: "x", startsOn: day(0), endsOn: day(1), rewardYen: 10.5 });
+    expect(r2.status).toBe(400);
+  });
+  it("開始の時刻より前はトップに出ない・詳しい内容の画像を保存できる（docs/DECISIONS.md CE）", async () => {
+    const r = await req("PUT", `/api/admin/events/${evId}`, { name: "結合テストのお年玉", startsOn: day(0), endsOn: day(5), rewardYen: 10, startsTime: "23:59", detailImage: "/events/otoshidama-2027.jpg" });
+    expect(r.status).toBe(200);
+    const e = (r.json.events as EventInfo[]).find((x) => x.id === evId)!;
+    expect(e.startsTime).toBe("23:59");
+    expect(e.detailImage).toBe("/events/otoshidama-2027.jpg");
+    const b = await get("/api/bootstrap");
+    expect(b.json.event?.id).not.toBe(evId);
+    const r2 = await req("PUT", `/api/admin/events/${evId}`, { name: "結合テストのお年玉", startsOn: day(0), endsOn: day(5), rewardYen: 10, startsTime: "00:00", detailImage: "/events/otoshidama-2027.jpg" });
+    expect(r2.status).toBe(200);
+    expect((await get("/api/bootstrap")).json.event?.detailImage).toBe("/events/otoshidama-2027.jpg");
+    expect((await req("PUT", `/api/admin/events/${evId}`, { name: "x", startsOn: day(0), endsOn: day(5), detailImage: "javascript:x" })).status).toBe(400);
+    expect((await req("PUT", `/api/admin/events/${evId}`, { name: "x", startsOn: day(0), endsOn: day(5), startsTime: "25:00" })).status).toBe(400);
+  });
+  it("後片付け", async () => {
+    expect((await req("DELETE", `/api/admin/events/${evId}`)).status).toBe(200);
   });
 });

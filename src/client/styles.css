@@ -1042,3 +1042,29 @@ body:has(.tltabs) header{background:#fbfbfb}
 /* 起動演出：角を切ったボタン（自分の clip-path を持つもの）は、切り抜きで現れる動きを使わない（途中で角が四角になって見えるため） */
 .atabs button.on.boot,.btns .primary.boot,.links button.boot{animation-name:bootcut}
 @keyframes bootcut{0%{opacity:0;transform:translateX(-8px)}40%{opacity:1}100%{transform:none}}
+/* お金のイベント（お年玉チャレンジなど。docs/DECISIONS.md CD） */
+.evyen{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.evy-left{display:flex;justify-content:center}
+.evy-left>div{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.evy-left span{font-size:12px;font-weight:900;color:var(--sub);letter-spacing:.1em;margin-left:2px}
+.evy-left b{font-family:"Chakra Petch",sans-serif;font-size:44px;font-weight:700;color:var(--accent)}
+.evy-left b small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;font-weight:900;margin-left:2px}
+.evy-paid{align-self:flex-end;font-size:11px;color:var(--sub);font-weight:700}
+.evy-paid b{color:#000;font-weight:900}
+.evyen.full .evy-left b{color:var(--sub)}
+.rkyen{font-size:12px;color:var(--sub);font-weight:700;margin:-2px 0 6px}
+/* イベントの枠を押すと詳しい内容の画像（docs/DECISIONS.md CE） */
+.evhead{display:flex;flex-direction:column;gap:7px}
+.evlink{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;cursor:pointer;width:100%}
+.evlink:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.evmore{align-self:flex-start;font-size:11.5px;font-weight:900;color:var(--accent);margin-top:-18px}
+.evpost{max-height:88vh;overflow:auto}
+.evpost-body{min-height:120px}
+.evpost-body img{display:block;width:100%;height:auto;border:1.5px solid #000}
+.evpost .btns>*{flex:1}
+.evx{display:flex;flex-direction:column;align-items:center;gap:2px;margin:12px 0 4px;padding:12px;background:#000;color:#fff;text-decoration:none;font-weight:900;font-size:15px;box-shadow:4px 4px 0 var(--accent)}
+.payout{margin:-2px 0 10px;padding:10px 12px}
+.payout p{margin:0 0 8px;font-size:13px}
+.payout table{width:100%;border-collapse:collapse;font-size:13px}
+.payout th,.payout td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+.payout td:nth-child(n+2),.payout th:nth-child(n+2){text-align:right;white-space:nowrap}

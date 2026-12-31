@@ -262,7 +262,8 @@ publicRoutes.get("/users/:xid", async (c) => {
     rankTotal: r.view.total ? (r.total.find((x) => x.xId.toLowerCase() === k)?.rank ?? null) : null,
     rankMonth: r.view.month ? (r.month.find((x) => x.xId.toLowerCase() === k)?.rank ?? null) : null,
     rankingActive: active,
-    event: r.event ? { name: r.event.info.name, badgeName: r.event.info.badgeName, tiers: r.event.info.tiers, points: u?.event ?? 0, rank: evRank, badge: nowBadge(r.event.info, u?.event ?? 0, excluded ? null : (r.event.rows.find((x) => x.xId.toLowerCase() === k)?.rank ?? null)) } : null,
+    // お金のイベント（お年玉チャレンジなど）は、投稿者のページには出さない（いつもの合わせポイントのまま。docs/DECISIONS.md CD）
+    event: r.event && !r.event.info.reward ? { name: r.event.info.name, badgeName: r.event.info.badgeName, tiers: r.event.info.tiers, points: u?.event ?? 0, rank: evRank, badge: nowBadge(r.event.info, u?.event ?? 0, excluded ? null : (r.event.rows.find((x) => x.xId.toLowerCase() === k)?.rank ?? null)) } : null,
     // 開催中のイベントの合わせ賞は、達成したらすぐ「獲得したイベントバッジ」に出す（順位のバッジは終了後に確定）
     eventBadges: [
       ...(() => {

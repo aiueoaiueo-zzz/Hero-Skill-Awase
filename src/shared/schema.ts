@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ATTACK_TYPES, CONTACT_KINDS, CONTACT_LIMITS, CUE_TYPES, LIMITS } from "./constants";
 import { X_ID_RE, normalizeXId } from "./ranking";
+import { DETAIL_IMAGE_RE } from "./reward";
 
 // 文字数は「文字」単位で数える（絵文字なども 1 文字。D1 の length() と同じ数え方）
 const chars = (s: string) => Array.from(s).length;
@@ -198,6 +199,13 @@ export const eventSchema = z
     tierLow: tierSchema,
     tierMid: tierSchema,
     tierHigh: tierSchema,
+    // お金のイベント（docs/DECISIONS.md CD）。1 件の金額が空なら今までどおりポイントのイベント
+    rewardYen: z.number().int().min(1).max(100000).nullable().optional(),
+    rewardCapUser: z.number().int().min(1).max(10000000).nullable().optional(),
+    rewardCapTotal: z.number().int().min(1).max(100000000).nullable().optional(),
+    // 開始の時刻と、詳しい内容の画像（docs/DECISIONS.md CE）
+    startsTime: z.string().regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/).nullable().optional(),
+    detailImage: z.string().trim().max(300).regex(DETAIL_IMAGE_RE, "画像のパスか URL を入れてください").nullable().optional().or(z.literal("")),
   })
   .refine((v) => v.endsOn >= v.startsOn, { message: "終了日は開始日以降にしてください" })
   .refine(

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import type { EventInfo, FeaturedHero } from "../../../shared/types";
+import { Fragment, useEffect, useState } from "react";
+import type { EventInfo, FeaturedHero, RewardPayout } from "../../../shared/types";
+import { fmtYen } from "../../../shared/reward";
 import { api, ApiError, useApi } from "../../lib/api";
 import { useData } from "../../lib/data";
 import { useBootFx } from "../../lib/fx";
@@ -53,6 +54,13 @@ export function AdminEvents() {
   const [tl, setTl] = useState("");
   const [tm, setTm] = useState("");
   const [th, setTh] = useState("");
+  // お金のイベント（docs/DECISIONS.md CD）
+  const [ry, setRy] = useState("");
+  const [rcu, setRcu] = useState("");
+  const [rct, setRct] = useState("");
+  // 開始の時刻と詳しい内容の画像（docs/DECISIONS.md CE）
+  const [st, setSt] = useState("");
+  const [pu, setPu] = useState("");
   // 編集中のイベント（null なら追加）
   const [editId, setEditId] = useState<string | null>(null);
   const num = (s: string) => (s.trim() ? Number(s) : null);
@@ -66,15 +74,22 @@ export function AdminEvents() {
     setTl(e.tiers.low != null ? String(e.tiers.low) : "");
     setTm(e.tiers.mid != null ? String(e.tiers.mid) : "");
     setTh(e.tiers.high != null ? String(e.tiers.high) : "");
+    setRy(e.reward ? String(e.reward.perTiming) : "");
+    setRcu(e.reward?.capUser != null ? String(e.reward.capUser) : "");
+    setRct(e.reward?.capTotal != null ? String(e.reward.capTotal) : "");
+    setSt(e.startsTime ?? "");
+    setPu(e.detailImage ?? "");
     setTimeout(() => document.getElementById("ev-form")?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
   };
   const saveEvent = async () => {
-    const body = JSON.stringify({ name, startsOn: es, endsOn: ee, goal: num(goal), badgeName: bn.trim() || null, tierLow: num(tl), tierMid: num(tm), tierHigh: num(th) });
+    const body = JSON.stringify({ name, startsOn: es, endsOn: ee, goal: num(goal), badgeName: bn.trim() || null, tierLow: num(tl), tierMid: num(tm), tierHigh: num(th), rewardYen: num(ry), rewardCapUser: num(rcu), rewardCapTotal: num(rct), startsTime: st || null, detailImage: pu.trim() || null });
     const ok = editId
       ? await run(() => api<Data>(`/api/admin/events/${editId}`, { method: "PUT", body }), "保存しました")
       : await run(() => api<Data>("/api/admin/events", { method: "POST", body }), "イベントを追加しました");
     if (ok) setEditId(null);
   };
+  // お金のイベントの送金リスト（docs/DECISIONS.md CF）
+  const [payId, setPayId] = useState<string | null>(null);
   // 今週のキャラの追加（1 週間ずつ。直前の予定の翌日から始まるように初期値を入れる）
   const nextStart = data?.featured.length ? addDays(data.featured[data.featured.length - 1].endsOn, 1) : today();
   const [fh, setFh] = useState("");
@@ -111,12 +126,15 @@ export function AdminEvents() {
           {data.events.map((e) => {
             const st = stateOf(e.startsOn, e.endsOn);
             return (
-              <div className="evrow" key={e.id}>
+              <Fragment key={e.id}>
+              <div className="evrow">
                 <span className={`evst ${st.cls}`}>{st.label}</span>
                 <div className="evmain">
                   <b>{e.name}</b>
                   <span>
-                    {fmtMd(e.startsOn)} 〜 {fmtMd(e.endsOn)}
+                    {fmtMd(e.startsOn)}
+                    {e.startsTime ? ` ${e.startsTime}` : ""} 〜 {fmtMd(e.endsOn)}
+                    {e.startsTime ? " 23:59" : ""}
                     {e.goal ? `・目標 ${e.goal} タイミング` : ""}
                   </span>
                   <span>
@@ -125,6 +143,11 @@ export function AdminEvents() {
                       : "バッジなし"}
                     {e.finalizedAt && `・確定済み（${e.badgeCount}人）`}
                   </span>
+                  {e.reward && (
+                    <span>
+                      お金のイベント：1件 {e.reward.perTiming}円・1人 最大{e.reward.capUser ?? "なし"}{e.reward.capUser != null ? "円" : ""}・全体 {e.reward.capTotal ?? "上限なし"}{e.reward.capTotal != null ? "円" : ""}
+                    </span>
+                  )}
                 </div>
                 {st.cls === "done" && e.badgeName && (
                   <ArmedButton
@@ -134,11 +157,18 @@ export function AdminEvents() {
                     onConfirm={() => run(() => api<Data>(`/api/admin/events/${e.id}/finalize`, { method: "POST" }), "バッジを確定しました")}
                   />
                 )}
+                {e.reward && (
+                  <button className="sbtn" aria-expanded={payId === e.id} onClick={() => setPayId(payId === e.id ? null : e.id)}>
+                    送金リスト
+                  </button>
+                )}
                 <button className="sbtn" onClick={() => startEdit(e)}>
                   編集
                 </button>
                 <ArmedButton className="sbtn danger" label="削除" armedLabel="確定" onConfirm={() => run(() => api<Data>(`/api/admin/events/${e.id}`, { method: "DELETE" }), "削除しました")} />
               </div>
+              {payId === e.id && <Payout id={e.id} />}
+              </Fragment>
             );
           })}
           <div className="box evform" id="ev-form">
@@ -159,6 +189,14 @@ export function AdminEvents() {
                 <input className="inp" id="ev-end" type="date" value={ee} onChange={(e) => setEe(e.target.value)} />
               </label>
             </div>
+            <label>
+              開始の時刻（任意。空なら開始日の 0 時から。この時刻からトップに出て、承認された合わせを数え始めます）
+              <input className="inp" id="ev-time" type="time" value={st} onChange={(e) => setSt(e.target.value)} />
+            </label>
+            <label>
+              詳しい内容の画像（任意。入れると、トップのイベントの枠を押したときにこの画像を見せます。お年玉チャレンジは /events/otoshidama-2027.jpg）
+              <input className="inp" id="ev-image" inputMode="url" maxLength={300} placeholder="/events/otoshidama-2027.jpg" value={pu} onChange={(e) => setPu(e.target.value)} />
+            </label>
             <label>
               目標のタイミング数（任意。イベント期間中に承認されたタイミングの数）
               <input className="inp" id="ev-goal" type="number" inputMode="numeric" min={1} placeholder="例：50" value={goal} onChange={(e) => setGoal(e.target.value)} />
@@ -181,6 +219,23 @@ export function AdminEvents() {
                 <label key={id}>
                   {lb}（pt 以上）
                   <input className="inp" id={id} type="number" inputMode="decimal" min={0.5} step={0.5} value={v} onChange={(e) => set(e.target.value)} />
+                </label>
+              ))}
+            </div>
+            <p className="evnote">
+              お金のイベント（任意。お年玉チャレンジなど）：1件の金額を入れると、イベント期間中に承認された合わせ1件ごとに、承認された順（早い者勝ち）でその金額を数えます。ランキングは金額で並び、トップの枠に「達成済み・残り」の金額が出ます。空なら今までどおりポイントのイベントです。
+            </p>
+            <div className="evdates ev3">
+              {(
+                [
+                  ["1件の金額（円）", ry, setRy, "ev-ry"],
+                  ["1人の上限（円）", rcu, setRcu, "ev-rcu"],
+                  ["全体の上限（円）", rct, setRct, "ev-rct"],
+                ] as const
+              ).map(([lb, v, set, id]) => (
+                <label key={id}>
+                  {lb}
+                  <input className="inp" id={id} type="number" inputMode="numeric" min={1} step={1} value={v} onChange={(e) => set(e.target.value)} />
                 </label>
               ))}
             </div>
@@ -249,5 +304,64 @@ export function AdminEvents() {
         </>
       )}
     </AdminLayout>
+  );
+}
+
+/** お金のイベントの送金リスト：誰に何円送るか。10円の人も全員出す。コピーして送金の記録に使える */
+function Payout({ id }: { id: string }) {
+  const [d, setD] = useState<RewardPayout | null>(null);
+  const [err, setErr] = useState(false);
+  useEffect(() => {
+    api<RewardPayout>(`/api/admin/events/${id}/reward`).then(setD, () => setErr(true));
+  }, [id]);
+  if (err) return <div className="empty">送金リストを読み込めませんでした</div>;
+  if (!d) return <div className="empty">読み込み中…</div>;
+  const text = ["X の ID\t件数\t金額（円）", ...d.rows.map((r) => `@${r.xId}\t${r.count}\t${r.yen}`), `合計\t\t${d.paid}`].join("\n");
+  return (
+    <div className="box payout">
+      <p>
+        <b>送金リスト</b>（{d.people}人・合計 {fmtYen(d.paid)}円。承認された順に数えた今の金額。期間が終わるまでは増えます）
+      </p>
+      {d.rows.length === 0 ? (
+        <div className="empty">まだ対象の合わせがありません</div>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>X の ID</th>
+              <th>件数</th>
+              <th>金額</th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.rows.map((r) => (
+              <tr key={r.xId}>
+                <td>
+                  <a href={`https://x.com/${encodeURIComponent(r.xId)}`} target="_blank" rel="noopener noreferrer">
+                    @{r.xId}
+                  </a>
+                </td>
+                <td>{r.count}件</td>
+                <td>{fmtYen(r.yen)}円</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <div className="btns">
+        <button
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(text);
+              toast("コピーしました（表計算に貼り付けられます）");
+            } catch {
+              toast("コピーできませんでした");
+            }
+          }}
+        >
+          リストをコピー
+        </button>
+      </div>
+    </div>
   );
 }
