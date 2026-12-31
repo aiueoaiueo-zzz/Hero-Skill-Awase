@@ -339,18 +339,18 @@ describe("お金のイベント（お年玉チャレンジなど。docs/DECISION
     const r2 = await post("/api/admin/events", { name: "x", startsOn: day(0), endsOn: day(1), rewardYen: 10.5 });
     expect(r2.status).toBe(400);
   });
-  it("開始の時刻より前はトップに出ない・X のポストの URL を保存できる（docs/DECISIONS.md CE）", async () => {
-    const r = await req("PUT", `/api/admin/events/${evId}`, { name: "結合テストのお年玉", startsOn: day(0), endsOn: day(5), rewardYen: 10, startsTime: "23:59", postUrl: "https://x.com/hiroapp/status/123" });
+  it("開始の時刻より前はトップに出ない・詳しい内容の画像を保存できる（docs/DECISIONS.md CE）", async () => {
+    const r = await req("PUT", `/api/admin/events/${evId}`, { name: "結合テストのお年玉", startsOn: day(0), endsOn: day(5), rewardYen: 10, startsTime: "23:59", detailImage: "/events/otoshidama-2027.jpg" });
     expect(r.status).toBe(200);
     const e = (r.json.events as EventInfo[]).find((x) => x.id === evId)!;
     expect(e.startsTime).toBe("23:59");
-    expect(e.postUrl).toBe("https://x.com/hiroapp/status/123");
+    expect(e.detailImage).toBe("/events/otoshidama-2027.jpg");
     const b = await get("/api/bootstrap");
     expect(b.json.event?.id).not.toBe(evId);
-    const r2 = await req("PUT", `/api/admin/events/${evId}`, { name: "結合テストのお年玉", startsOn: day(0), endsOn: day(5), rewardYen: 10, startsTime: "00:00", postUrl: "https://x.com/hiroapp/status/123" });
+    const r2 = await req("PUT", `/api/admin/events/${evId}`, { name: "結合テストのお年玉", startsOn: day(0), endsOn: day(5), rewardYen: 10, startsTime: "00:00", detailImage: "/events/otoshidama-2027.jpg" });
     expect(r2.status).toBe(200);
-    expect((await get("/api/bootstrap")).json.event?.postUrl).toBe("https://x.com/hiroapp/status/123");
-    expect((await req("PUT", `/api/admin/events/${evId}`, { name: "x", startsOn: day(0), endsOn: day(5), postUrl: "https://example.com/x" })).status).toBe(400);
+    expect((await get("/api/bootstrap")).json.event?.detailImage).toBe("/events/otoshidama-2027.jpg");
+    expect((await req("PUT", `/api/admin/events/${evId}`, { name: "x", startsOn: day(0), endsOn: day(5), detailImage: "javascript:x" })).status).toBe(400);
     expect((await req("PUT", `/api/admin/events/${evId}`, { name: "x", startsOn: day(0), endsOn: day(5), startsTime: "25:00" })).status).toBe(400);
   });
   it("後片付け", async () => {

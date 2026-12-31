@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { ATTACK_TYPES, CONTACT_KINDS, CONTACT_LIMITS, CUE_TYPES, LIMITS } from "./constants";
 import { X_ID_RE, normalizeXId } from "./ranking";
-import { X_POST_RE } from "./reward";
+import { DETAIL_IMAGE_RE } from "./reward";
 
 // 文字数は「文字」単位で数える（絵文字なども 1 文字。D1 の length() と同じ数え方）
 const chars = (s: string) => Array.from(s).length;
@@ -203,9 +203,9 @@ export const eventSchema = z
     rewardYen: z.number().int().min(1).max(100000).nullable().optional(),
     rewardCapUser: z.number().int().min(1).max(10000000).nullable().optional(),
     rewardCapTotal: z.number().int().min(1).max(100000000).nullable().optional(),
-    // 開始の時刻と、詳しく見るための X のポスト（docs/DECISIONS.md CE）
+    // 開始の時刻と、詳しい内容の画像（docs/DECISIONS.md CE）
     startsTime: z.string().regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/).nullable().optional(),
-    postUrl: z.string().trim().max(200).regex(X_POST_RE, "X のポストの URL を入れてください").nullable().optional().or(z.literal("")),
+    detailImage: z.string().trim().max(300).regex(DETAIL_IMAGE_RE, "画像のパスか URL を入れてください").nullable().optional().or(z.literal("")),
   })
   .refine((v) => v.endsOn >= v.startsOn, { message: "終了日は開始日以降にしてください" })
   .refine(

@@ -57,7 +57,7 @@ export function AdminEvents() {
   const [ry, setRy] = useState("");
   const [rcu, setRcu] = useState("");
   const [rct, setRct] = useState("");
-  // 開始の時刻と X のポスト（docs/DECISIONS.md CE）
+  // 開始の時刻と詳しい内容の画像（docs/DECISIONS.md CE）
   const [st, setSt] = useState("");
   const [pu, setPu] = useState("");
   // 編集中のイベント（null なら追加）
@@ -77,11 +77,11 @@ export function AdminEvents() {
     setRcu(e.reward?.capUser != null ? String(e.reward.capUser) : "");
     setRct(e.reward?.capTotal != null ? String(e.reward.capTotal) : "");
     setSt(e.startsTime ?? "");
-    setPu(e.postUrl ?? "");
+    setPu(e.detailImage ?? "");
     setTimeout(() => document.getElementById("ev-form")?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
   };
   const saveEvent = async () => {
-    const body = JSON.stringify({ name, startsOn: es, endsOn: ee, goal: num(goal), badgeName: bn.trim() || null, tierLow: num(tl), tierMid: num(tm), tierHigh: num(th), rewardYen: num(ry), rewardCapUser: num(rcu), rewardCapTotal: num(rct), startsTime: st || null, postUrl: pu.trim() || null });
+    const body = JSON.stringify({ name, startsOn: es, endsOn: ee, goal: num(goal), badgeName: bn.trim() || null, tierLow: num(tl), tierMid: num(tm), tierHigh: num(th), rewardYen: num(ry), rewardCapUser: num(rcu), rewardCapTotal: num(rct), startsTime: st || null, detailImage: pu.trim() || null });
     const ok = editId
       ? await run(() => api<Data>(`/api/admin/events/${editId}`, { method: "PUT", body }), "保存しました")
       : await run(() => api<Data>("/api/admin/events", { method: "POST", body }), "イベントを追加しました");
@@ -130,6 +130,7 @@ export function AdminEvents() {
                   <span>
                     {fmtMd(e.startsOn)}
                     {e.startsTime ? ` ${e.startsTime}` : ""} 〜 {fmtMd(e.endsOn)}
+                    {e.startsTime ? " 23:59" : ""}
                     {e.goal ? `・目標 ${e.goal} タイミング` : ""}
                   </span>
                   <span>
@@ -182,8 +183,8 @@ export function AdminEvents() {
               <input className="inp" id="ev-time" type="time" value={st} onChange={(e) => setSt(e.target.value)} />
             </label>
             <label>
-              X のポストの URL（任意。入れると、トップのイベントの枠を押したときにこのポストを埋め込んで見せます）
-              <input className="inp" id="ev-post" type="url" inputMode="url" maxLength={200} placeholder="https://x.com/…/status/…" value={pu} onChange={(e) => setPu(e.target.value)} />
+              詳しい内容の画像（任意。入れると、トップのイベントの枠を押したときにこの画像を見せます。お年玉チャレンジは /events/otoshidama-2027.jpg）
+              <input className="inp" id="ev-image" inputMode="url" maxLength={300} placeholder="/events/otoshidama-2027.jpg" value={pu} onChange={(e) => setPu(e.target.value)} />
             </label>
             <label>
               目標のタイミング数（任意。イベント期間中に承認されたタイミングの数）

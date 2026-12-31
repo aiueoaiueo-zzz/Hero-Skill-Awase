@@ -87,8 +87,8 @@ export type EventInfo = {
   reward: { perTiming: number; capUser: number | null; capTotal: number | null } | null;
   /** 開始日の何時から（日本時間の HH:MM）。null なら 0 時から（docs/DECISIONS.md CE） */
   startsTime: string | null;
-  /** トップの枠を押したときに埋め込んで見せる X のポストの URL */
-  postUrl: string | null;
+  /** トップの枠を押したときに見せる、詳しい内容の画像（/events/… のパスか https の URL） */
+  detailImage: string | null;
 };
 /** 確定したイベントのバッジ（投稿者ページ） */
 export type EventBadge = { label: string; kind: EventBadgeKind; eventName: string; endsOn: string };

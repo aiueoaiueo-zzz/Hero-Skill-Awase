@@ -40,9 +40,5 @@ export const eventRange = (startsOn: string, endsOn: string, startsTime?: string
   end: Date.parse(endsOn + "T00:00:00Z") - 9 * 3600_000 + 86400_000,
 });
 
-/** X のポストの URL（https://x.com/ID/status/数字）か。埋め込みには twitter.com の形にして渡す */
-export const X_POST_RE = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/(\d{1,25})(?:[/?#].*)?$/;
-export const embedPostUrl = (u: string) => {
-  const m = u.trim().match(/^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d{1,25})/);
-  return m ? `https://twitter.com/${m[1]}/status/${m[2]}` : null;
-};
+/** 詳しい内容の画像：サイトの中のパス（/events/○○.jpg など）か https の URL */
+export const DETAIL_IMAGE_RE = /^(?:\/[A-Za-z0-9_\-./]+|https:\/\/[^\s"'<>]+)\.(?:png|jpe?g|webp)$/i;

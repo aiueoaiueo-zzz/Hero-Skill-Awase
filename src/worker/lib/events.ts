@@ -11,10 +11,10 @@ type EventRow = {
   id: string; name: string; starts_on: string; ends_on: string; goal: number | null;
   badge_name: string | null; tier_low: number | null; tier_mid: number | null; tier_high: number | null; finalized_at: string | null; badge_count?: number;
   reward_yen: number | null; reward_cap_user: number | null; reward_cap_total: number | null;
-  starts_time: string | null; post_url: string | null;
+  starts_time: string | null; detail_image: string | null;
 };
 /** events の読み出しに使う列 */
-export const EVENT_COLS = "id, name, starts_on, ends_on, goal, badge_name, tier_low, tier_mid, tier_high, finalized_at, reward_yen, reward_cap_user, reward_cap_total, starts_time, post_url";
+export const EVENT_COLS = "id, name, starts_on, ends_on, goal, badge_name, tier_low, tier_mid, tier_high, finalized_at, reward_yen, reward_cap_user, reward_cap_total, starts_time, detail_image";
 type FeaturedRow = { id: string; hero_id: string; starts_on: string; ends_on: string };
 export const toEvent = (r: EventRow): EventInfo => ({
   id: r.id,
@@ -28,7 +28,7 @@ export const toEvent = (r: EventRow): EventInfo => ({
   badgeCount: r.badge_count ?? 0,
   reward: r.reward_yen ? { perTiming: r.reward_yen, capUser: r.reward_cap_user, capTotal: r.reward_cap_total } : null,
   startsTime: r.starts_time,
-  postUrl: r.post_url,
+  detailImage: r.detail_image,
 });
 export type { EventRow };
 const toFeatured = (r: FeaturedRow): FeaturedHero => ({ id: r.id, heroId: r.hero_id, startsOn: r.starts_on, endsOn: r.ends_on });

@@ -1053,13 +1053,12 @@ body:has(.tltabs) header{background:#fbfbfb}
 .evy-paid b{color:#000;font-weight:900}
 .evyen.full .evy-left b{color:var(--sub)}
 .rkyen{font-size:12px;color:var(--sub);font-weight:700;margin:-2px 0 6px}
-/* イベントの枠を押すと X のポスト（docs/DECISIONS.md CE） */
+/* イベントの枠を押すと詳しい内容の画像（docs/DECISIONS.md CE） */
 .evhead{display:flex;flex-direction:column;gap:7px}
 .evlink{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;cursor:pointer;width:100%}
 .evlink:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .evmore{align-self:flex-start;font-size:11.5px;font-weight:900;color:var(--accent);margin-top:-18px}
 .evpost{max-height:88vh;overflow:auto}
-.evpost-body{min-height:120px;display:flex;justify-content:center}
-.evpost-body .twitter-tweet{margin:0 auto!important}
-.evpost .btns a.sbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.evpost-body{min-height:120px}
+.evpost-body img{display:block;width:100%;height:auto;border:1.5px solid #000}
 .evpost .btns>*{flex:1}

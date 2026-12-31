@@ -88,8 +88,8 @@ jobs:
         if: steps.check.outputs.ready == 'true'
         # 1/1 の 12 時より前にデプロイしたときは、すぐ確かめられるようにデプロイした時刻から出す
         run: |
-          npx wrangler d1 execute DB --remote -y --command "INSERT INTO events (id, name, starts_on, starts_time, ends_on, goal, reward_yen, reward_cap_user, reward_cap_total, created_at)
-            SELECT 'staging-otoshidama', 'お年玉チャレンジ', '2027-01-01', CASE WHEN date('now', '+9 hours') = '2027-01-01' THEN min(strftime('%H:%M', 'now', '+9 hours'), '12:00') ELSE '12:00' END, '2027-01-07', NULL, 10, 1000, 30000, datetime('now')
+          npx wrangler d1 execute DB --remote -y --command "INSERT INTO events (id, name, starts_on, starts_time, detail_image, ends_on, goal, reward_yen, reward_cap_user, reward_cap_total, created_at)
+            SELECT 'staging-otoshidama', 'お年玉チャレンジ', '2027-01-01', CASE WHEN date('now', '+9 hours') = '2027-01-01' THEN min(strftime('%H:%M', 'now', '+9 hours'), '12:00') ELSE '12:00' END, '/events/otoshidama-2027.jpg', '2027-01-07', NULL, 10, 1000, 30000, datetime('now')
             WHERE NOT EXISTS (SELECT 1 FROM events WHERE reward_yen IS NOT NULL)"
 
       - name: 一般向けの Worker をデプロイ（hs-awase-staging）

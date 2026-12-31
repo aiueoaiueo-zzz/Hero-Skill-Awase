@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router";
 import { useData } from "../lib/data";
 import { Avatar } from "./Avatar";
 import { fmtMd } from "../lib/ui";
-import { embedPostUrl, fmtYen } from "../../shared/reward";
+import { fmtYen } from "../../shared/reward";
 
 /** トップ：開催中のイベントと今週のキャラ（docs/DECISIONS.md AL）。どちらもなければ何も出さない */
 export function EventBox() {
@@ -15,8 +15,8 @@ export function EventBox() {
   const pct = event?.goal ? Math.min(100, Math.round((event.filled / event.goal) * 100)) : null;
   // 目標に届いたら「目標達成！」。そのあとも集まった数は増えていく（docs/DECISIONS.md BP）
   const done = !!event?.goal && event.filled >= event.goal;
-  // X のポストが登録されていれば、イベントの部分を押すとポストを埋め込んで見せる（docs/DECISIONS.md CE）
-  const post = event?.postUrl ? embedPostUrl(event.postUrl) : null;
+  // 詳しい内容の画像があれば、イベントの部分を押すと画像を見せる（docs/DECISIONS.md CE）
+  const post = event?.detailImage ?? null;
   const [open, setOpen] = useState(false);
   const head = event && (
     <>
@@ -26,6 +26,7 @@ export function EventBox() {
         <span className="evdate">
           {fmtMd(event.startsOn)}
           {event.startsTime && ` ${event.startsTime}`}〜{fmtMd(event.endsOn)}
+          {event.startsTime && " 23:59"}
         </span>
       </div>
       {/* お金のイベント：今までに配った金額と、残り（docs/DECISIONS.md CD） */}
@@ -42,7 +43,7 @@ export function EventBox() {
       ) : (
         head
       )}
-      {open && post && <PostSheet url={post} title={event!.name} onClose={() => setOpen(false)} />}
+      {open && post && <DetailSheet src={post} title={event!.name} onClose={() => setOpen(false)} />}
       {event && !event.reward && (
         <div className={`evprog ${done ? "done" : ""}`}>
           <div className="evnum">
@@ -109,39 +110,21 @@ function RewardProgress({ reward, paid }: { reward: { perTiming: number; capUser
   );
 }
 
-/** X の公式の埋め込み（widgets.js）でポストを見せるシート。読み込めないときはポストへのリンクのまま */
-function PostSheet({ url, title, onClose }: { url: string; title: string; onClose: () => void }) {
-  const ref = useRef<HTMLDivElement>(null);
+/** 詳しい内容の画像を見せるシート */
+function DetailSheet({ src, title, onClose }: { src: string; title: string; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    type Tw = { widgets?: { load: (el?: HTMLElement) => void } };
-    const w = window as unknown as { twttr?: Tw };
-    const load = () => ref.current && w.twttr?.widgets?.load(ref.current);
-    if (w.twttr?.widgets) load();
-    else if (!document.getElementById("x-widgets")) {
-      const sc = document.createElement("script");
-      sc.id = "x-widgets";
-      sc.async = true;
-      sc.src = "https://platform.twitter.com/widgets.js";
-      sc.onload = load;
-      document.body.appendChild(sc);
-    } else document.getElementById("x-widgets")!.addEventListener("load", load);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
   return createPortal(
     <div className="modal" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="sheet evpost" role="dialog" aria-label={title}>
         <h2>{title}</h2>
-        <div className="evpost-body" ref={ref}>
-          <blockquote className="twitter-tweet" data-lang="ja" data-dnt="true">
-            <a href={url}>X でポストを見る</a>
-          </blockquote>
+        <div className="evpost-body">
+          <img src={src} alt={`${title}の詳しい内容`} />
         </div>
         <div className="btns">
-          <a className="sbtn" href={url.replace("https://twitter.com/", "https://x.com/")} target="_blank" rel="noopener noreferrer">
-            X で開く
-          </a>
           <button onClick={onClose}>閉じる</button>
         </div>
       </div>
