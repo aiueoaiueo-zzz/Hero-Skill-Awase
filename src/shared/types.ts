@@ -350,3 +350,6 @@ export type AdminContact = {
   createdAt: string;
   doneAt: string | null;
 };
+
+/** 管理：お金のイベントの送金リスト（docs/DECISIONS.md CF） */
+export type RewardPayout = { rows: { xId: string; yen: number; count: number }[]; paid: number; people: number };

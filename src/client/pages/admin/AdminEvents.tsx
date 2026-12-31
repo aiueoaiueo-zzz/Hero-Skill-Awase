@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import type { EventInfo, FeaturedHero } from "../../../shared/types";
+import { Fragment, useEffect, useState } from "react";
+import type { EventInfo, FeaturedHero, RewardPayout } from "../../../shared/types";
+import { fmtYen } from "../../../shared/reward";
 import { api, ApiError, useApi } from "../../lib/api";
 import { useData } from "../../lib/data";
 import { useBootFx } from "../../lib/fx";
@@ -87,6 +88,8 @@ export function AdminEvents() {
       : await run(() => api<Data>("/api/admin/events", { method: "POST", body }), "イベントを追加しました");
     if (ok) setEditId(null);
   };
+  // お金のイベントの送金リスト（docs/DECISIONS.md CF）
+  const [payId, setPayId] = useState<string | null>(null);
   // 今週のキャラの追加（1 週間ずつ。直前の予定の翌日から始まるように初期値を入れる）
   const nextStart = data?.featured.length ? addDays(data.featured[data.featured.length - 1].endsOn, 1) : today();
   const [fh, setFh] = useState("");
@@ -123,7 +126,8 @@ export function AdminEvents() {
           {data.events.map((e) => {
             const st = stateOf(e.startsOn, e.endsOn);
             return (
-              <div className="evrow" key={e.id}>
+              <Fragment key={e.id}>
+              <div className="evrow">
                 <span className={`evst ${st.cls}`}>{st.label}</span>
                 <div className="evmain">
                   <b>{e.name}</b>
@@ -153,11 +157,18 @@ export function AdminEvents() {
                     onConfirm={() => run(() => api<Data>(`/api/admin/events/${e.id}/finalize`, { method: "POST" }), "バッジを確定しました")}
                   />
                 )}
+                {e.reward && (
+                  <button className="sbtn" aria-expanded={payId === e.id} onClick={() => setPayId(payId === e.id ? null : e.id)}>
+                    送金リスト
+                  </button>
+                )}
                 <button className="sbtn" onClick={() => startEdit(e)}>
                   編集
                 </button>
                 <ArmedButton className="sbtn danger" label="削除" armedLabel="確定" onConfirm={() => run(() => api<Data>(`/api/admin/events/${e.id}`, { method: "DELETE" }), "削除しました")} />
               </div>
+              {payId === e.id && <Payout id={e.id} />}
+              </Fragment>
             );
           })}
           <div className="box evform" id="ev-form">
@@ -293,5 +304,64 @@ export function AdminEvents() {
         </>
       )}
     </AdminLayout>
+  );
+}
+
+/** お金のイベントの送金リスト：誰に何円送るか。10円の人も全員出す。コピーして送金の記録に使える */
+function Payout({ id }: { id: string }) {
+  const [d, setD] = useState<RewardPayout | null>(null);
+  const [err, setErr] = useState(false);
+  useEffect(() => {
+    api<RewardPayout>(`/api/admin/events/${id}/reward`).then(setD, () => setErr(true));
+  }, [id]);
+  if (err) return <div className="empty">送金リストを読み込めませんでした</div>;
+  if (!d) return <div className="empty">読み込み中…</div>;
+  const text = ["X の ID\t件数\t金額（円）", ...d.rows.map((r) => `@${r.xId}\t${r.count}\t${r.yen}`), `合計\t\t${d.paid}`].join("\n");
+  return (
+    <div className="box payout">
+      <p>
+        <b>送金リスト</b>（{d.people}人・合計 {fmtYen(d.paid)}円。承認された順に数えた今の金額。期間が終わるまでは増えます）
+      </p>
+      {d.rows.length === 0 ? (
+        <div className="empty">まだ対象の合わせがありません</div>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>X の ID</th>
+              <th>件数</th>
+              <th>金額</th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.rows.map((r) => (
+              <tr key={r.xId}>
+                <td>
+                  <a href={`https://x.com/${encodeURIComponent(r.xId)}`} target="_blank" rel="noopener noreferrer">
+                    @{r.xId}
+                  </a>
+                </td>
+                <td>{r.count}件</td>
+                <td>{fmtYen(r.yen)}円</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <div className="btns">
+        <button
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(text);
+              toast("コピーしました（表計算に貼り付けられます）");
+            } catch {
+              toast("コピーできませんでした");
+            }
+          }}
+        >
+          リストをコピー
+        </button>
+      </div>
+    </div>
   );
 }

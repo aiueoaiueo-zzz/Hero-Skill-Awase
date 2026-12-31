@@ -3,7 +3,9 @@ import { Hono } from "hono";
 import { eventSchema, featuredSchema } from "../../shared/schema";
 import type { AppEnv } from "../env";
 import { finalizeEvent } from "../lib/event-badges";
-import { listEvents } from "../lib/events";
+import { EVENT_COLS, listEvents, toEvent, type EventRow } from "../lib/events";
+import { rewardFor } from "../lib/reward";
+import type { RewardPayout } from "../../shared/types";
 import { nowIso, ulid } from "../lib/ids";
 import { parseBody } from "../lib/body";
 
@@ -31,6 +33,17 @@ adminEventRoutes.put("/:id", async (c) => {
     .run();
   if (!r.meta.changes) return c.json({ error: "not_found" }, 404);
   return c.json(await listEvents(c.env));
+});
+
+/** お金のイベントの送金リスト：誰に何円送るか（10円でも全員。金額の多い順。docs/DECISIONS.md CF） */
+adminEventRoutes.get("/:id/reward", async (c) => {
+  const row = await c.env.DB.prepare(`SELECT ${EVENT_COLS} FROM events WHERE id = ?`).bind(c.req.param("id")).first<EventRow>();
+  if (!row) return c.json({ error: "not_found" }, 404);
+  const ev = toEvent(row);
+  if (!ev.reward) return c.json({ error: "not_reward" }, 409);
+  const r = await rewardFor(c.env, ev.startsOn, ev.endsOn, ev.reward, ev.startsTime);
+  const rows = [...r.users.values()].sort((a, b) => b.yen - a.yen || a.at.localeCompare(b.at)).map((u) => ({ xId: u.xId, yen: u.yen, count: u.count }));
+  return c.json<RewardPayout>({ rows, paid: r.paid, people: rows.length });
 });
 
 /** バッジを確定する（終了したイベントだけ。やり直すと付け直す。docs/DECISIONS.md BM） */

@@ -328,10 +328,22 @@ describe("お金のイベント（お年玉チャレンジなど。docs/DECISION
     expect(typeof b.json.event.paid).toBe("number");
     expect(b.json.event.paid).toBeLessThanOrEqual(30000);
   });
+  it("送金リスト：誰に何円か（合計は配った金額と同じ。docs/DECISIONS.md CF）", async () => {
+    const r = await get(`/api/admin/events/${evId}/reward`);
+    expect(r.status).toBe(200);
+    expect(Array.isArray(r.json.rows)).toBe(true);
+    expect(r.json.rows.reduce((n: number, x: { yen: number }) => n + x.yen, 0)).toBe(r.json.paid);
+    expect(r.json.people).toBe(r.json.rows.length);
+    for (const x of r.json.rows) expect(x.yen).toBeLessThanOrEqual(1000);
+    expect((await get("/api/admin/events/nope/reward")).status).toBe(404);
+  });
   it("1件の金額を空にすると、ふつうのイベントに戻る（上限も消える）", async () => {
     const r = await req("PUT", `/api/admin/events/${evId}`, { name: "結合テストのお年玉", startsOn: day(-1), endsOn: day(5), goal: null, badgeName: null, tierLow: null, tierMid: null, tierHigh: null, rewardYen: null, rewardCapUser: 1000, rewardCapTotal: 30000 });
     expect(r.status).toBe(200);
     expect((r.json.events as EventInfo[]).find((e) => e.id === evId)!.reward).toBeNull();
+  });
+  it("お金のイベントでなければ送金リストは 409", async () => {
+    expect((await get(`/api/admin/events/${evId}/reward`)).status).toBe(409);
   });
   it("金額が 0 や小数は受け付けない", async () => {
     const r = await post("/api/admin/events", { name: "x", startsOn: day(0), endsOn: day(1), rewardYen: 0 });
