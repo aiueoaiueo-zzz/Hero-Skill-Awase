@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allocateReward, fmtYen } from "../src/shared/reward";
+import { allocateReward, embedPostUrl, eventRange, fmtYen, X_POST_RE } from "../src/shared/reward";
 
 // お金のイベント（お年玉チャレンジなど。docs/DECISIONS.md CD）の配分
 const R = { perTiming: 10, capUser: 1000, capTotal: 30000 };
@@ -45,5 +45,19 @@ describe("allocateReward", () => {
   });
   it("金額はカンマ区切り", () => {
     expect(fmtYen(30000)).toBe("30,000");
+  });
+});
+
+describe("eventRange・embedPostUrl（docs/DECISIONS.md CE）", () => {
+  it("開始の時刻は日本時間", () => {
+    expect(new Date(eventRange("2027-01-01", "2027-01-07", "12:00").start).toISOString()).toBe("2027-01-01T03:00:00.000Z");
+    expect(new Date(eventRange("2027-01-01", "2027-01-07").start).toISOString()).toBe("2026-12-31T15:00:00.000Z");
+    expect(new Date(eventRange("2027-01-01", "2027-01-07").end).toISOString()).toBe("2027-01-07T15:00:00.000Z");
+  });
+  it("X のポストの URL を埋め込み用に", () => {
+    expect(embedPostUrl("https://x.com/hiroapp/status/1234567890?s=20")).toBe("https://twitter.com/hiroapp/status/1234567890");
+    expect(embedPostUrl("https://example.com/a/status/1")).toBeNull();
+    expect(X_POST_RE.test("https://x.com/hiroapp/status/123")).toBe(true);
+    expect(X_POST_RE.test("https://x.com/hiroapp")).toBe(false);
   });
 });

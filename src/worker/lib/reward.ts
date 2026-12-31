@@ -1,14 +1,14 @@
 // お金のイベントの配分を、データベースの承認された合わせから数える（docs/DECISIONS.md CD）
 import { allocateReward, type Reward } from "../../shared/reward";
+import { eventRange } from "../../shared/reward";
 import type { Env } from "../env";
 import { excludedIds } from "./excluded";
 
-const JST = 9 * 3600_000;
-
-/** イベント期間中（日本時間の開始日 0 時〜終了日の翌日 0 時）に承認された、公開中の投稿の合わせを、承認された順に配る */
-export async function rewardFor(env: Env, startsOn: string, endsOn: string, reward: Reward) {
-  const from = new Date(Date.parse(startsOn + "T00:00:00Z") - JST).toISOString();
-  const to = new Date(Date.parse(endsOn + "T00:00:00Z") - JST + 86400_000).toISOString();
+/** イベント期間中（日本時間の開始日の開始の時刻〜終了日の翌日 0 時）に承認された、公開中の投稿の合わせを、承認された順に配る */
+export async function rewardFor(env: Env, startsOn: string, endsOn: string, reward: Reward, startsTime?: string | null) {
+  const w = eventRange(startsOn, endsOn, startsTime);
+  const from = new Date(w.start).toISOString();
+  const to = new Date(w.end).toISOString();
   const [excluded, rows] = await Promise.all([
     excludedIds(env),
     env.DB.prepare(

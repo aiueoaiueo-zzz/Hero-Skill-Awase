@@ -16,7 +16,7 @@ export async function finalizeEvent(env: Env, id: string, now = Date.now()): Pro
   // 終了日の翌日（日本時間）から確定できる
   if (ev.ends_on >= todayJst(now)) return "not_ended";
   if (!ev.badge_name) return "no_badge";
-  const { users, excluded } = await computeScores(env, now, eventWindow(ev.starts_on, ev.ends_on));
+  const { users, excluded } = await computeScores(env, now, eventWindow(ev.starts_on, ev.ends_on, ev.starts_time));
   // 順位はランキングと同じ数え方（対象外の ID は順位を付けない。合わせ賞は付ける）
   const ranked = rank([...users.values()].filter((u) => !excluded.has(u.xId.toLowerCase())), "event");
   const rankOf = new Map(ranked.map((r) => [r.xId.toLowerCase(), r.rank]));

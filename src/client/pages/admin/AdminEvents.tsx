@@ -57,6 +57,9 @@ export function AdminEvents() {
   const [ry, setRy] = useState("");
   const [rcu, setRcu] = useState("");
   const [rct, setRct] = useState("");
+  // 開始の時刻と X のポスト（docs/DECISIONS.md CE）
+  const [st, setSt] = useState("");
+  const [pu, setPu] = useState("");
   // 編集中のイベント（null なら追加）
   const [editId, setEditId] = useState<string | null>(null);
   const num = (s: string) => (s.trim() ? Number(s) : null);
@@ -73,10 +76,12 @@ export function AdminEvents() {
     setRy(e.reward ? String(e.reward.perTiming) : "");
     setRcu(e.reward?.capUser != null ? String(e.reward.capUser) : "");
     setRct(e.reward?.capTotal != null ? String(e.reward.capTotal) : "");
+    setSt(e.startsTime ?? "");
+    setPu(e.postUrl ?? "");
     setTimeout(() => document.getElementById("ev-form")?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
   };
   const saveEvent = async () => {
-    const body = JSON.stringify({ name, startsOn: es, endsOn: ee, goal: num(goal), badgeName: bn.trim() || null, tierLow: num(tl), tierMid: num(tm), tierHigh: num(th), rewardYen: num(ry), rewardCapUser: num(rcu), rewardCapTotal: num(rct) });
+    const body = JSON.stringify({ name, startsOn: es, endsOn: ee, goal: num(goal), badgeName: bn.trim() || null, tierLow: num(tl), tierMid: num(tm), tierHigh: num(th), rewardYen: num(ry), rewardCapUser: num(rcu), rewardCapTotal: num(rct), startsTime: st || null, postUrl: pu.trim() || null });
     const ok = editId
       ? await run(() => api<Data>(`/api/admin/events/${editId}`, { method: "PUT", body }), "保存しました")
       : await run(() => api<Data>("/api/admin/events", { method: "POST", body }), "イベントを追加しました");
@@ -123,7 +128,8 @@ export function AdminEvents() {
                 <div className="evmain">
                   <b>{e.name}</b>
                   <span>
-                    {fmtMd(e.startsOn)} 〜 {fmtMd(e.endsOn)}
+                    {fmtMd(e.startsOn)}
+                    {e.startsTime ? ` ${e.startsTime}` : ""} 〜 {fmtMd(e.endsOn)}
                     {e.goal ? `・目標 ${e.goal} タイミング` : ""}
                   </span>
                   <span>
@@ -171,6 +177,14 @@ export function AdminEvents() {
                 <input className="inp" id="ev-end" type="date" value={ee} onChange={(e) => setEe(e.target.value)} />
               </label>
             </div>
+            <label>
+              開始の時刻（任意。空なら開始日の 0 時から。この時刻からトップに出て、承認された合わせを数え始めます）
+              <input className="inp" id="ev-time" type="time" value={st} onChange={(e) => setSt(e.target.value)} />
+            </label>
+            <label>
+              X のポストの URL（任意。入れると、トップのイベントの枠を押したときにこのポストを埋め込んで見せます）
+              <input className="inp" id="ev-post" type="url" inputMode="url" maxLength={200} placeholder="https://x.com/…/status/…" value={pu} onChange={(e) => setPu(e.target.value)} />
+            </label>
             <label>
               目標のタイミング数（任意。イベント期間中に承認されたタイミングの数）
               <input className="inp" id="ev-goal" type="number" inputMode="numeric" min={1} placeholder="例：50" value={goal} onChange={(e) => setGoal(e.target.value)} />
