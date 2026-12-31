@@ -1,0 +1,228 @@
+[
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000018",
+   "name": "リュウ",
+   "fullName": "リュウ",
+   "slug": "hero-18",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.2
+    }
+   ],
+   "hsAttackTime": 2.2,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 3.5
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000018-b6f3b8dca16d7bf9.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000040",
+   "name": "トマス",
+   "fullName": "トマス",
+   "slug": "hero-40",
+   "ngAttacks": [
+    "hs",
+    "normal",
+    "action"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.7
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000040-25c4ca7c7cb111d3.jpg"
+  },
+  "timing": {
+   "id": "01M7J9VWNM8BWWT04NNZ3XPTP0",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "レイピアを胸の前で構えた瞬間",
+   "note": "先端当て",
+   "videoUrl": "/media/public/01M7J9VQJ7M0JHPS89ERFBEVBY.mp4",
+   "nickname": "noppo_pan34",
+   "badge": "レジェンド",
+   "supportCode": "C-GPnz",
+   "reviewedAt": "2026-11-16T15:55:29.179Z",
+   "shareCode": "4a85ka",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000054",
+   "name": "ジョーカー",
+   "fullName": "ジョーカー",
+   "slug": "hero-58",
+   "ngAttacks": [
+    "hs",
+    "normal"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.56,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 7.34
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000054-f2d4812ebf443239.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000047",
+   "name": "ピエール",
+   "fullName": "ピエール 77世",
+   "slug": "hero-47",
+   "ngAttacks": [
+    "hs",
+    "normal"
+   ],
+   "hsAttack": [],
+   "hsAttackTime": null,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.57,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 6.88
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 0,
+   "hsTargetImportance": 3,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000047-d1add7ee4104f473.jpg"
+  },
+  "timing": {
+   "id": "01M8EEHZ3TPD04J3RWRY3HS3CV",
+   "attackType": "card",
+   "cueType": "time",
+   "timingText": "HS発動から6秒後",
+   "note": "近距離の合わせ動画です。\nピエールが右手を地面から離した瞬間でも可能です。",
+   "videoUrl": "/media/public/01M8EEHW82P51WVK7JH8V7WNT2.mp4",
+   "nickname": "maguro_taberuyo",
+   "badge": "レジェンド",
+   "supportCode": "C-dCPP",
+   "reviewedAt": "2026-11-27T13:43:09.345Z",
+   "shareCode": "g4vvdw",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000091",
+   "name": "メルーニャ",
+   "fullName": "メルーニャ・ランチェルナ",
+   "slug": "hero-95",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "精霊5体召喚時",
+     "sec": 4.9
+    }
+   ],
+   "hsAttackTime": 4.9,
+   "hsAttackLabel": "精霊5体召喚時",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.45,
+   "hsInvincible": [
+    {
+     "label": "精霊1-5体目",
+     "sec": 1.3
+    },
+    {
+     "label": "精霊5体召喚時",
+     "sec": 8.9
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "gunner",
+   "hsAttackImportance": 1,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000091-3e44bd26bcdb2f1d.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000091",
+   "name": "メルーニャ",
+   "fullName": "メルーニャ・ランチェルナ",
+   "slug": "hero-95",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "精霊5体召喚時",
+     "sec": 4.9
+    }
+   ],
+   "hsAttackTime": 4.9,
+   "hsAttackLabel": "精霊5体召喚時",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.45,
+   "hsInvincible": [
+    {
+     "label": "精霊1-5体目",
+     "sec": 1.3
+    },
+    {
+     "label": "精霊5体召喚時",
+     "sec": 8.9
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "gunner",
+   "hsAttackImportance": 1,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000091-3e44bd26bcdb2f1d.jpg"
+  },
+  "timing": {
+   "id": "01M8SJFB47FP87XBDR38SX7HQQ",
+   "attackType": "hs",
+   "cueType": "time",
+   "timingText": "発生から4秒待って撃つ",
+   "note": "基本カウンター無いのでだいたい当たります",
+   "videoUrl": "/media/public/01M8SJF8Z8G8GQB2N1X3M5CTVW.mp4",
+   "nickname": "krousag_5116",
+   "badge": "HSマスター",
+   "supportCode": "C-rtDA",
+   "reviewedAt": "2026-12-02T06:39:49.951Z",
+   "shareCode": "vkjqxp",
+   "uses": 0
+  }
+ }
+]
