@@ -112,6 +112,8 @@ function RewardProgress({ reward, paid }: { reward: { perTiming: number; capUser
 
 /** 詳しい内容の画像を見せるシート */
 function DetailSheet({ src, title, onClose }: { src: string; title: string; onClose: () => void }) {
+  // 詳しくは運営者の X のアカウントへ（運営者の X は管理画面の「設定」。docs/DECISIONS.md BR）
+  const x = useData().settings.operator_x.trim().replace(/^[@＠]+/, "");
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -124,6 +126,12 @@ function DetailSheet({ src, title, onClose }: { src: string; title: string; onCl
         <div className="evpost-body">
           <img src={src} alt={`${title}の詳しい内容`} />
         </div>
+        {x && (
+          <a className="evx" href={`https://x.com/${encodeURIComponent(x)}`} target="_blank" rel="noopener noreferrer">
+            詳細はこちらをタップ
+            <small>@{x} の X を開きます ↗</small>
+          </a>
+        )}
         <div className="btns">
           <button onClick={onClose}>閉じる</button>
         </div>

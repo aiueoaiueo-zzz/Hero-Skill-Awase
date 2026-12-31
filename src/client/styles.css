@@ -1062,3 +1062,5 @@ body:has(.tltabs) header{background:#fbfbfb}
 .evpost-body{min-height:120px}
 .evpost-body img{display:block;width:100%;height:auto;border:1.5px solid #000}
 .evpost .btns>*{flex:1}
+.evx{display:flex;flex-direction:column;align-items:center;gap:2px;margin:12px 0 4px;padding:12px;background:#000;color:#fff;text-decoration:none;font-weight:900;font-size:15px;box-shadow:4px 4px 0 var(--accent)}
+.evx small{font-size:11px;font-weight:700;color:#ffb27a}
