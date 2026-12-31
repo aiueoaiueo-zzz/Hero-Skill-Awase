@@ -102,6 +102,11 @@ export function Ranking() {
                 <>
                   <li>イベント期間中に承認された合わせ1件につき {fmtYen(data.event.reward.perTiming)}円。承認された順に数えます（早い者勝ち）</li>
                   {data.event.reward.capUser != null && <li>お一人さま最大 {fmtYen(data.event.reward.capUser)}円までです</li>}
+                  {data.event.reward.capUser != null && data.event.badgeName && (
+                    <li>
+                      {fmtYen(data.event.reward.capUser)}円まで行った人には、イベントが終わった翌日に <EventBadge label={data.event.badgeName} kind="cap" /> のバッジが付きます
+                    </li>
+                  )}
                   {data.event.reward.capTotal != null && <li>総額 {fmtYen(data.event.reward.capTotal)}円に達した時点で終了します</li>}
                   <li>投稿に X の ID を載せた合わせが対象です。載せた X の ID が有効で、DM を受け取れる状態であることが条件です（送金時点で満たしていない場合は対象外となります）</li>
                 </>

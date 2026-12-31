@@ -342,6 +342,21 @@ describe("お金のイベント（お年玉チャレンジなど。docs/DECISION
     expect(r.status).toBe(200);
     expect((r.json.events as EventInfo[]).find((e) => e.id === evId)!.reward).toBeNull();
   });
+  it("終わったお金のイベントのバッジは、1人の上限まで行った人だけ（docs/DECISIONS.md CG）", async () => {
+    const r = await post("/api/admin/events", { name: "結合テストの上限バッジ", startsOn: day(-400), endsOn: day(-1), goal: null, badgeName: "テストチャレンジャー", tierLow: 1, tierMid: null, tierHigh: null, rewardYen: 10, rewardCapUser: 10, rewardCapTotal: null });
+    const ev = (r.json.events as EventInfo[]).find((e) => e.name === "結合テストの上限バッジ")!;
+    const pay = await get(`/api/admin/events/${ev.id}/reward`);
+    const f = await post(`/api/admin/events/${ev.id}/finalize`, {});
+    expect(f.status).toBe(200);
+    const done = (f.json.events as (EventInfo & { badgeCount: number })[]).find((e) => e.id === ev.id)!;
+    expect(done.badgeCount).toBe(pay.json.rows.filter((x: { yen: number }) => x.yen >= 10).length);
+    const top = pay.json.rows.find((x: { yen: number }) => x.yen >= 10);
+    if (top) {
+      const u = await get(`/api/users/${top.xId}`);
+      expect(u.json.eventBadges.some((x: { label: string; kind: string }) => x.kind === "cap" && x.label === "テストチャレンジャー")).toBe(true);
+    }
+    await req("DELETE", `/api/admin/events/${ev.id}`);
+  });
   it("お金のイベントでなければ送金リストは 409", async () => {
     expect((await get(`/api/admin/events/${evId}/reward`)).status).toBe(409);
   });
