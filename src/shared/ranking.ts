@@ -46,8 +46,8 @@ export function eventBadgeKind(rank: number | null, points: number, tiers: Tiers
   if (tiers.low != null && points >= tiers.low) return "low";
   return null;
 }
-export const eventBadgeLabel = (name: string, kind: "rank1" | "rank2" | "rank3" | "high" | "mid" | "low") =>
-  kind === "rank1" || kind === "rank2" || kind === "rank3" ? `${name}${kind.slice(4)}位` : `${name} ${EVENT_TIER_LABEL[kind]}`;
+export const eventBadgeLabel = (name: string, kind: "rank1" | "rank2" | "rank3" | "high" | "mid" | "low" | "cap") =>
+  kind === "cap" ? name : kind === "rank1" || kind === "rank2" || kind === "rank3" ? `${name}${kind.slice(4)}位` : `${name} ${EVENT_TIER_LABEL[kind]}`;
 
 /** ポイントの表示（0.5 刻み） */
 export const fmtPoints = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));

@@ -138,7 +138,9 @@ export function AdminEvents() {
                     {e.goal ? `・目標 ${e.goal} タイミング` : ""}
                   </span>
                   <span>
-                    {e.badgeName
+                    {e.badgeName && e.reward
+                      ? `バッジ：1人の上限まで行った人に「${e.badgeName}」`
+                      : e.badgeName
                       ? `バッジ：${e.badgeName}（1〜3位／ベスト ${e.tiers.high ?? "−"}pt・グッド ${e.tiers.mid ?? "−"}pt・ナイス ${e.tiers.low ?? "−"}pt〜）`
                       : "バッジなし"}
                     {e.finalizedAt && `・確定済み（${e.badgeCount}人）`}
@@ -195,7 +197,7 @@ export function AdminEvents() {
             </label>
             <label>
               詳しい内容の画像（任意。入れると、トップのイベントの枠を押したときにこの画像を見せます。お年玉チャレンジは /events/otoshidama-2027.jpg）
-              <input className="inp" id="ev-image" inputMode="url" maxLength={300} placeholder="/events/otoshidama-2027.jpg" value={pu} onChange={(e) => setPu(e.target.value)} />
+              <input className="inp" id="ev-image" inputMode="url" maxLength={300} placeholder="例：/events/〇〇.jpg" value={pu} onChange={(e) => setPu(e.target.value)} />
             </label>
             <label>
               目標のタイミング数（任意。イベント期間中に承認されたタイミングの数）
@@ -206,7 +208,9 @@ export function AdminEvents() {
               <input className="inp" id="ev-badge" maxLength={20} placeholder="例：リリース記念イベント" value={bn} onChange={(e) => setBn(e.target.value)} />
             </label>
             <p className="evnote">
-              合わせ賞：イベントの合わせポイントで「{bn.trim() || "（名前）"} ナイス合わせ賞」「グッド合わせ賞」「ベスト合わせ賞」（空の段階は付けません。目安：1・5・15pt）。達成したらすぐもらえます。順位のバッジ：1〜3位に「{bn.trim() || "（名前）"}1位」など。イベントが終わった翌日の自動処理で確定します。どちらも投稿者のページに残ります。
+              お金のイベント（下の「1件の金額」を入れたとき）は、1人の上限まで行った人だけに「{bn.trim() || "（名前）"}」のバッジを付けます（ナイス・グッド・ベストと順位のバッジは付けません）。イベントが終わった翌日の自動処理で確定します。
+              <br />
+              ふつうのイベントの合わせ賞：イベントの合わせポイントで「{bn.trim() || "（名前）"} ナイス合わせ賞」「グッド合わせ賞」「ベスト合わせ賞」（空の段階は付けません。目安：1・5・15pt）。達成したらすぐもらえます。順位のバッジ：1〜3位に「{bn.trim() || "（名前）"}1位」など。イベントが終わった翌日の自動処理で確定します。どちらも投稿者のページに残ります。
             </p>
             <div className="evdates ev3">
               {(

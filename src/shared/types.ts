@@ -92,7 +92,8 @@ export type EventInfo = {
 };
 /** 確定したイベントのバッジ（投稿者ページ） */
 export type EventBadge = { label: string; kind: EventBadgeKind; eventName: string; endsOn: string };
-export type EventBadgeKind = "rank1" | "rank2" | "rank3" | "high" | "mid" | "low";
+/** cap：お金のイベントで 1 人の上限まで行った人（docs/DECISIONS.md CG） */
+export type EventBadgeKind = "rank1" | "rank2" | "rank3" | "high" | "mid" | "low" | "cap";
 /** 一般向け：開催中のイベントと進み具合（filled：イベント期間中に承認されたタイミングの数。docs/DECISIONS.md AZ） */
 /** paid：お金のイベントで、今までに配った金額の合計（円）。お金のイベントでなければ null */
 export type PublicEvent = EventInfo & { filled: number; paid: number | null };

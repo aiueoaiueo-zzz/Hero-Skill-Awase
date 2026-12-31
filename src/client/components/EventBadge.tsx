@@ -21,6 +21,15 @@ export function EventBadge({ label, kind, title }: { label: string; kind: EventB
       </span>
     );
   }
+  if (kind === "cap") {
+    return (
+      <span className="evb cap" title={title}>
+        <i className="sp a" aria-hidden />
+        <i className="sp b" aria-hidden />
+        {label}
+      </span>
+    );
+  }
   return (
     <span className={`evb ${kind}`} title={title}>
       <span className="st">{"★".repeat(EVENT_TIER_STARS[kind])}</span>
