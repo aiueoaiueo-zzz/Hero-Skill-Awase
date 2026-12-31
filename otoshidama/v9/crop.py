@@ -1,5 +1,5 @@
 from PIL import Image, ImageDraw
-spec={'takoko':(350,690,210),'ryu':(375,515,160),'ura':(360,590,160),'meru':(360,715,180),'istaka':(500,650,235),'ichihime':(375,610,240)}
+spec={'takoko':(360,712,356),'ryu':(340,620,270),'ura':(310,710,251),'meru':(331,822,308),'istaka':(337,736,290),'ichihime':(325,680,295)}
 for n,(cx,cy,r) in spec.items():
     im=Image.open(f's_{n}.png').convert('RGB')
     c=im.crop((cx-r,cy-r,cx+r,cy+r)).resize((500,500),Image.LANCZOS)
