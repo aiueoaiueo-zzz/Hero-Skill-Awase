@@ -1043,18 +1043,12 @@ body:has(.tltabs) header{background:#fbfbfb}
 .atabs button.on.boot,.btns .primary.boot,.links button.boot{animation-name:bootcut}
 @keyframes bootcut{0%{opacity:0;transform:translateX(-8px)}40%{opacity:1}100%{transform:none}}
 /* お金のイベント（お年玉チャレンジなど。docs/DECISIONS.md CD） */
-.evyen{display:flex;flex-direction:column;gap:4px}
-.evy-rule{font-size:12px;color:var(--sub);font-weight:700}
-.evy-rule b{color:var(--accent);font-size:14px;font-weight:900}
-.evy-rule span{margin-left:2px}
-.evy-nums{display:flex;align-items:flex-end;gap:10px}
-.evy-nums>div{display:flex;flex-direction:column;line-height:1.1}
-.evy-nums span{font-size:11px;font-weight:800;color:var(--sub)}
-.evy-nums b{font-family:"Chakra Petch",sans-serif;font-size:26px;font-weight:700;color:var(--accent)}
-.evy-nums b small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:900;margin-left:1px}
-.evy-nums .left{margin-left:auto;text-align:right}
-.evy-nums .left b{color:#000;font-size:20px}
-.evbar.evy-bar{height:10px;border:1.5px solid #000;background:#fff}
-.evy-cap{font-size:11px;color:var(--sub);text-align:right}
-.evyen.full .evy-nums .left b{color:var(--sub)}
+.evyen{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.evy-left{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.evy-left span{font-size:12px;font-weight:900;color:var(--sub);letter-spacing:.1em}
+.evy-left b{font-family:"Chakra Petch",sans-serif;font-size:44px;font-weight:700;color:var(--accent)}
+.evy-left b small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;font-weight:900;margin-left:2px}
+.evy-paid{align-self:flex-end;font-size:11px;color:var(--sub);font-weight:700}
+.evy-paid b{color:#000;font-weight:900}
+.evyen.full .evy-left b{color:var(--sub)}
 .rkyen{font-size:12px;color:var(--sub);font-weight:700;margin:-2px 0 6px}

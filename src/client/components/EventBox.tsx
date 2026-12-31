@@ -69,44 +69,23 @@ export function EventBox() {
   );
 }
 
-/** お金のイベントの進み具合：達成済みの金額・残りの金額・バー。全体の上限に届いたら「終了」 */
+/** お金のイベントの枠：残りの金額を真ん中に大きく、達成済みを右下に小さく（docs/DECISIONS.md CD） */
 function RewardProgress({ reward, paid }: { reward: { perTiming: number; capUser: number | null; capTotal: number | null }; paid: number }) {
-  const cap = reward.capTotal;
-  const left = cap != null ? Math.max(0, cap - paid) : null;
-  const pct = cap ? Math.min(100, Math.round((paid / cap) * 100)) : null;
-  const full = left === 0;
+  const left = reward.capTotal != null ? Math.max(0, reward.capTotal - paid) : null;
   return (
-    <div className={`evyen ${full ? "full" : ""}`}>
-      <div className="evy-rule">
-        合わせ1件につき <b>{fmtYen(reward.perTiming)}円</b>
-        {reward.capUser != null && <span>（お一人さま最大 {fmtYen(reward.capUser)}円）</span>}
-      </div>
-      <div className="evy-nums">
-        <div>
-          <span>達成済み</span>
+    <div className={`evyen ${left === 0 ? "full" : ""}`}>
+      {left != null && (
+        <div className="evy-left">
+          <span>{left === 0 ? "総額に達しました" : "残り"}</span>
           <b>
-            {fmtYen(paid)}
+            {fmtYen(left)}
             <small>円</small>
           </b>
         </div>
-        {left != null && (
-          <div className="left">
-            <span>{full ? "総額に達しました" : "残り"}</span>
-            <b>
-              {fmtYen(left)}
-              <small>円</small>
-            </b>
-          </div>
-        )}
-      </div>
-      {pct !== null && (
-        <>
-          <div className="evbar evy-bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="達成済みの金額">
-            <i style={{ width: `${pct}%` }} />
-          </div>
-          <div className="evy-cap">総額 {fmtYen(cap!)}円{full ? "・終了しました" : ""}</div>
-        </>
       )}
+      <div className="evy-paid">
+        達成済み <b>{fmtYen(paid)}円</b>
+      </div>
     </div>
   );
 }

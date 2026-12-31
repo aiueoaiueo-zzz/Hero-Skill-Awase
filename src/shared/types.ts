@@ -155,9 +155,6 @@ export type UserResponse = {
     /** 合わせ賞の段階（投稿者ページのゲージ用。docs/DECISIONS.md BN） */
     badgeName: string | null;
     tiers: { low: number | null; mid: number | null; high: number | null };
-    /** お金のイベントのときだけ：もらえる金額（円）と件数。お金のイベントでなければ null */
-    yen: number | null;
-    yenCount: number;
   } | null;
   /** 確定したイベントのバッジ（新しい順） */
   eventBadges: EventBadge[];

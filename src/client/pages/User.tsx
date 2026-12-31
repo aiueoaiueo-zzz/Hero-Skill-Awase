@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef } from "react";
-import { fmtYen } from "../../shared/reward";
 import { Link, useParams } from "react-router";
 import { ATTACK_LABEL, CUE_LABEL } from "../../shared/constants";
 import { BADGES, EVENT_TIER_LABEL, EVENT_TIER_STARS, fmtPoints } from "../../shared/ranking";
@@ -82,23 +81,11 @@ export function User() {
             {/* ランキングの対象外の人も、合わせポイントと件数は出す（順位は「−」） */}
             <div className="pc-stats">
               <div>
-                {ev && ev.yen != null ? (
-                  <>
-                    <b>
-                      {fmtYen(ev.yen)}
-                      <small>円</small>
-                    </b>
-                    <span>獲得した金額</span>
-                  </>
-                ) : (
-                  <>
-                    <b>
-                      {fmtPoints(ev ? ev.points : data.total)}
-                      <small>pt</small>
-                    </b>
-                    <span>{ev ? "イベントポイント" : "合わせポイント"}</span>
-                  </>
-                )}
+                <b>
+                  {fmtPoints(ev ? ev.points : data.total)}
+                  <small>pt</small>
+                </b>
+                <span>{ev ? "イベントポイント" : "合わせポイント"}</span>
               </div>
               <div className="mid">
                 <b>
