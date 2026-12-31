@@ -129,7 +129,6 @@ function DetailSheet({ src, title, onClose }: { src: string; title: string; onCl
         {x && (
           <a className="evx" href={`https://x.com/${encodeURIComponent(x)}`} target="_blank" rel="noopener noreferrer">
             詳細はこちらをタップ
-            <small>@{x} の X を開きます ↗</small>
           </a>
         )}
         <div className="btns">
