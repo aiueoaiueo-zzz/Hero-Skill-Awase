@@ -1,0 +1,232 @@
+[
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000050",
+   "name": "芥川",
+   "fullName": "芥川 龍之介",
+   "slug": "hero-54",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.7
+    }
+   ],
+   "hsAttackTime": 2.7,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.57,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 5.73
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "gunner",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000050-6924bc5b8412ccaa.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000072",
+   "name": "某",
+   "fullName": "某 <なにがし>",
+   "slug": "hero-76",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 1.77
+    }
+   ],
+   "hsAttackTime": 1.77,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 4
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000072-a3768c00eb37c9ac.jpg"
+  },
+  "timing": {
+   "id": "01M8HBPC31YYKKYA5JTDVDVN6D",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "某が攻撃するのと同時に",
+   "note": "合わせても、正面から食べても避けれます",
+   "videoUrl": "/media/public/01M8HBPA9B7RJJ38FB5DZJVNKC.mp4",
+   "nickname": "rmaou_",
+   "badge": "レジェンド",
+   "supportCode": "C-jqFS & C-jnZe",
+   "reviewedAt": "2026-11-29T02:35:29.335Z",
+   "shareCode": "a7etdc",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000018",
+   "name": "リュウ",
+   "fullName": "リュウ",
+   "slug": "hero-18",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 2.2
+    }
+   ],
+   "hsAttackTime": 2.2,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 3.5
+    }
+   ],
+   "hsAttackKey": true,
+   "role": "attacker",
+   "hsAttackImportance": 3,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000018-b6f3b8dca16d7bf9.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000095",
+   "name": "ファースト",
+   "fullName": "‪✝︎ ファースト‪ ✝︎",
+   "slug": "hero-99",
+   "ngAttacks": [
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 8.06
+    }
+   ],
+   "hsAttackTime": 8.06,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 10
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 2,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000095-e39b9bf341e32f4d.jpg"
+  },
+  "timing": {
+   "id": "01M7YZC1V6N0V24B04KX95ASTQ",
+   "attackType": "hs",
+   "cueType": "time",
+   "timingText": "攻撃判定が出現してから約1秒後",
+   "note": "中距離当て",
+   "videoUrl": "/media/public/01M7YZBXR2FD6HSMPESVY9ABWA.mp4",
+   "nickname": "Vim_awaseall",
+   "badge": "HSマスター",
+   "supportCode": "C-hBrV",
+   "reviewedAt": "2026-11-21T13:18:57.673Z",
+   "shareCode": "3jqc8h",
+   "uses": 0
+  }
+ },
+ {
+  "attacker": {
+   "id": "01JHEROES00000000000000090",
+   "name": "ポプテピ",
+   "fullName": "ポプ子 ＆ ピピ美",
+   "slug": "hero-94",
+   "ngAttacks": [
+    "normal",
+    "action"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 7.5
+    }
+   ],
+   "hsAttackTime": 7.5,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.55,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 9.7
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "tank",
+   "hsAttackImportance": 2,
+   "hsTargetImportance": 1,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000090-fead98beb3a2a670.jpg"
+  },
+  "target": {
+   "id": "01JHEROES00000000000000087",
+   "name": "上条",
+   "fullName": "上条 当麻",
+   "slug": "hero-91",
+   "ngAttacks": [
+    "normal"
+   ],
+   "hsAttack": [
+    {
+     "label": "",
+     "sec": 5.2
+    }
+   ],
+   "hsAttackTime": 5.2,
+   "hsAttackLabel": "",
+   "hsDamageDuration": null,
+   "cardMuTime": 0.54,
+   "hsInvincible": [
+    {
+     "label": "",
+     "sec": 9.5
+    }
+   ],
+   "hsAttackKey": false,
+   "role": "sprinter",
+   "hsAttackImportance": 2,
+   "hsTargetImportance": 2,
+   "imageUrl": "/media/heroes/01JHEROES00000000000000087-fd52edd1134a9e3e.jpg"
+  },
+  "timing": {
+   "id": "01M95CSHGQ0M3BZVZK2MSCD5FV",
+   "attackType": "hs",
+   "cueType": "motion",
+   "timingText": "カットインで上条が飛び上がり始めたところ",
+   "note": "この動画のものは少し遅いです。飛び上がり始めるタイミングでHSを切れば100%カットも間に合わないタイミングになります。\nこの動画は触手のせいで見づらいので、下に上条視点を載せます。",
+   "videoUrl": "/media/public/01M95CS459D0PJPSE3DK67AQHR.mp4",
+   "nickname": "baby21907646",
+   "badge": "ルーキー",
+   "supportCode": "C-GVju",
+   "reviewedAt": "2026-12-07T05:37:49.485Z",
+   "shareCode": "pfkj9x",
+   "uses": 0
+  }
+ }
+]
